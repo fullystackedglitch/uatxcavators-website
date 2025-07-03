@@ -1,0 +1,11 @@
+Create a basic, smooth static website for a student engineering team called "UATXcavators" competing in the Boring Company's "Not a Boring Competition." The site should include:
+
+1. A title section with the team name and a short slogan.
+2. A mission statement section with a paragraph describing our goal.
+3. An image carousel section with three images (you can use placeholders for now).
+4. A contact us section with a public email address.
+5. A sponsorship section that shows two sponsor logos.
+
+Use HTML and CSS in separate files. Keep everything simple, readable, and well-organized. Put all images in the images folder. Notice the main HTML file `index.html`, the CSS file `style.css`, and link them properly.
+
+Make sure the carousel works even without JavaScript (e.g., with CSS scrolling). Use responsive design so the site looks good on both desktop and mobile. And feel free to edit any code in any file

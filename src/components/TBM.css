@@ -1,0 +1,235 @@
+.tbm-section {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #0a1428 0%, #1a2238 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.tbm-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.tbm-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.tbm-title {
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+  background: linear-gradient(45deg, #d4af37, #f4d03f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tbm-intro {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.tbm-description {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 900px;
+  margin: 0 auto;
+  background: rgba(26, 34, 56, 0.6);
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.innovations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 32px;
+  margin-bottom: 60px;
+}
+
+.innovation-card {
+  background: rgba(26, 34, 56, 0.7);
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  backdrop-filter: blur(15px);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.innovation-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #d4af37, #f4d03f);
+}
+
+.innovation-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.15);
+}
+
+.innovation-header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.innovation-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #d4af37;
+  margin: 0;
+}
+
+.innovation-content {
+  padding: 24px;
+}
+
+.innovation-content p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.tbm-specs {
+  background: rgba(26, 34, 56, 0.6);
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 32px;
+  text-align: center;
+}
+
+.specs-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #d4af37;
+  margin-bottom: 32px;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.spec-item {
+  background: rgba(10, 20, 40, 0.6);
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.spec-item:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: scale(1.02);
+}
+
+.spec-label {
+  display: block;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.spec-value {
+  display: block;
+  font-size: 1.2rem;
+  color: #d4af37;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .tbm-section {
+    padding: 60px 16px;
+  }
+
+  .tbm-title {
+    font-size: 2.2rem;
+  }
+
+  .tbm-description {
+    font-size: 1.1rem;
+    padding: 24px;
+  }
+
+  .innovations-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .innovation-header {
+    padding: 20px 20px 12px;
+  }
+
+  .innovation-title {
+    font-size: 1.3rem;
+  }
+
+  .innovation-content {
+    padding: 20px;
+  }
+
+  .tbm-specs {
+    padding: 24px;
+  }
+
+  .specs-title {
+    font-size: 1.5rem;
+  }
+
+  .specs-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+  }
+
+  .spec-item {
+    padding: 16px;
+  }
+
+  .spec-value {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tbm-title {
+    font-size: 1.8rem;
+  }
+
+  .tbm-description {
+    font-size: 1rem;
+    padding: 20px;
+  }
+
+  .innovation-title {
+    font-size: 1.2rem;
+  }
+
+  .specs-grid {
+    grid-template-columns: 1fr;
+  }
+} 

@@ -1,0 +1,15 @@
+import React from 'react';
+import './Contact.css';
+
+const Contact = () => {
+  return (
+    <section className="contact-section">
+      <h2 className="contact-title">Contact Us</h2>
+      <p>
+        Email us at: <a href="mailto:uatxcavators@gmail.com" className="contact-email">uatxcavators@gmail.com</a>
+      </p>
+    </section>
+  );
+};
+
+export default Contact; 
