@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import emailjs from '@emailjs/browser';
+import emailjs from "@emailjs/browser";
 import "./Contact.css";
 
 const BecomeASponsor = () => {
@@ -7,7 +7,7 @@ const BecomeASponsor = () => {
     firstName: "",
     lastName: "",
     email: "",
-    company: ""
+    company: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -16,7 +16,7 @@ const BecomeASponsor = () => {
   const handleInputChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
     // Clear error when user starts typing
     if (error) setError("");
@@ -24,22 +24,22 @@ const BecomeASponsor = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (formData.firstName && formData.email && formData.company) {
       setIsLoading(true);
       setError("");
-      
+
       try {
         // EmailJS configuration - you'll need to replace these with your actual values
-        const serviceID = 'service_xlgk5m8'; // Replace with your EmailJS service ID
-        const templateID = 'template_lns1d0o'; // Replace with your EmailJS template ID
-        const publicKey = '3n_qCSkkYpkCgLm_p'; // Replace with your EmailJS public key
-        
+        const serviceID = "service_xlgk5m8"; // Replace with your EmailJS service ID
+        const templateID = "template_lns1d0o"; // Replace with your EmailJS template ID
+        const publicKey = "3n_qCSkkYpkCgLm_p"; // Replace with your EmailJS public key
+
         const templateParams = {
           from_name: `${formData.firstName} ${formData.lastName}`,
           from_email: formData.email,
           company: formData.company,
-          to_email: 'uatxcavators@gmail.com',
+          to_email: "uatxcavators@gmail.com",
           subject: `New Sponsorship Inquiry from ${formData.company}`,
           message: `New Sponsorship Inquiry
 
@@ -51,14 +51,16 @@ Contact Information:
 Please follow up with this potential sponsor regarding our sponsorship tiers and opportunities.
 
 Best regards,
-UATXcavators Website`
+UATXcavators Website`,
         };
 
         await emailjs.send(serviceID, templateID, templateParams, publicKey);
         setIsSubmitted(true);
       } catch (error) {
-        console.error('EmailJS Error:', error);
-        setError("Failed to send email. Please try again or contact us directly at uatxcavators@gmail.com");
+        console.error("EmailJS Error:", error);
+        setError(
+          "Failed to send email. Please try again or contact us directly at uatxcavators@gmail.com"
+        );
       } finally {
         setIsLoading(false);
       }
@@ -71,12 +73,12 @@ UATXcavators Website`
       contribution: "$100-$500",
       benefits: [
         "Handwritten thank-you note signed by team members",
-        "Monthly PDF update with build progress and milestones",
+
         "Your logo and contribution listed on our website under the Groundhog tier",
-        "Public thank-you and shoutout on X (formerly Twitter)",
-        "Access to high-quality demo footage posted publicly",
-        "Optional tax acknowledgment letter"
-      ]
+        "Public shoutout and updates about our progress on X",
+
+        "Optional tax acknowledgment letter",
+      ],
     },
     {
       name: "Tunnel Boring Machine  Partner",
@@ -84,11 +86,11 @@ UATXcavators Website`
       benefits: [
         "All Groundhog benefits, plus:",
         "A custom demo video clip featuring your product and a team shoutout",
-        "Your logo painted on the TBM side panel, visible in PR photos and field shots",
+        "Your logo on the TBM side panel, visible in PR photos and field shots",
         "Inclusion in our Sponsor Engineering Postmortem & Data Summary PDF",
         "A personalized field test photo showcasing your component in action",
-        "Mention in our Resource Guide, shared with student clubs, professors, makerspaces, and other sponsors across UATX, UT Austin, and NABC competitors"
-      ]
+        "Mention in our widely shared resource guide",
+      ],
     },
     {
       name: "Shai Hulud  Founding Sponsor",
@@ -96,31 +98,31 @@ UATXcavators Website`
       benefits: [
         "All TBM Partner benefits, plus:",
         "Your logo featured on the field ops sponsor banner",
-        "Your logo laser-etched permanently onto the machine (frame or shield)",
+        "Your logo on the TBM side panel, visible in PR photos and field shots",
         "A one-page internal report formally recommending your product to faculty and procurement contacts for future university purchasing",
-        "Invitation to a private team Q&A and product feedback session with our engineering leads"
-      ]
-    }
+        "Invitation to a private team Q&A and product feedback session with our engineering leads",
+      ],
+    },
   ];
 
   if (isSubmitted) {
     return (
       <section className="sponsor-section">
-        <h2 className="sponsor-title">
-          Thank you, {formData.firstName}!
-        </h2>
+        <h2 className="sponsor-title">Thank you, {formData.firstName}!</h2>
         <p className="sponsor-subtitle">
-          We have received your sponsorship inquiry for {formData.company} and will be in touch soon at {formData.email}.
+          We have received your sponsorship inquiry for {formData.company} and
+          will be in touch soon at {formData.email}.
         </p>
-        
+
         <div className="sponsor-contact">
-          <p>Questions? Email us directly at: 
+          <p>
+            Questions? Email us directly at:
             <a href="mailto:uatxcavators@gmail.com" className="sponsor-email">
               uatxcavators@gmail.com
             </a>
           </p>
           <button onClick={() => setIsSubmitted(false)} className="back-btn">
-             Submit Another Inquiry
+            Submit Another Inquiry
           </button>
         </div>
       </section>
@@ -131,9 +133,10 @@ UATXcavators Website`
     <section className="sponsor-section">
       <h2 className="sponsor-title">Become a Sponsor</h2>
       <p className="sponsor-subtitle">
-        Help us build the future of vertical drilling. Join our mission to prove that grit beats prestige.
+        Help us build the future of vertical drilling. Join our mission to prove
+        that grit beats prestige.
       </p>
-      
+
       {/* Sponsorship Tiers Display */}
       <div className="tiers-container">
         {tiers.map((tier, index) => (
@@ -157,8 +160,11 @@ UATXcavators Website`
       {/* Contact Form */}
       <div className="sponsor-form-section">
         <h3 className="form-title">Interested in Sponsoring?</h3>
-        <p className="form-subtitle">Fill out the form below and we will reach out to you with more details.</p>
-        
+        <p className="form-subtitle">
+          Fill out the form below and we will reach out to you with more
+          details.
+        </p>
+
         <form onSubmit={handleSubmit} className="sponsor-form">
           <div className="form-row">
             <div className="form-group">
@@ -173,7 +179,7 @@ UATXcavators Website`
                 placeholder="Enter your first name"
               />
             </div>
-            
+
             <div className="form-group">
               <label htmlFor="lastName">Last Name</label>
               <input
@@ -199,7 +205,7 @@ UATXcavators Website`
               placeholder="Enter your email address"
             />
           </div>
-          
+
           <div className="form-group">
             <label htmlFor="company">Company *</label>
             <input
@@ -212,13 +218,9 @@ UATXcavators Website`
               placeholder="Enter your company name"
             />
           </div>
-          
-          {error && (
-            <div className="error-message">
-              {error}
-            </div>
-          )}
-          
+
+          {error && <div className="error-message">{error}</div>}
+
           <button type="submit" className="submit-btn" disabled={isLoading}>
             {isLoading ? "Sending..." : "Send Sponsorship Inquiry"}
           </button>

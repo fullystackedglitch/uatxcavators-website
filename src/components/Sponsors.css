@@ -10,7 +10,10 @@
 
 .sponsor-container {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .sponsor-link {
@@ -62,6 +65,21 @@
   border-color: #d4af37;
 }
 
+.sponsor-tier {
+  margin-top: 0.5rem;
+  color: #d4af37;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0.9;
+  transition: all 0.3s ease;
+}
+
+.sponsor-container:hover .sponsor-tier {
+  opacity: 1;
+  color: #f4d03f;
+}
+
 @media (max-width: 768px) {
   .sponsor-logos {
     gap: 2rem;
@@ -70,6 +88,11 @@
   .sponsor-logo {
     height: 70px;
     padding: 0.8rem;
+  }
+
+  .sponsor-tier {
+    font-size: 1rem;
+    margin-top: 0.4rem;
   }
 }
 
@@ -82,6 +105,11 @@
   .sponsor-logo {
     height: 60px;
     padding: 0.6rem;
+  }
+
+  .sponsor-tier {
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
   }
 }
 

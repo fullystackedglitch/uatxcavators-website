@@ -8,42 +8,31 @@ const TBM = () => {
       <div className="tbm-container">
         <h2 className="tbm-title">The TBM</h2>
 
-        <div className="tbm-intro">
-          <p className="tbm-description">
-            A tunnel boring machine (TBM) digs holes. Our TBM must dig a hole at
-            least 1m deep and .5m wide for the Digging Mini Competition hosted
-            by The Boring Company (owned by Elon Musk). Additionally, we
-            introduced several innovations that set us apart from competitors,
-            including:
-          </p>
-        </div>
-
         <div className="innovations-grid">
           <div className="innovation-card">
             <div className="innovation-header">
-              <h3 className="innovation-title">Dual-Purpose Conditioning</h3>
+              <h3 className="innovation-title">Regenerative Cooling</h3>
             </div>
             <div className="innovation-content">
               <p>
-                Analogous to the regenerative cooling tubes inside a rocket
-                nozzle, we are pumping soil conditioner through copper coils
-                around the motor to cool it while transporting the fluid to the
-                spray nozzle. Conditioning the water makes cutting easier.
+                We route conditioning tubes in the walls of our TBM like a
+                rocket nozzle. Conditioning the water makes cutting easier and
+                we keep the TBM cool 😎.
               </p>
             </div>
           </div>
 
           <div className="innovation-card">
             <div className="innovation-header">
-              <h3 className="innovation-title">Conditioner Recycling</h3>
+              <h3 className="innovation-title">Ultrasonic Emitters</h3>
             </div>
             <div className="innovation-content">
               <p>
-                Instead of requiring huge amounts of fluid and disposal, we save
-                space, weight, and money by vacuuming the muck from intakes at
-                the cutter head, filtering out mud particles, and sending back
-                clean conditioner. We can also use the vacuum blow-out to
-                generate foam for efficient conditioning.
+                Our high-frequency ultrasonic emitters use powerful acoustic
+                cavitation to break up clogging, reduce particle adhesion, and
+                fluidize muck in real time, keeping our closed-loop mucking
+                system clear, efficient, and maintenance‑free even in dense
+                soils.
               </p>
             </div>
           </div>
@@ -72,7 +61,7 @@ const TBM = () => {
         </div>
 
         <CADViewer
-          modelUrl="/models/july 2 tbm mk5.stl"
+          modelUrl="/models/Assembly 1.gltf"
           title="Interactive TBM Design"
         />
       </div>

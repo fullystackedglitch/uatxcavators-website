@@ -12,14 +12,7 @@ const Timeline = () => {
       startDate: "6/24/2025",
       endDate: "6/28/2025",
     },
-    {
-      category: "Early Design",
-      taskName:
-        "CAD Motor Assembly • CAD Bottom Disc + Cutterhead • Simulate Spin w/ FEA (various soil conditions) • CAD Top Disc + Linear Actuator Mounts • Simulate Thrust + Spin w/ FEA • CAD Steel Anchor Cage + Thrust System • Simulate Full Load w/ FEA • CAD Spray Nozzle (integration w/ load bearing) • Simulate Spray Nozzle w/ CFD • CAD Conditioning + Mucking Systems • Simulate Conditioning + Mucking Systems w/ CFD • CAD Recycling System • Simulate Recycling System w/ CFD • Simulate Complete System w/ CFD and FEA • CAD Field Site (outline operator tent, power/fluid systems)",
-      owner: "",
-      startDate: "6/28/2025",
-      endDate: "7/13/2025",
-    },
+
     {
       category: "Funding",
       taskName:
@@ -28,13 +21,7 @@ const Timeline = () => {
       startDate: "6/28/2025",
       endDate: "9/1/2025",
     },
-    {
-      category: "Early Design",
-      taskName: "Complete I/O list and state diagram",
-      owner: "",
-      startDate: "6/28/2025",
-      endDate: "7/4/2025",
-    },
+
     {
       category: "Conditioning",
       taskName:
@@ -44,20 +31,14 @@ const Timeline = () => {
       endDate: "9/1/2025",
     },
     {
-      category: "Safety",
+      category: "Safety + Full Tests",
       taskName:
-        "Fulfill shop safety requirements, schedule necessary shop classes",
+        "Fulfill shop safety requirements, schedule necessary shop classes • Arrive at storage and testing space in Austin • Pick up and store all funded parts/equipment",
       owner: "",
       startDate: "6/28/2025",
-      endDate: "9/1/2025",
+      endDate: "9/8/2025",
     },
-    {
-      category: "Early Design",
-      taskName: "Design operator GUI mock-up",
-      owner: "",
-      startDate: "7/4/2025",
-      endDate: "7/10/2025",
-    },
+
     {
       category: "TBC Deliverable",
       taskName: "Submit Mid-Summer Check In",
@@ -67,32 +48,13 @@ const Timeline = () => {
     },
     {
       category: "Iterative Design",
-      taskName: "Continue CAD/Simulation Iterations",
+      taskName:
+        "CAD Motor Assembly • CAD Bottom Disc + Cutterhead • Simulate Spin w/ FEA (various soil conditions) • CAD Top Disc + Linear Actuator Mounts • Simulate Thrust + Spin w/ FEA • CAD Steel Anchor Cage + Thrust System • Simulate Full Load w/ FEA • CAD Spray Nozzle (integration w/ load bearing) • Simulate Spray Nozzle w/ CFD • CAD Conditioning + Mucking Systems • Simulate Conditioning + Mucking Systems w/ CFD • CAD Recycling System • Simulate Recycling System w/ CFD • Simulate Complete System w/ CFD and FEA • CAD Field Site (outline operator tent, power/fluid systems) • Complete I/O list and state diagram • Design operator GUI mock-up • Continue CAD/Simulation Iterations • Take necessary shop classes",
       owner: "",
-      startDate: "7/10/2025",
+      startDate: "6/28/2025",
       endDate: "11/21/2025",
     },
-    {
-      category: "Logistics",
-      taskName: "Arrive at storage and testing space in Austin",
-      owner: "",
-      startDate: "9/1/2025",
-      endDate: "9/1/2025",
-    },
-    {
-      category: "Shop Class",
-      taskName: "Take necessary shop classes",
-      owner: "",
-      startDate: "9/1/2025",
-      endDate: "9/8/2025",
-    },
-    {
-      category: "Logistics",
-      taskName: "Pick up and store all funded parts/equipment",
-      owner: "",
-      startDate: "9/1/2025",
-      endDate: "9/8/2025",
-    },
+
     {
       category: "Mucking",
       taskName:
@@ -201,7 +163,7 @@ const Timeline = () => {
       endDate: "12/6/2025",
     },
     {
-      category: "Full Tests + Safety",
+      category: "Safety + Full Tests",
       taskName:
         "Wrap in the chassis and do full system tests with safety procedures",
       owner: "",
@@ -219,36 +181,28 @@ const Timeline = () => {
 
   const categories = [
     "Funding",
-    "Early Design",
     "Conditioning",
-    "Safety",
     "TBC Deliverable",
     "Iterative Design",
-    "Logistics",
-    "Shop Class",
     "Mucking",
     "Cutterhead",
     "Motor Assembly",
     "Thrust",
-    "Full Tests + Safety",
+    "Safety + Full Tests",
     "Transportation",
   ];
 
   const getCategoryColor = (category) => {
     const colors = {
       Funding: "#d4af37",
-      "Early Design": "#4CAF50",
       Conditioning: "#2196F3",
-      Safety: "#f44336",
       "TBC Deliverable": "#FF9800",
       "Iterative Design": "#9C27B0",
-      Logistics: "#607D8B",
-      "Shop Class": "#795548",
       Mucking: "#00BCD4",
       Cutterhead: "#E91E63",
       "Motor Assembly": "#3F51B5",
       Thrust: "#FFC107",
-      "Full Tests + Safety": "#8BC34A",
+      "Safety + Full Tests": "#8BC34A",
       Transportation: "#CDDC39",
     };
     return colors[category] || "#d4af37";

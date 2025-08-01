@@ -1,62 +1,42 @@
-import React from 'react';
-import './Team.css';
-import TeamMember from './TeamMember';
+import React from "react";
+import "./Team.css";
+import TeamMember from "./TeamMember";
 
 const Team = () => {
   const teamMembers = [
     {
-      name: 'Judah Levin',
-      role: 'Mechanical',
-      image: '/images/judah headshot.jpeg'
+      name: "Judah Levin",
+      role: "Lead Mechanical",
+      image: "/images/judah headshot.jpeg",
     },
     {
-      name: 'Eitan Zarin', 
-      role: 'Electrical',
-      image: '/images/eitan headshot xcavators.jpeg'
+      name: "Eitan Zarin",
+      role: "Lead Electrical",
+      image: "/images/eitan headshot xcavators.jpeg",
     },
     {
-      name: 'Max Weinstein',
-      role: 'Software',
-      image: '/images/max headshot.jpeg'
+      name: "Max Weinstein",
+      role: "Lead Software",
+      image: "/images/max headshot.jpeg",
     },
     {
-      name: 'Sam Indyk',
-      role: 'Chemical',
-      image: '/images/samuel headshot.jpeg'
+      name: "Sam Indyk",
+      role: "Lead Chemical",
+      image: "/images/samuel headshot.jpeg",
     },
-    {
-      name: 'Hayden Kress',
-      role: 'Systems',
-      image: '/images/hayden headshot.jpeg'
-    },
-    {
-      name: 'Christian Niczyporuk',
-      role: 'General Engineering',
-      image: '/images/christian niczyporuk headshot.jpg'
-    },
-    {
-      name: 'Cole Palmer',
-      role: 'General Engineering',
-      image: '/images/cole headshot.jpeg'
-    },
-    {
-      name: 'Kellen Clark',
-      role: 'General Engineering',
-      image: '/images/k for kellen image.jpeg'
-    }
   ];
 
   const facultyAdvisors = [
     {
-      name: 'Dave Ruth',
-      role: 'Dean of STEM, UATX',
-      image: '/images/david ruth headshot.jpg'
+      name: "Dave Ruth",
+      role: "Dean of STEM, UATX",
+      image: "/images/david ruth headshot.jpg",
     },
     {
-      name: 'Phil Greenwald',
-      role: 'Director of Future Labs, UATX',
-      image: '/images/phil greenwald headshot.webp'
-    }
+      name: "Phil Greenwald",
+      role: "Director of Future Labs, UATX",
+      image: "/images/phil greenwald headshot.webp",
+    },
   ];
 
   return (
@@ -67,7 +47,7 @@ const Team = () => {
           <TeamMember key={index} {...member} />
         ))}
       </div>
-      
+
       <div className="faculty-section">
         <h3 className="faculty-title">Faculty Advisors</h3>
         <div className="team-grid">
@@ -80,4 +60,4 @@ const Team = () => {
   );
 };
 
-export default Team; 
+export default Team;

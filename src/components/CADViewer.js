@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import "./CADViewer.css";
 
@@ -48,59 +49,116 @@ const CADViewer = ({ modelUrl, title = "TBM 3D Model" }) => {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
 
-    // Load STL
-    const loader = new STLLoader();
-    loader.load(
-      modelUrl,
-      (geometry) => {
-        geometry.computeBoundingBox();
-        const center = new THREE.Vector3();
-        geometry.boundingBox.getCenter(center);
-        geometry.translate(-center.x, -center.y, -center.z);
+    // Load model (STL or GLTF)
+    const isGLTF =
+      modelUrl.toLowerCase().endsWith(".gltf") ||
+      modelUrl.toLowerCase().endsWith(".glb");
 
-        const size = new THREE.Vector3();
-        geometry.boundingBox.getSize(size);
-        const maxDim = Math.max(size.x, size.y, size.z);
-        const scale = 2 / maxDim;
-        geometry.scale(scale, scale, scale);
+    if (isGLTF) {
+      // Load GLTF
+      const loader = new GLTFLoader();
+      loader.load(
+        modelUrl,
+        (gltf) => {
+          const model = gltf.scene;
 
-        const material = new THREE.MeshStandardMaterial({
-          color: 0x1a2238,
-          metalness: 0.7,
-          roughness: 0.2,
-        });
+          // Compute bounding box for the entire model
+          const box = new THREE.Box3().setFromObject(model);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
 
-        materialRef.current = material;
-        const mesh = new THREE.Mesh(geometry, material);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        scene.add(mesh);
+          // Center the model
+          model.position.sub(center);
 
-        // Add white edge lines for better visibility
-        const edges = new THREE.EdgesGeometry(geometry);
-        const lineMaterial = new THREE.LineBasicMaterial({
-          color: 0xffffff,
-          linewidth: 1,
-        });
-        const wireframe = new THREE.LineSegments(edges, lineMaterial);
-        scene.add(wireframe);
+          // Scale to fit in view
+          const maxDim = Math.max(size.x, size.y, size.z);
+          const scale = 2 / maxDim;
+          model.scale.set(scale, scale, scale);
 
-        camera.position.set(2, 2, 2);
-        controls.update();
-        setLoading(false);
-      },
-      (progress) => {
-        console.log(
-          "Loading progress:",
-          (progress.loaded / progress.total) * 100 + "%"
-        );
-      },
-      (error) => {
-        console.error("Error loading STL:", error);
-        setError("Failed to load 3D model");
-        setLoading(false);
-      }
-    );
+          // Enable shadows for all meshes
+          model.traverse((child) => {
+            if (child.isMesh) {
+              child.castShadow = true;
+              child.receiveShadow = true;
+              // Store reference to first material for wireframe toggle
+              if (!materialRef.current) {
+                materialRef.current = child.material;
+              }
+            }
+          });
+
+          scene.add(model);
+          camera.position.set(2, 2, 2);
+          controls.update();
+          setLoading(false);
+        },
+        (progress) => {
+          console.log(
+            "Loading progress:",
+            (progress.loaded / progress.total) * 100 + "%"
+          );
+        },
+        (error) => {
+          console.error("Error loading GLTF:", error);
+          setError("Failed to load 3D model");
+          setLoading(false);
+        }
+      );
+    } else {
+      // Load STL
+      const loader = new STLLoader();
+      loader.load(
+        modelUrl,
+        (geometry) => {
+          geometry.computeBoundingBox();
+          const center = new THREE.Vector3();
+          geometry.boundingBox.getCenter(center);
+          geometry.translate(-center.x, -center.y, -center.z);
+
+          const size = new THREE.Vector3();
+          geometry.boundingBox.getSize(size);
+          const maxDim = Math.max(size.x, size.y, size.z);
+          const scale = 2 / maxDim;
+          geometry.scale(scale, scale, scale);
+
+          const material = new THREE.MeshStandardMaterial({
+            color: 0x1a2238,
+            metalness: 0.7,
+            roughness: 0.2,
+          });
+
+          materialRef.current = material;
+          const mesh = new THREE.Mesh(geometry, material);
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          scene.add(mesh);
+
+          // Add white edge lines for better visibility
+          const edges = new THREE.EdgesGeometry(geometry);
+          const lineMaterial = new THREE.LineBasicMaterial({
+            color: 0xffffff,
+            linewidth: 1,
+          });
+          const wireframe = new THREE.LineSegments(edges, lineMaterial);
+          scene.add(wireframe);
+
+          camera.position.set(2, 2, 2);
+          controls.update();
+          setLoading(false);
+        },
+        (progress) => {
+          console.log(
+            "Loading progress:",
+            (progress.loaded / progress.total) * 100 + "%"
+          );
+        },
+        (error) => {
+          console.error("Error loading STL:", error);
+          setError("Failed to load 3D model");
+          setLoading(false);
+        }
+      );
+    }
 
     sceneRef.current = { scene, camera, renderer, controls };
 
@@ -220,16 +278,6 @@ const CADViewer = ({ modelUrl, title = "TBM 3D Model" }) => {
               <span>Touch to interact on mobile</span>
             </div>
           </div>
-        </div>
-
-        <div className="viewer-controls">
-          <button
-            className={`control-btn ${wireframe ? "active" : ""}`}
-            onClick={() => setWireframe(!wireframe)}
-            disabled={loading}
-          >
-            {wireframe ? "Solid View" : "Wireframe"}
-          </button>
         </div>
 
         <div className="canvas-container">

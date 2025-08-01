@@ -169,21 +169,16 @@ const Mission = () => {
         <h2 className="mission-title">Our Mission</h2>
         <div className="mission-text-container">
           <p className="mission-text">
-            We are the <strong>UATXcavators</strong>: a student team from the
-            University of Austin, a startup university built on truth, merit,
-            and bold ideals. We began with no funding, no lab, and no background
-            in tunneling—but we were fueled by vision and conviction.
+            We are a student engineering team from UATX, a startup university.
+            We began with no funding, no lab, and no background in tunneling.
           </p>
-          <p className="mission-text">
-            Competing against the world's top engineering schools, we don't seek
-            to diminish them. We aim to prove that <em>grit, not prestige</em>,
-            determines what's possible.
-          </p>
-          <p className="mission-text-highlight">
-            <span className="quote-mark quote-start">"</span>We're not just
-            building a tunnel. We're building proof.
-            <span className="quote-mark quote-end">"</span>
-          </p>
+          <ul className="mission-bullets">
+            <li>
+              Sent more sponsorship emails in 2 months than in our entire lives
+              (350+).
+            </li>
+            <li>Learned how to CAD and run simulations from scratch.</li>
+          </ul>
         </div>
 
         <div className="slide-indicators">
