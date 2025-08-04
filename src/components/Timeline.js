@@ -355,22 +355,6 @@ const Timeline = () => {
           })()}
         </div>
       )}
-
-      {/* Legend */}
-      <div className="timeline-legend">
-        <h4>Project Phases</h4>
-        <div className="legend-grid">
-          {categories.map((category) => (
-            <div key={category} className="legend-item">
-              <div
-                className="legend-color"
-                style={{ backgroundColor: getCategoryColor(category) }}
-              ></div>
-              <span>{category}</span>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 };

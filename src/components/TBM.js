@@ -17,7 +17,7 @@ const TBM = () => {
               <p>
                 We route conditioning tubes in the walls of our TBM like a
                 rocket nozzle. Conditioning the water makes cutting easier and
-                we keep the TBM cool 😎.
+                keeps the TBM cool 😎.
               </p>
             </div>
           </div>

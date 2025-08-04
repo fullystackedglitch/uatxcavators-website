@@ -169,15 +169,18 @@ const Mission = () => {
         <h2 className="mission-title">Our Mission</h2>
         <div className="mission-text-container">
           <p className="mission-text">
-            We are a student engineering team from UATX, a startup university.
-            We began with no funding, no lab, and no background in tunneling.
+            We are the student engineering team from UATX, a startup university.
+            We began with no funding, no lab, and no background in tunneling.{" "}
+            <span className="mission-text-gold">
+              We are turning a philosophy class whiteboard into a full-scale
+              engineering project.
+            </span>
           </p>
           <ul className="mission-bullets">
-            <li>
-              Sent more sponsorship emails in 2 months than in our entire lives
-              (350+).
-            </li>
+            <li>Sent 450+ sponsorship emails in 2 months.</li>
             <li>Learned how to CAD and run simulations from scratch.</li>
+            <li>Built our I/O system and electrical architecture.</li>
+            <li>Designed innovations for cooling, mucking, and de-clogging.</li>
           </ul>
         </div>
 
