@@ -275,7 +275,7 @@ const TBM = () => {
               rel="noopener noreferrer"
             >
               <img
-                src="/images/cable leader logo.png"
+                src="/images/Cable Leader logo.png"
                 alt="Cable Leader"
                 className="carousel-logo"
               />
@@ -286,7 +286,7 @@ const TBM = () => {
               rel="noopener noreferrer"
             >
               <img
-                src="/images/bud industries logo.png"
+                src="/images/Bud Industries logo.png"
                 alt="Bud Industries"
                 className="carousel-logo"
               />
@@ -420,7 +420,7 @@ const TBM = () => {
               rel="noopener noreferrer"
             >
               <img
-                src="/images/cable leader logo.png"
+                src="/images/Cable Leader logo.png"
                 alt="Cable Leader"
                 className="carousel-logo"
               />
@@ -431,7 +431,7 @@ const TBM = () => {
               rel="noopener noreferrer"
             >
               <img
-                src="/images/bud industries logo.png"
+                src="/images/Bud Industries logo.png"
                 alt="Bud Industries"
                 className="carousel-logo"
               />
