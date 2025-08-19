@@ -7,15 +7,22 @@
 }
 
 .tbm-section::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: 
-    radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 70% 60%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+  background: radial-gradient(
+      circle at 30% 40%,
+      rgba(212, 175, 55, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 70% 60%,
+      rgba(212, 175, 55, 0.05) 0%,
+      transparent 50%
+    );
   pointer-events: none;
 }
 
@@ -26,15 +33,39 @@
   z-index: 1;
 }
 
+.tbm-header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
 .tbm-title {
   font-size: 3rem;
   font-weight: 700;
   text-align: center;
-  margin-bottom: 24px;
   background: linear-gradient(45deg, #d4af37, #f4d03f);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  position: relative;
+  z-index: 2;
+}
+
+.tbm-floating-image {
+  position: fixed;
+  height: 3rem; /* Same height as title text */
+  width: auto;
+  right: 80px; /* Closer to right edge to avoid text obstruction */
+  top: 50%; /* Will be overridden by JavaScript */
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.1s ease-out;
+  pointer-events: none;
+  transform: translateY(-50%); /* Center vertically with title */
 }
 
 .tbm-intro {
@@ -73,7 +104,7 @@
 }
 
 .innovation-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -161,6 +192,119 @@
   font-weight: 600;
 }
 
+/* Design Progression Styles */
+.design-progression {
+  margin-top: 4rem;
+}
+
+.progression-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #d4af37;
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.progression-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #d4af37, #f4d03f);
+  border-radius: 2px;
+}
+
+.design-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.design-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.design-image {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  transition: all 0.3s ease;
+}
+
+.design-image:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+  border-color: #d4af37;
+}
+
+.design-label {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Sponsor Carousel Styles */
+.sponsor-carousel {
+  margin-top: 3rem;
+  overflow: hidden;
+  width: 100%;
+  background: rgba(26, 34, 56, 0.1);
+  border-radius: 8px;
+  padding: 1.5rem 0;
+  position: relative;
+}
+
+.carousel-track {
+  display: flex;
+  animation: scroll 80s linear infinite;
+  gap: 3rem;
+  align-items: center;
+  will-change: transform;
+}
+
+.carousel-logo {
+  height: 90px;
+  width: 120px;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  padding: 0.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  object-fit: contain;
+}
+
+.carousel-logo:hover {
+  opacity: 1;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  85% {
+    transform: translateX(calc(-13 * (120px + 1rem + 3rem)));
+  }
+  100% {
+    transform: translateX(calc(-13 * (120px + 1rem + 3rem)));
+  }
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .tbm-section {
@@ -213,6 +357,20 @@
   .spec-value {
     font-size: 1.1rem;
   }
+
+  .design-timeline {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .progression-title {
+    font-size: 1.8rem;
+  }
+
+  .carousel-logo {
+    height: 75px;
+    width: 100px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -232,4 +390,13 @@
   .specs-grid {
     grid-template-columns: 1fr;
   }
-} 
+
+  .carousel-logo {
+    height: 60px;
+    width: 80px;
+  }
+
+  .carousel-track {
+    gap: 2rem;
+  }
+}

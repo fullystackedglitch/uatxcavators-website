@@ -1,12 +1,123 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import "./TBM.css";
-import CADViewer from "./CADViewer";
 
 const TBM = () => {
+  const floatingImageRef = useRef(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!floatingImageRef.current) return;
+
+      const scrollY = window.scrollY;
+      const tbmSection = document.querySelector(".tbm-section");
+      const tbmTitle = document.querySelector(".tbm-title");
+      const designEvolution = document.querySelector(".design-progression");
+      const evolutionTitle = document.querySelector(".progression-title");
+
+      if (!tbmSection || !tbmTitle || !designEvolution || !evolutionTitle)
+        return;
+
+      const windowHeight = window.innerHeight;
+      const windowWidth = window.innerWidth;
+      const titleTop = tbmTitle.offsetTop;
+      const titleHeight = tbmTitle.offsetHeight;
+      const evolutionTitleTop = evolutionTitle.offsetTop;
+
+      // Start animation half a screen after "Design Evolution" hits top
+      const triggerPoint = evolutionTitleTop + windowHeight * 0.5;
+
+      if (scrollY < triggerPoint) {
+        floatingImageRef.current.style.opacity = 0;
+        return;
+      }
+
+      // Hide on small screens (mobile/tablet)
+      if (windowWidth < 1024) {
+        floatingImageRef.current.style.opacity = 0;
+        return;
+      }
+
+      const sectionTop = tbmSection.offsetTop;
+      const sectionHeight = tbmSection.offsetHeight;
+      const evolutionOffset = designEvolution.offsetTop - sectionTop;
+
+      // Calculate progress from when trigger point is reached
+      const animationStart = triggerPoint;
+      const animationEnd = triggerPoint + windowHeight * 1.5; // Animation lasts for 1.5 screen heights
+      const sectionProgress = Math.max(
+        0,
+        Math.min(
+          1,
+          (scrollY - animationStart) / (animationEnd - animationStart)
+        )
+      );
+
+      // Responsive positioning based on screen size
+      const isWideScreen = windowWidth >= 1400;
+      const isDesktop = windowWidth >= 1024;
+
+      // Starting position: close to right edge to avoid text obstruction
+      const startX = isWideScreen ? -120 : -80;
+      const startY = 0; // Align with title baseline
+
+      // Ending position: travel farther down to land on actual design images
+      const endX = isWideScreen ? -200 : -150;
+      const endY = evolutionOffset + windowHeight * 0.5 + 200; // Travel half a page further down + 200px lower
+
+      // Zigzag movement - smaller amplitude to stay on right side
+      const zigzagAmplitude = isWideScreen ? 60 : 40;
+      const zigzagFrequency = 3;
+      const zigzagOffset =
+        Math.sin(sectionProgress * Math.PI * zigzagFrequency) * zigzagAmplitude;
+
+      // Calculate current position
+      const currentX =
+        startX + (endX - startX) * sectionProgress + zigzagOffset;
+      const currentY = startY + (endY - startY) * sectionProgress;
+
+      // Size growth - only starts growing at 75% progress
+      let scale = 1; // Default size
+      if (sectionProgress > 0.75) {
+        const growthProgress = (sectionProgress - 0.75) / 0.25; // 0 to 1 in the last 25%
+        scale = 1 + growthProgress * 7; // Grows from 1x to 8x in final 25%
+      }
+
+      // Calculate title position on screen for initial placement
+      const titleScreenPosition = titleTop - scrollY;
+      const initialY = Math.max(20, titleScreenPosition + titleHeight / 2);
+
+      // Current position for animation
+      const finalY = initialY + currentY;
+
+      // Apply transformations
+      floatingImageRef.current.style.right = `${Math.abs(currentX)}px`;
+      floatingImageRef.current.style.top = `${finalY}px`;
+      floatingImageRef.current.style.transform = `scale(${scale}) translateY(-50%)`;
+
+      // Visibility - show immediately when triggered
+      const opacity =
+        sectionProgress > 0.9 ? 1 - (sectionProgress - 0.9) * 10 : 0.8;
+      floatingImageRef.current.style.opacity = Math.max(0, opacity);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Initial call
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <section className="tbm-section">
       <div className="tbm-container">
-        <h2 className="tbm-title">The TBM</h2>
+        <div className="tbm-header">
+          <h2 className="tbm-title">The TBM</h2>
+          <img
+            ref={floatingImageRef}
+            src="/images/august tbm screenshot.png"
+            alt="TBM Animation"
+            className="tbm-floating-image"
+          />
+        </div>
 
         <div className="innovations-grid">
           <div className="innovation-card">
@@ -60,10 +171,328 @@ const TBM = () => {
           </div>
         </div>
 
-        <CADViewer
-          modelUrl="/models/Assembly 1.gltf"
-          title="Interactive TBM Design"
-        />
+        <div className="design-progression">
+          <h3 className="progression-title">Design Evolution</h3>
+          <div className="design-timeline">
+            <div className="design-item">
+              <img
+                src="/images/june tbm screenshot.png"
+                alt="June TBM Design"
+                className="design-image"
+              />
+              <p className="design-label">June</p>
+            </div>
+            <div className="design-item">
+              <img
+                src="/images/july tbm screenshot.png"
+                alt="July TBM Design"
+                className="design-image"
+              />
+              <p className="design-label">July</p>
+            </div>
+            <div className="design-item">
+              <img
+                src="/images/august tbm screenshot.png"
+                alt="August TBM Design"
+                className="design-image"
+              />
+              <p className="design-label">August</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="sponsor-carousel">
+          <div className="carousel-track">
+            <a
+              href="https://www.simscale.com/academic-program/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/simscale sponsor logo.svg"
+                alt="SimScale"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://master-builders-solutions.com/en-us/products/masterroc/masterroc-acp-214/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Master-Builders-Solutions_Logo_Color.svg.png"
+                alt="Master Builders Solutions"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.mscdirect.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/msc industrial logo.png"
+                alt="MSC Industrial"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://about.automationdirect.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/automation direct screenshot.png"
+                alt="Automation Direct"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.meanwell.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/updated meanwell logo.png"
+                alt="MEAN WELL"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.surewerx.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/SureWerx Logo.jpg"
+                alt="SureWerx"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.cableleader.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/cable leader logo.png"
+                alt="Cable Leader"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.budind.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/bud industries logo.png"
+                alt="Bud Industries"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://fkengineering.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Logo-FK Engineering below-transparent-high resolution.png"
+                alt="FK Engineering"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://standardmetrics.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Standard Metrics updated logo.png"
+                alt="Standard Metrics"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://ezsbc.shop/?srsltid=AfmBOop8S1bLegzS21TkCgbTkllzOL5YjYOyxIs0LNCXpvc4nXA39caX"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/EzSBC logo.png"
+                alt="EzSBC"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://peerbasics.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/updated peerbasics logo.png"
+                alt="PeerBasics"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.sunbeltrentals.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Sunbelt Rentals Logo.jpg"
+                alt="Sunbelt Rentals"
+                className="carousel-logo"
+              />
+            </a>
+
+            {/* Duplicate set for seamless loop */}
+            <a
+              href="https://www.simscale.com/academic-program/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/simscale sponsor logo.svg"
+                alt="SimScale"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://master-builders-solutions.com/en-us/products/masterroc/masterroc-acp-214/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Master-Builders-Solutions_Logo_Color.svg.png"
+                alt="Master Builders Solutions"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.mscdirect.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/msc industrial logo.png"
+                alt="MSC Industrial"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://about.automationdirect.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/automation direct screenshot.png"
+                alt="Automation Direct"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.meanwell.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/updated meanwell logo.png"
+                alt="MEAN WELL"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.surewerx.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/SureWerx Logo.jpg"
+                alt="SureWerx"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.cableleader.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/cable leader logo.png"
+                alt="Cable Leader"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.budind.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/bud industries logo.png"
+                alt="Bud Industries"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://fkengineering.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Logo-FK Engineering below-transparent-high resolution.png"
+                alt="FK Engineering"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://standardmetrics.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Standard Metrics updated logo.png"
+                alt="Standard Metrics"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://ezsbc.shop/?srsltid=AfmBOop8S1bLegzS21TkCgbTkllzOL5YjYOyxIs0LNCXpvc4nXA39caX"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/EzSBC logo.png"
+                alt="EzSBC"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://peerbasics.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/updated peerbasics logo.png"
+                alt="PeerBasics"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.sunbeltrentals.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Sunbelt Rentals Logo.jpg"
+                alt="Sunbelt Rentals"
+                className="carousel-logo"
+              />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

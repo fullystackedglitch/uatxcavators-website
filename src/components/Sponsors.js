@@ -11,15 +11,13 @@ const Sponsors = () => {
       name: "SimScale",
       tier: "Shai Hulud Founding Sponsor",
       link: "https://www.simscale.com/academic-program/",
-      description: `We are grateful for SimScale's Academic Sponsorship Plan, which includes:
+      description: `SimScale's Academic Sponsorship Plan includes:
 
 Access to private projects
 Shared team dashboard
-One team account
 5,000 core hours per team (annually)
-One-time 12-month access
 
-Both the CFD and FEA analyses will help optimize our TBM design.`,
+CFD and FEA analyses help optimize our TBM design.`,
     },
     {
       src: "/images/Master-Builders-Solutions_Logo_Color.svg.png",
@@ -27,52 +25,230 @@ Both the CFD and FEA analyses will help optimize our TBM design.`,
       name: "Master Builders Solutions",
       tier: "Shai Hulud Founding Sponsor",
       link: "https://master-builders-solutions.com/en-us/products/masterroc/masterroc-acp-214/",
-      description: `We are grateful for Master Builders Solutions' supply of MasterRoc ACP 214 anti‑clay polymer:
+      description: `Master Builders Solutions supplies MasterRoc ACP 214 anti‑clay polymer:
 
 Improves soil conditioning for clay‑rich ground
 Reduces cutterhead torque and sticking
-Enhances TBM excavation efficiency and reliability`,
+Enhances TBM excavation efficiency`,
+    },
+    {
+      src: "/images/msc industrial logo.png",
+      alt: "MSC Industrial - Industrial supplies and tools",
+      name: "MSC Industrial",
+      tier: "Shai Hulud Founding Sponsor",
+      link: "https://www.mscdirect.com/",
+      description: `MSC Industrial provides comprehensive industrial supplies:
+
+Wide range of cutting tools and equipment
+Quality industrial supplies
+Expert technical support and consultation
+Reliable supply chain for project needs`,
+    },
+    {
+      src: "/images/automation direct screenshot.png",
+      alt: "Automation Direct - Industrial automation and control",
+      name: "Automation Direct",
+      tier: "TBM Partner",
+      link: "https://about.automationdirect.com/",
+      description: `Automation Direct provides critical automation components:
+
+HMI (Human Machine Interface) systems
+Protective covers and enclosures
+Safety relay systems
+PLC (Programmable Logic Controller) equipment
+
+These components are essential for our TBM's control and safety systems.`,
+    },
+    {
+      src: "/images/updated meanwell logo.png",
+      alt: "MEAN WELL - Power supply solutions",
+      name: "MEAN WELL",
+      tier: "TBM Partner",
+      link: "https://www.meanwell.com/",
+      description: `MEAN WELL supplies high-quality power systems:
+
+2 RSP-750-24 power supply units
+Reliable 24V DC power conversion
+Industrial-grade power solutions
+Essential for TBM electrical systems`,
+    },
+    {
+      src: "/images/SureWerx Logo.jpg",
+      alt: "SureWerx - Safety equipment and PPE",
+      name: "SureWerx",
+      tier: "TBM Partner",
+      link: "https://www.surewerx.com/",
+      description: `SureWerx provides comprehensive safety PPE equipment:
+
+Safety hard hats with premium crown protection
+Hi-visibility safety jackets and protective wear
+Electrical safety gloves and specialized equipment
+N95 respirators and protective breathing equipment
+Essential safety gear for TBM operation and testing`,
+    },
+    {
+      src: "/images/cable leader logo.png",
+      alt: "Cable Leader - Ethernet cabling and equipment",
+      name: "Cable Leader",
+      tier: "TBM Partner",
+      link: "https://www.cableleader.com/",
+      description: `Cable Leader supplies essential networking infrastructure:
+
+High-quality ethernet cabling solutions
+Professional networking equipment and connectors
+Reliable data transmission components
+Critical infrastructure for TBM communication systems`,
+    },
+    {
+      src: "/images/bud industries logo.png",
+      alt: "Bud Industries - Electronic enclosures and cases",
+      name: "Bud Industries",
+      tier: "TBM Partner",
+      link: "https://www.budind.com/",
+      description: `Bud Industries provides protective enclosure solutions:
+
+High-quality electronic enclosures
+Protective cases for control systems
+Industrial-grade housing solutions
+Essential protection for TBM electrical components`,
+    },
+    {
+      src: "/images/Logo-FK Engineering below-transparent-high resolution.png",
+      alt: "FK Engineering - Engineering consulting",
+      name: "FK Engineering",
+      tier: "Groundhog Supporter",
+      link: "https://fkengineering.com/",
+      description: `FK Engineering provides cash sponsorship and engineering expertise:
+
+Professional engineering consultation
+Financial support for project development
+Technical guidance and industry insights
+Partnership in innovative tunnel boring solutions`,
+    },
+    {
+      src: "/images/Standard Metrics updated logo.png",
+      alt: "Standard Metrics - Data analytics and metrics",
+      name: "Standard Metrics",
+      tier: "Groundhog Supporter",
+      link: "https://standardmetrics.io/",
+      description: `Standard Metrics provides financial support:
+
+Cash sponsorship for project development
+Support for innovative engineering solutions
+Partnership in advancing tunneling technology
+Investment in student-led engineering projects`,
+    },
+    {
+      src: "/images/EzSBC logo.png",
+      alt: "EzSBC - Single board computers and electronics",
+      name: "EzSBC",
+      tier: "Groundhog Supporter",
+      link: "https://ezsbc.shop/?srsltid=AfmBOop8S1bLegzS21TkCgbTkllzOL5YjYOyxIs0LNCXpvc4nXA39caX",
+      description: `EzSBC supplies essential microcontroller systems:
+
+ESP32 microcontrollers for system control
+WiFi connectivity modules
+Embedded computing solutions
+Critical components for TBM automation`,
+    },
+    {
+      src: "/images/updated peerbasics logo.png",
+      alt: "PeerBasics - Safety equipment and PPE",
+      name: "PeerBasics",
+      tier: "Groundhog Supporter",
+      link: "https://peerbasics.com/",
+      description: `PeerBasics provides essential safety equipment:
+
+High-visibility safety vests
+Personal protective equipment (PPE)
+Worker safety solutions
+Ensuring safe operation during TBM testing`,
+    },
+    {
+      src: "/images/Sunbelt Rentals Logo.jpg",
+      alt: "Sunbelt Rentals - Equipment rental services",
+      name: "Sunbelt Rentals",
+      tier: "Groundhog Supporter",
+      link: "https://www.sunbeltrentals.com/",
+      description: `Sunbelt Rentals provides specialized lifting equipment:
+
+Duct lift equipment for material handling
+Professional-grade rental equipment
+Support for TBM assembly and testing
+Essential tools for project construction`,
     },
   ];
 
+  // Group sponsors by tier
+  const groupedSponsors = sponsors.reduce((acc, sponsor) => {
+    if (!acc[sponsor.tier]) {
+      acc[sponsor.tier] = [];
+    }
+    acc[sponsor.tier].push(sponsor);
+    return acc;
+  }, {});
+
+  const tierOrder = [
+    "Shai Hulud Founding Sponsor",
+    "TBM Partner",
+    "Groundhog Supporter",
+  ];
+
   return (
-    <section className="section">
-      <h2 className="section-title">Our Sponsors</h2>
-      <div className="sponsor-logos">
-        {sponsors.map((sponsor, index) => (
-          <div
-            key={index}
-            className="sponsor-container"
-            onMouseEnter={() => setHoveredSponsor(index)}
-            onMouseLeave={() => setHoveredSponsor(null)}
-          >
-            <a
-              href={sponsor.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sponsor-link"
-            >
-              <img
-                src={sponsor.src}
-                alt={sponsor.alt}
-                className="sponsor-logo"
-              />
-            </a>
-            <div className="sponsor-tier">{sponsor.tier}</div>
-            {hoveredSponsor === index && (
-              <div className="sponsor-tooltip">
-                <div className="tooltip-content">
-                  {sponsor.description.split("\n").map((line, lineIndex) => (
-                    <div key={lineIndex} className="tooltip-line">
-                      {line}
+    <section className="section sponsors-section">
+      <div className="sponsors-content">
+        <h2 className="section-title">Our Sponsors</h2>
+        {tierOrder.map((tierName) => {
+          const tierSponsors = groupedSponsors[tierName] || [];
+          if (tierSponsors.length === 0) return null;
+
+          return (
+            <div key={tierName} className="sponsor-tier-section">
+              <h3 className="tier-title">{tierName}s</h3>
+              <div className="sponsor-logos">
+                {tierSponsors.map((sponsor, index) => {
+                  const globalIndex = sponsors.findIndex((s) => s === sponsor);
+                  return (
+                    <div
+                      key={globalIndex}
+                      className="sponsor-container"
+                      onMouseEnter={() => setHoveredSponsor(globalIndex)}
+                      onMouseLeave={() => setHoveredSponsor(null)}
+                    >
+                      <a
+                        href={sponsor.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="sponsor-link"
+                      >
+                        <img
+                          src={sponsor.src}
+                          alt={sponsor.alt}
+                          className="sponsor-logo"
+                        />
+                      </a>
+                      <div className="sponsor-name">{sponsor.name}</div>
+                      {hoveredSponsor === globalIndex && (
+                        <div className="sponsor-tooltip">
+                          <div className="tooltip-content">
+                            {sponsor.description
+                              .split("\n")
+                              .map((line, lineIndex) => (
+                                <div key={lineIndex} className="tooltip-line">
+                                  {line}
+                                </div>
+                              ))}
+                          </div>
+                          <div className="tooltip-arrow"></div>
+                        </div>
+                      )}
                     </div>
-                  ))}
-                </div>
-                <div className="tooltip-arrow"></div>
+                  );
+                })}
               </div>
-            )}
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

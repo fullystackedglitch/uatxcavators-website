@@ -6,23 +6,33 @@ const Team = () => {
   const teamMembers = [
     {
       name: "Judah Levin",
-      role: "Lead Mechanical",
+      role: "Motor + Propulsion",
       image: "/images/judah headshot.jpeg",
+      link: "https://www.linkedin.com/in/judah-levin/",
     },
     {
       name: "Eitan Zarin",
-      role: "Lead Electrical",
+      role: "I/O + Control Panel",
       image: "/images/eitan headshot xcavators.jpeg",
+      link: "https://www.linkedin.com/in/eitanzarin/",
     },
     {
       name: "Max Weinstein",
-      role: "Lead Software",
-      image: "/images/max headshot.jpeg",
+      role: "Programming",
+      image: "/images/max clean headshot.jpg",
+      link: "https://www.linkedin.com/in/maxjweinstein/",
     },
     {
-      name: "Sam Indyk",
-      role: "Lead Chemical",
+      name: "Samuel Indyk",
+      role: "Chemical",
       image: "/images/samuel headshot.jpeg",
+      link: "https://www.linkedin.com/in/samuel-indyk-b790b1272/",
+    },
+    {
+      name: "Thomas Olson",
+      role: "Cutter head + spray nozzles",
+      image: "/images/Thomas Olson headshot.jpg",
+      link: "https://www.linkedin.com/in/thomaslukeolson/",
     },
   ];
 
@@ -31,11 +41,13 @@ const Team = () => {
       name: "Dave Ruth",
       role: "Dean of STEM, UATX",
       image: "/images/david ruth headshot.jpg",
+      link: "https://www.uaustin.org/people/david-ruth",
     },
     {
       name: "Phil Greenwald",
-      role: "Director of Future Labs, UATX",
+      role: "Executive Director of Future Labs, UATX",
       image: "/images/phil greenwald headshot.webp",
+      link: "https://www.uaustin.org/people/phil-greenwald",
     },
   ];
 

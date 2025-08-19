@@ -8,7 +8,7 @@ const Timeline = () => {
     {
       category: "Funding",
       taskName: "Secure $1,011: all software costs",
-      owner: "Judah Levin",
+      owner: "",
       startDate: "6/24/2025",
       endDate: "6/28/2025",
     },
@@ -229,12 +229,12 @@ const Timeline = () => {
   const minDate = new Date(Math.min(...allDates));
   const maxDate = new Date(Math.max(...allDates));
 
-  // Create time periods (weekly intervals)
+  // Create time periods (monthly intervals)
   const timePeriods = [];
-  const currentDate = new Date(minDate);
+  const currentDate = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
   while (currentDate <= maxDate) {
     timePeriods.push(new Date(currentDate));
-    currentDate.setDate(currentDate.getDate() + 14); // Add 14 days for bi-weekly
+    currentDate.setMonth(currentDate.getMonth() + 1); // Add 1 month
   }
 
   const getTaskPosition = (task) => {
@@ -263,9 +263,6 @@ const Timeline = () => {
   return (
     <section className="timeline-section">
       <h2 className="timeline-title">Project Timeline</h2>
-      <p className="timeline-subtitle">
-        Gantt chart showing parallel development phases
-      </p>
 
       <div className="gantt-container">
         {/* Time axis - horizontal across the top */}
@@ -273,8 +270,7 @@ const Timeline = () => {
           {timePeriods.map((period, index) => (
             <div key={index} className="time-period">
               {period.toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
+                month: "long",
               })}
             </div>
           ))}

@@ -177,7 +177,9 @@ const Mission = () => {
             </span>
           </p>
           <ul className="mission-bullets">
-            <li>Sent 450+ sponsorship emails in 2 months.</li>
+            <li>
+              Sent 750+ sponsorship emails to secure funding and partnerships.
+            </li>
             <li>Learned how to CAD and run simulations from scratch.</li>
             <li>Built our I/O system and electrical architecture.</li>
             <li>Designed innovations for cooling, mucking, and de-clogging.</li>

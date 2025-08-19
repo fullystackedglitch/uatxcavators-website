@@ -25,7 +25,7 @@ const BecomeASponsor = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (formData.firstName && formData.email && formData.company) {
+    if (formData.firstName && formData.email) {
       setIsLoading(true);
       setError("");
 
@@ -40,13 +40,16 @@ const BecomeASponsor = () => {
           from_email: formData.email,
           company: formData.company,
           to_email: "uatxcavators@gmail.com",
-          subject: `New Sponsorship Inquiry from ${formData.company}`,
+          subject: `New Sponsorship Inquiry${
+            formData.company ? ` from ${formData.company}` : ""
+          }`,
           message: `New Sponsorship Inquiry
 
 Contact Information:
 - Name: ${formData.firstName} ${formData.lastName}
-- Email: ${formData.email}
-- Company: ${formData.company}
+- Email: ${formData.email}${
+            formData.company ? `\n- Company: ${formData.company}` : ""
+          }
 
 Please follow up with this potential sponsor regarding our sponsorship tiers and opportunities.
 
@@ -108,22 +111,25 @@ UATXcavators Website`,
   if (isSubmitted) {
     return (
       <section className="sponsor-section">
-        <h2 className="sponsor-title">Thank you, {formData.firstName}!</h2>
-        <p className="sponsor-subtitle">
-          We have received your sponsorship inquiry for {formData.company} and
-          will be in touch soon at {formData.email}.
-        </p>
-
-        <div className="sponsor-contact">
-          <p>
-            Questions? Email us directly at:
-            <a href="mailto:uatxcavators@gmail.com" className="sponsor-email">
-              uatxcavators@gmail.com
-            </a>
+        <div className="sponsor-content">
+          <h2 className="sponsor-title">Thank you, {formData.firstName}!</h2>
+          <p className="sponsor-subtitle">
+            We have received your sponsorship inquiry
+            {formData.company ? ` for ${formData.company}` : ""} and will be in
+            touch soon at {formData.email}.
           </p>
-          <button onClick={() => setIsSubmitted(false)} className="back-btn">
-            Submit Another Inquiry
-          </button>
+
+          <div className="sponsor-contact">
+            <p>
+              Questions? Email us directly at:
+              <a href="mailto:uatxcavators@gmail.com" className="sponsor-email">
+                uatxcavators@gmail.com
+              </a>
+            </p>
+            <button onClick={() => setIsSubmitted(false)} className="back-btn">
+              Submit Another Inquiry
+            </button>
+          </div>
         </div>
       </section>
     );
@@ -131,100 +137,101 @@ UATXcavators Website`,
 
   return (
     <section className="sponsor-section">
-      <h2 className="sponsor-title">Become a Sponsor</h2>
-      <p className="sponsor-subtitle">
-        Help us build the future of vertical drilling. Join our mission to prove
-        that grit beats prestige.
-      </p>
-
-      {/* Sponsorship Tiers Display */}
-      <div className="tiers-container">
-        {tiers.map((tier, index) => (
-          <div key={index} className="tier-card">
-            <div className="tier-header">
-              <h3 className="tier-name">{tier.name}</h3>
-              <p className="tier-contribution">{tier.contribution}</p>
-            </div>
-            <div className="tier-benefits">
-              <h4>Benefits:</h4>
-              <ul>
-                {tier.benefits.map((benefit, benefitIndex) => (
-                  <li key={benefitIndex}>{benefit}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Contact Form */}
-      <div className="sponsor-form-section">
-        <h3 className="form-title">Interested in Sponsoring?</h3>
-        <p className="form-subtitle">
-          Fill out the form below and we will reach out to you with more
-          details.
+      <div className="sponsor-content">
+        <h2 className="sponsor-title">Become a Sponsor</h2>
+        <p className="sponsor-subtitle">
+          Help us build the future of tunneling. Join our mission to prove that
+          grit beats prestige.
         </p>
 
-        <form onSubmit={handleSubmit} className="sponsor-form">
-          <div className="form-row">
+        {/* Sponsorship Tiers Display */}
+        <div className="tiers-container">
+          {tiers.map((tier, index) => (
+            <div key={index} className="tier-card">
+              <div className="tier-header">
+                <h3 className="tier-name">{tier.name}</h3>
+                <p className="tier-contribution">{tier.contribution}</p>
+              </div>
+              <div className="tier-benefits">
+                <h4>Benefits:</h4>
+                <ul>
+                  {tier.benefits.map((benefit, benefitIndex) => (
+                    <li key={benefitIndex}>{benefit}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Contact Form */}
+        <div className="sponsor-form-section">
+          <h3 className="form-title">Interested in Sponsoring?</h3>
+          <p className="form-subtitle">
+            Fill out the form below and we will reach out to you with more
+            details.
+          </p>
+
+          <form onSubmit={handleSubmit} className="sponsor-form">
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="firstName">First Name *</label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  value={formData.firstName}
+                  onChange={handleInputChange}
+                  required
+                  placeholder="Enter your first name"
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="lastName">Last Name</label>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  value={formData.lastName}
+                  onChange={handleInputChange}
+                  placeholder="Enter your last name"
+                />
+              </div>
+            </div>
+
             <div className="form-group">
-              <label htmlFor="firstName">First Name *</label>
+              <label htmlFor="email">Email Address *</label>
               <input
-                type="text"
-                id="firstName"
-                name="firstName"
-                value={formData.firstName}
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
                 onChange={handleInputChange}
                 required
-                placeholder="Enter your first name"
+                placeholder="Enter your email address"
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="lastName">Last Name</label>
+              <label htmlFor="company">Company</label>
               <input
                 type="text"
-                id="lastName"
-                name="lastName"
-                value={formData.lastName}
+                id="company"
+                name="company"
+                value={formData.company}
                 onChange={handleInputChange}
-                placeholder="Enter your last name"
+                placeholder="Enter your company name (optional)"
               />
             </div>
-          </div>
 
-          <div className="form-group">
-            <label htmlFor="email">Email Address *</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleInputChange}
-              required
-              placeholder="Enter your email address"
-            />
-          </div>
+            {error && <div className="error-message">{error}</div>}
 
-          <div className="form-group">
-            <label htmlFor="company">Company *</label>
-            <input
-              type="text"
-              id="company"
-              name="company"
-              value={formData.company}
-              onChange={handleInputChange}
-              required
-              placeholder="Enter your company name"
-            />
-          </div>
-
-          {error && <div className="error-message">{error}</div>}
-
-          <button type="submit" className="submit-btn" disabled={isLoading}>
-            {isLoading ? "Sending..." : "Send Sponsorship Inquiry"}
-          </button>
-        </form>
+            <button type="submit" className="submit-btn" disabled={isLoading}>
+              {isLoading ? "Sending..." : "Send Sponsorship Inquiry"}
+            </button>
+          </form>
+        </div>
       </div>
     </section>
   );
