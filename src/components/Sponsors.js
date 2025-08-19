@@ -87,7 +87,7 @@ N95 respirators and protective breathing equipment
 Essential safety gear for TBM operation and testing`,
     },
     {
-      src: "/images/cable leader logo.png",
+      src: "/images/Cable Leader logo.png",
       alt: "Cable Leader - Ethernet cabling and equipment",
       name: "Cable Leader",
       tier: "TBM Partner",
@@ -100,7 +100,7 @@ Reliable data transmission components
 Critical infrastructure for TBM communication systems`,
     },
     {
-      src: "/images/bud industries logo.png",
+      src: "/images/Bud Industries logo.png",
       alt: "Bud Industries - Electronic enclosures and cases",
       name: "Bud Industries",
       tier: "TBM Partner",
