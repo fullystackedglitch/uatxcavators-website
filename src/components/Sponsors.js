@@ -6,6 +6,19 @@ const Sponsors = () => {
 
   const sponsors = [
     {
+      src: "/images/UDH Logo Stacked FULL - 300dpi.jpg",
+      alt: "Ulysses Diversified Holdings - Investment and diversified holdings",
+      name: "Ulysses Diversified Holdings",
+      tier: "Shai Hulud Founding Sponsor",
+      link: "#",
+      description: `Ulysses Diversified Holdings provides foundational support:
+
+Major founding sponsor investment
+Strategic partnership in tunneling innovation
+Support for advanced engineering projects
+Commitment to next-generation infrastructure`,
+    },
+    {
       src: "/images/simscale sponsor logo.svg",
       alt: "SimScale - Cloud-based simulation platform",
       name: "SimScale",

@@ -204,6 +204,17 @@ const TBM = () => {
         <div className="sponsor-carousel">
           <div className="carousel-track">
             <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/UDH Logo Stacked FULL - 300dpi.jpg"
+                alt="Ulysses Diversified Holdings"
+                className="carousel-logo"
+              />
+            </a>
+            <a
               href="https://www.simscale.com/academic-program/"
               target="_blank"
               rel="noopener noreferrer"
@@ -348,6 +359,17 @@ const TBM = () => {
             </a>
 
             {/* Duplicate set for seamless loop */}
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/UDH Logo Stacked FULL - 300dpi.jpg"
+                alt="Ulysses Diversified Holdings"
+                className="carousel-logo"
+              />
+            </a>
             <a
               href="https://www.simscale.com/academic-program/"
               target="_blank"
