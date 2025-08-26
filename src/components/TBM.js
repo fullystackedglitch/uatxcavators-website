@@ -203,14 +203,10 @@ const TBM = () => {
 
         <div className="sponsor-carousel">
           <div className="carousel-track">
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://www.ulyssesholdings.com/" target="_blank" rel="noopener noreferrer">
               <img
                 src="/images/UDH Logo Stacked FULL - 300dpi.jpg"
-                alt="Ulysses Diversified Holdings"
+                alt="Ulysses Holdings"
                 className="carousel-logo"
               />
             </a>
@@ -359,14 +355,10 @@ const TBM = () => {
             </a>
 
             {/* Duplicate set for seamless loop */}
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://www.ulyssesholdings.com/" target="_blank" rel="noopener noreferrer">
               <img
                 src="/images/UDH Logo Stacked FULL - 300dpi.jpg"
-                alt="Ulysses Diversified Holdings"
+                alt="Ulysses Holdings"
                 className="carousel-logo"
               />
             </a>

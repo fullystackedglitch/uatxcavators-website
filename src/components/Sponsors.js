@@ -7,16 +7,13 @@ const Sponsors = () => {
   const sponsors = [
     {
       src: "/images/UDH Logo Stacked FULL - 300dpi.jpg",
-      alt: "Ulysses Diversified Holdings - Investment and diversified holdings",
-      name: "Ulysses Diversified Holdings",
+      alt: "Ulysses Holdings - Investment and business development",
+      name: "Ulysses Holdings",
       tier: "Shai Hulud Founding Sponsor",
-      link: "#",
-      description: `Ulysses Diversified Holdings provides foundational support:
+      link: "https://www.ulyssesholdings.com/",
+      description: `Major founding sponsor - cash
 
-Major founding sponsor investment
-Strategic partnership in tunneling innovation
-Support for advanced engineering projects
-Commitment to next-generation infrastructure`,
+Ulysses Holdings develops, finances, and supports high-growth companies through investments and professional support. UH is a long-term partner for the world's most innovative entrepreneurs.`,
     },
     {
       src: "/images/simscale sponsor logo.svg",
