@@ -203,7 +203,11 @@ const TBM = () => {
 
         <div className="sponsor-carousel">
           <div className="carousel-track">
-            <a href="https://www.ulyssesholdings.com/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.ulyssesholdings.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src="/images/UDH Logo Stacked FULL - 300dpi.jpg"
                 alt="Ulysses Holdings"
@@ -350,12 +354,27 @@ const TBM = () => {
               <img
                 src="/images/Sunbelt Rentals Logo.jpg"
                 alt="Sunbelt Rentals"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.agspray.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/AgSpray_Logo_18.jpg"
+                alt="AG Spray Equipment"
                 className="carousel-logo"
               />
             </a>
 
             {/* Duplicate set for seamless loop */}
-            <a href="https://www.ulyssesholdings.com/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.ulyssesholdings.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src="/images/UDH Logo Stacked FULL - 300dpi.jpg"
                 alt="Ulysses Holdings"
@@ -502,6 +521,17 @@ const TBM = () => {
               <img
                 src="/images/Sunbelt Rentals Logo.jpg"
                 alt="Sunbelt Rentals"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.agspray.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/AgSpray_Logo_18.jpg"
+                alt="AG Spray Equipment"
                 className="carousel-logo"
               />
             </a>

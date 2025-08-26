@@ -187,6 +187,20 @@ Professional-grade rental equipment
 Support for TBM assembly and testing
 Essential tools for project construction`,
     },
+    {
+      src: "/images/AgSpray_Logo_18.jpg",
+      alt: "AG Spray Equipment - Agricultural and fluid handling equipment",
+      name: "AG Spray Equipment",
+      tier: "Groundhog Supporter",
+      link: "https://www.agspray.com/",
+      description: `AG Spray Equipment supplies high-performance pump systems:
+
+Model #5059-1310-D011 12V electric diaphragm pump
+5.3 GPM flow rate with 60 PSI pressure capability
+Viton® valves and Santoprene® diaphragm for durability
+Self-priming up to 8 feet with automatic demand switch
+Essential for TBM fluid handling and conditioning systems`,
+    },
   ];
 
   // Group sponsors by tier
