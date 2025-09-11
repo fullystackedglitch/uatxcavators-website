@@ -55,6 +55,27 @@ Expert technical support and consultation
 Reliable supply chain for project needs`,
     },
     {
+      src: "/images/Brackenridge Field Laboratory logo.png",
+      alt: "Brackenridge Field Laboratory - Testing site provider",
+      name: "Brackenridge Field Laboratory",
+      tier: "Shai Hulud Founding Sponsor",
+      link: "https://fieldstations.utexas.edu/field-stations/brackenridge-field-laboratory",
+      description: `Brackenridge Field Laboratory provides the testing site:
+
+82 acre tract of land for field testing
+Research facility operated by UT Austin`,
+    },
+    {
+      src: "/images/philip and susan klein logo.png",
+      alt: "Philip and Susan Klein - Cash sponsors",
+      name: "Philip and Susan Klein",
+      tier: "TBM Partner",
+      link: "",
+      description: `Philip and Susan Klein Sponsorship:
+
+We are grateful for Philip and Susan Klein's cash sponsorship, which will be incredibly helpful in purchasing parts and giving us the opportunity to acquire that are more rare or not sponsored in-kind. Huge thanks!`,
+    },
+    {
       src: "/images/automation direct screenshot.png",
       alt: "Automation Direct - Industrial automation and control",
       name: "Automation Direct",
@@ -121,6 +142,18 @@ High-quality electronic enclosures
 Protective cases for control systems
 Industrial-grade housing solutions
 Essential protection for TBM electrical components`,
+    },
+    {
+      src: "/images/Trystar logo.png",
+      alt: "Trystar - Power distribution solutions",
+      name: "Trystar",
+      tier: "TBM Partner",
+      link: "https://www.trystar.com/",
+      description: `Trystar provides power distribution solutions:
+
+Power distribution box for TBM electrical systems
+Reliable power management equipment
+Essential for safe and efficient power distribution`,
     },
     {
       src: "/images/Logo-FK Engineering below-transparent-high resolution.png",
@@ -201,6 +234,17 @@ Viton® valves and Santoprene® diaphragm for durability
 Self-priming up to 8 feet with automatic demand switch
 Essential for TBM fluid handling and conditioning systems`,
     },
+    {
+      src: "/images/Valin-Process-Control-and-Automation-Trademark-Logo.png",
+      alt: "Valin - Motion control and automation solutions",
+      name: "Valin",
+      tier: "Groundhog Supporter",
+      link: "https://www.valin.com/",
+      description: `Valin supplies advanced motion control solutions:
+
+Linear actuators for TBM mechanical systems
+Precision automation components for tunneling operations`,
+    },
   ];
 
   // Group sponsors by tier
@@ -239,18 +283,37 @@ Essential for TBM fluid handling and conditioning systems`,
                       onMouseEnter={() => setHoveredSponsor(globalIndex)}
                       onMouseLeave={() => setHoveredSponsor(null)}
                     >
-                      <a
-                        href={sponsor.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="sponsor-link"
-                      >
-                        <img
-                          src={sponsor.src}
-                          alt={sponsor.alt}
-                          className="sponsor-logo"
-                        />
-                      </a>
+                      {sponsor.src ? (
+                        <a
+                          href={sponsor.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="sponsor-link"
+                        >
+                          <img
+                            src={sponsor.src}
+                            alt={sponsor.alt}
+                            className="sponsor-logo"
+                          />
+                        </a>
+                      ) : (
+                        <div className="sponsor-text-only">
+                          {sponsor.link ? (
+                            <a
+                              href={sponsor.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="sponsor-text-link"
+                            >
+                              {sponsor.name}
+                            </a>
+                          ) : (
+                            <span className="sponsor-text-name">
+                              {sponsor.name}
+                            </span>
+                          )}
+                        </div>
+                      )}
                       <div className="sponsor-name">{sponsor.name}</div>
                       {hoveredSponsor === globalIndex && (
                         <div className="sponsor-tooltip">

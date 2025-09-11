@@ -203,6 +203,13 @@ const TBM = () => {
 
         <div className="sponsor-carousel">
           <div className="carousel-track">
+            <a href="" className="carousel-logo-link">
+              <img
+                src="/images/philip and susan klein logo.png"
+                alt="Philip and Susan Klein"
+                className="carousel-logo"
+              />
+            </a>
             <a
               href="https://www.ulyssesholdings.com/"
               target="_blank"
@@ -365,11 +372,51 @@ const TBM = () => {
               <img
                 src="/images/AgSpray_Logo_18.jpg"
                 alt="AG Spray Equipment"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://fieldstations.utexas.edu/field-stations/brackenridge-field-laboratory"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Brackenridge Field Laboratory logo.png"
+                alt="Brackenridge Field Laboratory"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.valin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Valin-Process-Control-and-Automation-Trademark-Logo.png"
+                alt="Valin"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.trystar.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Trystar logo.png"
+                alt="Trystar"
                 className="carousel-logo"
               />
             </a>
 
             {/* Duplicate set for seamless loop */}
+            <a href="" className="carousel-logo-link">
+              <img
+                src="/images/philip and susan klein logo.png"
+                alt="Philip and Susan Klein"
+                className="carousel-logo"
+              />
+            </a>
             <a
               href="https://www.ulyssesholdings.com/"
               target="_blank"
@@ -532,6 +579,39 @@ const TBM = () => {
               <img
                 src="/images/AgSpray_Logo_18.jpg"
                 alt="AG Spray Equipment"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://fieldstations.utexas.edu/field-stations/brackenridge-field-laboratory"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Brackenridge Field Laboratory logo.png"
+                alt="Brackenridge Field Laboratory"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.valin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Valin-Process-Control-and-Automation-Trademark-Logo.png"
+                alt="Valin"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.trystar.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Trystar logo.png"
+                alt="Trystar"
                 className="carousel-logo"
               />
             </a>

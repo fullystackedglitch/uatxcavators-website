@@ -293,6 +293,33 @@
   opacity: 1;
 }
 
+.carousel-text-sponsor {
+  height: 90px;
+  width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  padding: 0.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.carousel-text-sponsor:hover {
+  opacity: 1;
+}
+
+.carousel-text-sponsor span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0a1428;
+  text-align: center;
+  line-height: 1.2;
+}
+
 @keyframes scroll {
   0% {
     transform: translateX(0);
