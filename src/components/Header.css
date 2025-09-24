@@ -1,11 +1,11 @@
 .header {
-  background: linear-gradient(135deg, #0a1428 0%, #1a2238 100%);
+  background: linear-gradient(135deg, #07162b 0%, #0a1a30 100%);
   color: #d4af37;
   text-align: center;
   padding: 4rem 1rem;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(26, 35, 50, 0.3);
+  box-shadow: 0 10px 30px rgba(7, 22, 43, 0.3);
 }
 
 /* Animated background particles */

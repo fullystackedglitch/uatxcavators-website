@@ -1,6 +1,6 @@
 .sponsor-section {
   text-align: center;
-  background: linear-gradient(135deg, #1a2332 0%, #243447 50%, #2c4a64 100%);
+  background: linear-gradient(135deg, #07162b 0%, #0a1a30 50%, #0d1f35 100%);
   color: white;
   padding: 4rem 2rem;
   position: relative;
@@ -254,7 +254,7 @@
 .submit-btn {
   background: linear-gradient(135deg, #d4af37, #f4d03f);
   border: none;
-  color: #1a2332;
+  color: #07162b;
   padding: 15px 40px;
   border-radius: 30px;
   font-weight: 600;
