@@ -1,6 +1,6 @@
 .header {
   background: linear-gradient(135deg, #07162b 0%, #0a1a30 100%);
-  color: #d4af37;
+  color: #bda679;
   text-align: center;
   padding: 4rem 1rem;
   position: relative;
@@ -33,7 +33,7 @@
   font-size: 3rem;
   margin: 0 0 1rem 0;
   font-weight: 700;
-  color: #d4af37;
+  color: #bda679;
   position: relative;
   z-index: 2;
   text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
@@ -42,10 +42,10 @@
 
 @keyframes glow {
   from {
-    text-shadow: 0 4px 8px rgba(212, 175, 55, 0.3);
+    text-shadow: 0 4px 8px rgba(189, 166, 121, 0.3);
   }
   to {
-    text-shadow: 0 4px 20px rgba(212, 175, 55, 0.6);
+    text-shadow: 0 4px 20px rgba(189, 166, 121, 0.6);
   }
 }
 
@@ -83,9 +83,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(212, 175, 55, 0.1);
-  border: 2px solid rgba(212, 175, 55, 0.3);
-  color: #d4af37;
+  background: rgba(189, 166, 121, 0.1);
+  border: 2px solid rgba(189, 166, 121, 0.3);
+  color: #bda679;
   text-decoration: none;
   padding: 0.75rem 1.5rem;
   border-radius: 25px;
@@ -107,7 +107,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(212, 175, 55, 0.2),
+    rgba(189, 166, 121, 0.2),
     transparent
   );
   transition: left 0.6s;
@@ -118,11 +118,11 @@
 }
 
 .x-button:hover {
-  background: rgba(212, 175, 55, 0.2);
-  border-color: rgba(212, 175, 55, 0.6);
-  color: #f4d03f;
+  background: rgba(189, 166, 121, 0.2);
+  border-color: rgba(189, 166, 121, 0.6);
+  color: #bda679;
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 8px 25px rgba(189, 166, 121, 0.3);
 }
 
 .x-icon {

@@ -15,12 +15,12 @@
   bottom: 0;
   background: radial-gradient(
       circle at 30% 40%,
-      rgba(212, 175, 55, 0.1) 0%,
+      rgba(189, 166, 121, 0.1) 0%,
       transparent 50%
     ),
     radial-gradient(
       circle at 70% 60%,
-      rgba(212, 175, 55, 0.05) 0%,
+      rgba(189, 166, 121, 0.05) 0%,
       transparent 50%
     );
   pointer-events: none;
@@ -45,7 +45,7 @@
   font-size: 3rem;
   font-weight: 700;
   text-align: center;
-  background: linear-gradient(45deg, #d4af37, #f4d03f);
+  background: linear-gradient(45deg, #bda679, #bda679);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -60,7 +60,7 @@
   right: 80px; /* Closer to right edge to avoid text obstruction */
   top: 50%; /* Will be overridden by JavaScript */
   border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 4px 15px rgba(189, 166, 121, 0.3);
   z-index: 1000;
   opacity: 0;
   transition: all 0.1s ease-out;
@@ -82,7 +82,7 @@
   background: rgba(7, 22, 43, 0.6);
   padding: 32px;
   border-radius: 16px;
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(189, 166, 121, 0.2);
   backdrop-filter: blur(10px);
 }
 
@@ -96,7 +96,7 @@
 .innovation-card {
   background: rgba(7, 22, 43, 0.7);
   border-radius: 16px;
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(189, 166, 121, 0.2);
   backdrop-filter: blur(15px);
   overflow: hidden;
   transition: all 0.3s ease;
@@ -110,24 +110,24 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #d4af37, #f4d03f);
+  background: linear-gradient(90deg, #bda679, #bda679);
 }
 
 .innovation-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(212, 175, 55, 0.4);
-  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.15);
+  border-color: rgba(189, 166, 121, 0.4);
+  box-shadow: 0 12px 32px rgba(189, 166, 121, 0.15);
 }
 
 .innovation-header {
   padding: 24px 24px 16px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  border-bottom: 1px solid rgba(189, 166, 121, 0.1);
 }
 
 .innovation-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #d4af37;
+  color: #bda679;
   margin: 0;
 }
 
@@ -145,7 +145,7 @@
 .tbm-specs {
   background: rgba(26, 34, 56, 0.6);
   border-radius: 16px;
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(189, 166, 121, 0.2);
   backdrop-filter: blur(10px);
   padding: 32px;
   text-align: center;
@@ -154,7 +154,7 @@
 .specs-title {
   font-size: 1.8rem;
   font-weight: 600;
-  color: #d4af37;
+  color: #bda679;
   margin-bottom: 32px;
 }
 
@@ -167,13 +167,13 @@
 .spec-item {
   background: rgba(7, 22, 43, 0.6);
   border-radius: 12px;
-  border: 1px solid rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(189, 166, 121, 0.1);
   padding: 20px;
   transition: all 0.3s ease;
 }
 
 .spec-item:hover {
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: rgba(189, 166, 121, 0.3);
   transform: scale(1.02);
 }
 
@@ -188,7 +188,7 @@
 .spec-value {
   display: block;
   font-size: 1.2rem;
-  color: #d4af37;
+  color: #bda679;
   font-weight: 600;
 }
 
@@ -200,7 +200,7 @@
 .progression-title {
   font-size: 2.2rem;
   font-weight: 600;
-  color: #d4af37;
+  color: #bda679;
   text-align: center;
   margin-bottom: 2rem;
   position: relative;
@@ -214,7 +214,7 @@
   transform: translateX(-50%);
   width: 80px;
   height: 3px;
-  background: linear-gradient(90deg, #d4af37, #f4d03f);
+  background: linear-gradient(90deg, #bda679, #bda679);
   border-radius: 2px;
 }
 
@@ -238,21 +238,21 @@
   height: auto;
   border-radius: 12px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-  border: 2px solid rgba(212, 175, 55, 0.3);
+  border: 2px solid rgba(189, 166, 121, 0.3);
   transition: all 0.3s ease;
 }
 
 .design-image:hover {
   transform: translateY(-5px);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
-  border-color: #d4af37;
+  border-color: #bda679;
 }
 
 .design-label {
   margin-top: 1rem;
   font-size: 1.2rem;
   font-weight: 600;
-  color: #d4af37;
+  color: #bda679;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -285,7 +285,7 @@
   background: rgba(255, 255, 255, 0.9);
   border-radius: 8px;
   padding: 0.5rem;
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(189, 166, 121, 0.2);
   object-fit: contain;
 }
 
@@ -302,7 +302,7 @@
   background: rgba(255, 255, 255, 0.9);
   border-radius: 8px;
   padding: 0.5rem;
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(189, 166, 121, 0.2);
   flex-shrink: 0;
   opacity: 0.7;
   transition: opacity 0.3s ease;

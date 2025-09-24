@@ -8,7 +8,7 @@
 .faculty-section {
   margin-top: 4rem;
   padding-top: 2rem;
-  border-top: 2px solid rgba(212, 175, 55, 0.3);
+  border-top: 2px solid rgba(189, 166, 121, 0.3);
 }
 
 .faculty-title {
@@ -42,4 +42,4 @@
     grid-template-columns: 1fr;
     gap: 1rem;
   }
-} 
+}
