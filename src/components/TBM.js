@@ -615,6 +615,28 @@ const TBM = () => {
                 className="carousel-logo"
               />
             </a>
+            <a
+              href="https://www.jema.es/en/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/JEMA Logo - White Background.png"
+                alt="JEMA"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.phoenixcontact.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/phoenix contact logo.png"
+                alt="Phoenix Contact"
+                className="carousel-logo"
+              />
+            </a>
           </div>
         </div>
       </div>

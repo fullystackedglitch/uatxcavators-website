@@ -10,71 +10,124 @@ const Mission = () => {
 
   const slides = [
     {
-      image: "/images/SLIDE zoom in mtg photo.jpeg",
-      duration: 3000,
-      alt: "Team Meeting Zoom In",
-    },
-    {
       image: "/images/SLIDE 1 website building.jpg",
-      duration: 1000,
+      duration: 2000,
       alt: "Website Building Slide 1",
+      type: "image",
     },
     {
-      image: "/images/SLIDE 2 website building.jpg",
-      duration: 1000,
-      alt: "Website Building Slide 2",
+      image: "/images/SLIDE zoom in mtg photo.jpeg",
+      duration: 2000,
+      alt: "Team Meeting Zoom In",
+      type: "image",
     },
     {
-      image: "/images/SLIDE 3 website building.jpg",
-      duration: 1000,
-      alt: "Website Building Slide 3",
+      image: "/images/SLIDE Eitan boxes.jpg",
+      duration: 2000,
+      alt: "Eitan Boxes",
+      type: "image",
     },
     {
-      image: "/images/SLIDE 4 website building.jpg",
-      duration: 1000,
-      alt: "Website Building Slide 4",
+      leftImage: "/images/SLIDE frame Pa.png",
+      rightImage: "/images/SLIDE lateral Pa.png",
+      duration: 2000,
+      alt: "Frame and Lateral Pa",
+      type: "dual-image",
     },
     {
-      image: "/images/SLIDE 5 website building.jpg",
-      duration: 1000,
-      alt: "Website Building Slide 5",
-    },
-    {
-      image: "/images/SLIDE full mtg photo.jpeg",
-      duration: 3000,
-      alt: "Full Team Meeting Photo",
+      video: "/images/SLIDE TBM going into ground.mp4",
+      duration: 4000,
+      alt: "TBM Going Into Ground",
+      type: "video",
     },
   ];
 
-  // Preload images
+  // Preload images and videos
   useEffect(() => {
     const preloadImages = async () => {
       console.log("Starting to preload images...");
-      const imagePromises = slides.map((slide, index) => {
-        return new Promise((resolve, reject) => {
-          const img = new Image();
-          img.onload = () => {
-            console.log(`Image ${index + 1} loaded: ${slide.image}`);
-            resolve();
-          };
-          img.onerror = (error) => {
-            console.error(
-              `Failed to load image ${index + 1}: ${slide.image}`,
-              error
-            );
-            reject(error);
-          };
-          img.src = slide.image;
-        });
+      const mediaPromises = slides.map((slide, index) => {
+        if (slide.type === "image") {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+              console.log(`Image ${index + 1} loaded: ${slide.image}`);
+              resolve();
+            };
+            img.onerror = (error) => {
+              console.error(
+                `Failed to load image ${index + 1}: ${slide.image}`,
+                error
+              );
+              reject(error);
+            };
+            img.src = slide.image;
+          });
+        } else if (slide.type === "dual-image") {
+          return Promise.all([
+            new Promise((resolve, reject) => {
+              const img = new Image();
+              img.onload = () => {
+                console.log(
+                  `Left image ${index + 1} loaded: ${slide.leftImage}`
+                );
+                resolve();
+              };
+              img.onerror = (error) => {
+                console.error(
+                  `Failed to load left image ${index + 1}: ${slide.leftImage}`,
+                  error
+                );
+                reject(error);
+              };
+              img.src = slide.leftImage;
+            }),
+            new Promise((resolve, reject) => {
+              const img = new Image();
+              img.onload = () => {
+                console.log(
+                  `Right image ${index + 1} loaded: ${slide.rightImage}`
+                );
+                resolve();
+              };
+              img.onerror = (error) => {
+                console.error(
+                  `Failed to load right image ${index + 1}: ${
+                    slide.rightImage
+                  }`,
+                  error
+                );
+                reject(error);
+              };
+              img.src = slide.rightImage;
+            }),
+          ]);
+        } else if (slide.type === "video") {
+          return new Promise((resolve, reject) => {
+            const video = document.createElement("video");
+            video.onloadeddata = () => {
+              console.log(`Video ${index + 1} loaded: ${slide.video}`);
+              resolve();
+            };
+            video.onerror = (error) => {
+              console.error(
+                `Failed to load video ${index + 1}: ${slide.video}`,
+                error
+              );
+              reject(error);
+            };
+            video.src = slide.video;
+          });
+        }
       });
 
       try {
-        await Promise.all(imagePromises);
-        console.log("All images loaded successfully");
+        await Promise.all(mediaPromises);
+        console.log("All media loaded successfully");
         setImagesLoaded(true);
       } catch (error) {
-        console.error("Error loading some images:", error);
-        setImagesLoaded(true); // Still show the component even if some images fail
+        console.error("Error loading some media:", error);
+        setImagesLoaded(true); // Still show the component even if some media fails
       }
     };
 
@@ -148,13 +201,65 @@ const Mission = () => {
             className={`background-slide ${
               index === currentSlide ? "active" : ""
             }`}
-            style={{
-              backgroundImage: `url("${slide.image}")`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-            }}
-          />
+          >
+            {slide.type === "image" && (
+              <div
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  backgroundImage: `url("${slide.image}")`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundRepeat: "no-repeat",
+                }}
+              />
+            )}
+            {slide.type === "dual-image" && (
+              <div
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  display: "flex",
+                }}
+              >
+                <div
+                  style={{
+                    width: "50%",
+                    height: "100%",
+                    backgroundImage: `url("${slide.leftImage}")`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    backgroundRepeat: "no-repeat",
+                  }}
+                />
+                <div
+                  style={{
+                    width: "50%",
+                    height: "100%",
+                    backgroundImage: `url("${slide.rightImage}")`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    backgroundRepeat: "no-repeat",
+                  }}
+                />
+              </div>
+            )}
+            {slide.type === "video" && (
+              <video
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                }}
+                autoPlay
+                muted
+                loop
+                playsInline
+              >
+                <source src={slide.video} type="video/mp4" />
+              </video>
+            )}
+          </div>
         ))}
         <div className="parallax-overlay" />
       </div>
