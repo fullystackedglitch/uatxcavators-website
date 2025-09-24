@@ -194,7 +194,7 @@ const Timeline = () => {
 
   const getCategoryColor = (category) => {
     const colors = {
-      Funding: "#c5a863",
+      Funding: "#4CAF50",
       Conditioning: "#2196F3",
       "TBC Deliverable": "#FF9800",
       "Iterative Design": "#9C27B0",
