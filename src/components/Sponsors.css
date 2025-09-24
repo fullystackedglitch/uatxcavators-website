@@ -122,9 +122,6 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-shadow: 0 0 15px rgba(197, 168, 99, 0.8),
-    0 0 30px rgba(197, 168, 99, 0.6), 
-    0 0 45px rgba(197, 168, 99, 0.4);
 }
 
 .sponsor-container {
