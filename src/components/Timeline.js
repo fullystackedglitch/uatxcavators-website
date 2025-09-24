@@ -194,7 +194,7 @@ const Timeline = () => {
 
   const getCategoryColor = (category) => {
     const colors = {
-      Funding: "#bda679",
+      Funding: "#c5a863",
       Conditioning: "#2196F3",
       "TBC Deliverable": "#FF9800",
       "Iterative Design": "#9C27B0",
@@ -205,7 +205,7 @@ const Timeline = () => {
       "Safety + Full Tests": "#8BC34A",
       Transportation: "#CDDC39",
     };
-    return colors[category] || "#bda679";
+    return colors[category] || "#c5a863";
   };
 
   const parseDate = (dateStr) => {

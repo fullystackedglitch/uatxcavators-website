@@ -27,9 +27,9 @@
   background: linear-gradient(
     45deg,
     transparent 0%,
-    rgba(189, 166, 121, 0.08) 25%,
-    rgba(189, 166, 121, 0.12) 50%,
-    rgba(189, 166, 121, 0.08) 75%,
+    rgba(197, 168, 99, 0.08) 25%,
+    rgba(197, 168, 99, 0.12) 50%,
+    rgba(197, 168, 99, 0.08) 75%,
     transparent 100%
   );
   animation: goldFlow 12s linear infinite;
@@ -75,7 +75,7 @@
 }
 
 .sponsor-title {
-  color: #bda679;
+  color: #c5a863;
   font-size: 2.5rem;
   margin-bottom: 1rem;
   font-weight: 700;
@@ -106,7 +106,7 @@
 .tier-card {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(189, 166, 121, 0.3);
+  border: 1px solid rgba(197, 168, 99, 0.3);
   border-radius: 15px;
   padding: 2rem;
   text-align: left;
@@ -117,19 +117,19 @@
 
 .tier-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(189, 166, 121, 0.2);
-  border-color: rgba(189, 166, 121, 0.6);
+  box-shadow: 0 15px 35px rgba(197, 168, 99, 0.2);
+  border-color: rgba(197, 168, 99, 0.6);
 }
 
 .tier-header {
   margin-bottom: 1.5rem;
   text-align: center;
-  border-bottom: 1px solid rgba(189, 166, 121, 0.3);
+  border-bottom: 1px solid rgba(197, 168, 99, 0.3);
   padding-bottom: 1rem;
 }
 
 .tier-name {
-  color: #bda679;
+  color: #c5a863;
   font-size: 1.4rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
@@ -141,14 +141,14 @@
 }
 
 .tier-contribution {
-  color: #bda679;
+  color: #c5a863;
   font-size: 1.2rem;
   font-weight: 600;
   margin: 0;
 }
 
 .tier-benefits h4 {
-  color: #bda679;
+  color: #c5a863;
   margin-bottom: 1rem;
   font-size: 1.1rem;
 }
@@ -169,7 +169,7 @@
 
 .tier-benefits li::before {
   content: "";
-  color: #bda679;
+  color: #c5a863;
   font-weight: bold;
   position: absolute;
   left: 0;
@@ -183,13 +183,13 @@
   border-radius: 20px;
   padding: 3rem;
   margin-top: 2rem;
-  border: 1px solid rgba(189, 166, 121, 0.2);
+  border: 1px solid rgba(197, 168, 99, 0.2);
   position: relative;
   z-index: 2;
 }
 
 .form-title {
-  color: #bda679;
+  color: #c5a863;
   font-size: 2rem;
   margin-bottom: 0.5rem;
   font-weight: 600;
@@ -221,7 +221,7 @@
 
 .form-group label {
   display: block;
-  color: #bda679;
+  color: #c5a863;
   font-weight: 600;
   margin-bottom: 0.5rem;
   font-size: 1rem;
@@ -230,7 +230,7 @@
 .form-group input {
   width: 100%;
   padding: 12px 16px;
-  border: 2px solid rgba(189, 166, 121, 0.3);
+  border: 2px solid rgba(197, 168, 99, 0.3);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
@@ -246,13 +246,13 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: #bda679;
+  border-color: #c5a863;
   background: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 0 20px rgba(189, 166, 121, 0.2);
+  box-shadow: 0 0 20px rgba(197, 168, 99, 0.2);
 }
 
 .submit-btn {
-  background: linear-gradient(135deg, #bda679, #bda679);
+  background: linear-gradient(135deg, #c5a863, #c5a863);
   border: none;
   color: #07162b;
   padding: 15px 40px;
@@ -268,7 +268,7 @@
 
 .submit-btn:hover:not(:disabled) {
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(189, 166, 121, 0.4);
+  box-shadow: 0 8px 25px rgba(197, 168, 99, 0.4);
 }
 
 .submit-btn:disabled {
@@ -296,7 +296,7 @@
 }
 
 .sponsor-email {
-  color: #bda679;
+  color: #c5a863;
   text-decoration: none;
   font-weight: 600;
   margin-left: 0.5rem;
@@ -304,7 +304,7 @@
 }
 
 .sponsor-email:hover {
-  color: #bda679;
+  color: #c5a863;
 }
 
 .back-btn {
@@ -321,7 +321,7 @@
 
 .back-btn:hover {
   background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(189, 166, 121, 0.5);
+  border-color: rgba(197, 168, 99, 0.5);
 }
 
 @media (max-width: 768px) {

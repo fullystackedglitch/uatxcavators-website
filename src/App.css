@@ -26,7 +26,7 @@ body::before {
   height: 100%;
   background: radial-gradient(
       circle at 20% 80%,
-      rgba(189, 166, 121, 0.1) 0%,
+      rgba(197, 168, 99, 0.1) 0%,
       transparent 50%
     ),
     radial-gradient(
@@ -75,7 +75,7 @@ body::before {
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, #bda679, #bda679);
+  background: linear-gradient(90deg, #c5a863, #c5a863);
   border-radius: 2px;
 }
 
@@ -117,7 +117,7 @@ html {
 
 /* Advanced button styles */
 .btn-primary {
-  background: linear-gradient(135deg, #bda679 0%, #bda679 100%);
+  background: linear-gradient(135deg, #c5a863 0%, #c5a863 100%);
   border: none;
   color: #07162b;
   padding: 12px 24px;
@@ -126,7 +126,7 @@ html {
   text-decoration: none;
   display: inline-block;
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  box-shadow: 0 4px 15px rgba(189, 166, 121, 0.3);
+  box-shadow: 0 4px 15px rgba(197, 168, 99, 0.3);
   position: relative;
   overflow: hidden;
 }
@@ -153,7 +153,7 @@ html {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(189, 166, 121, 0.4);
+  box-shadow: 0 8px 25px rgba(197, 168, 99, 0.4);
 }
 
 /* Responsive Design */
