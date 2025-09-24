@@ -42,6 +42,31 @@ Reduces cutterhead torque and sticking
 Enhances TBM excavation efficiency`,
     },
     {
+      src: "/images/JEMA Logo - White Background.png",
+      alt: "Jema Motors - Electric motor solutions",
+      name: "Jema Motors",
+      tier: "Shai Hulud Founding Sponsor",
+      link: "https://www.jemamotors.com/",
+      description: `Jema Motors provides specialized electric motor solutions:
+
+Mucking motor for TBM material handling system
+High-performance motors for industrial applications
+Reliable power solutions for demanding environments`,
+    },
+    {
+      src: "/images/phoenix contact logo.png",
+      alt: "Phoenix Contact - Industrial automation and connectivity",
+      name: "Phoenix Contact",
+      tier: "Shai Hulud Founding Sponsor",
+      link: "https://www.phoenixcontact.com/",
+      description: `Phoenix Contact supplies comprehensive electrical components:
+
+60 terminal blocks for secure connections
+Power supply for system reliability
+20 relay modules for control systems
+Programming software for automation`,
+    },
+    {
       src: "/images/msc industrial logo.png",
       alt: "MSC Industrial - Industrial supplies and tools",
       name: "MSC Industrial",
