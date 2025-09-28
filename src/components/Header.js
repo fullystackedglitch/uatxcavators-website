@@ -4,6 +4,18 @@ import "./Header.css";
 const Header = () => {
   return (
     <header className="header">
+      <a
+        href="https://uaustin.org"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="uatx-logo-link"
+      >
+        <img
+          src="/images/UATX standard logo.png"
+          alt="UATX Logo"
+          className="uatx-logo"
+        />
+      </a>
       <h1 className="header-title">UATXcavators</h1>
       <p className="header-subtitle">
         From startup school to tunnel boring team.

@@ -98,7 +98,17 @@ Research facility operated by UT Austin`,
       link: "",
       description: `Philip and Susan Klein Sponsorship:
 
-We are grateful for Philip and Susan Klein's cash sponsorship, which will be incredibly helpful in purchasing parts and giving us the opportunity to acquire that are more rare or not sponsored in-kind. Huge thanks!`,
+We are grateful for Philip and Susan Klein's cash sponsorship, which will be incredibly helpful in purchasing parts and giving us the opportunity to acquire parts that are more rare or not sponsored in-kind. Huge thanks!`,
+    },
+    {
+      src: "/images/Brent Bellm logo.jpg",
+      alt: "Brent Bellm - Cash sponsor",
+      name: "Brent Bellm",
+      tier: "TBM Partner",
+      link: "",
+      description: `Brent Bellm Sponsorship:
+
+We are grateful for Brent Bellm's cash sponsorship, which will be incredibly helpful in purchasing parts that are more difficult to find or not sponsored in-kind. Huge thanks!`,
     },
     {
       src: "/images/automation direct screenshot.png",

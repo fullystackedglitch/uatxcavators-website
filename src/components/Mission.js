@@ -158,9 +158,9 @@ const Mission = () => {
         // Calculate slide-up offset (starts from bottom, slides up as you scroll)
         const slideUpProgress = Math.max(
           0,
-          Math.min(1, (windowHeight - rect.top) / windowHeight)
+          Math.min(1, (windowHeight - rect.top) / (windowHeight * 1.2))
         );
-        const slideUpOffset = (1 - slideUpProgress) * 200; // Starts 200px below
+        const slideUpOffset = (1 - slideUpProgress) * 400; // Starts 400px below, travels more distance
         setContentOffset(slideUpOffset);
       }
     };
@@ -268,7 +268,7 @@ const Mission = () => {
         className="mission-content"
         style={{
           transform: `translateY(${contentOffset}px)`,
-          opacity: Math.max(0, 1 - contentOffset / 200),
+          opacity: Math.max(0, 1 - contentOffset / 400),
         }}
       >
         <h2 className="mission-title">Our Mission</h2>
