@@ -3,10 +3,19 @@ import "./TBM.css";
 
 const TBM = () => {
   const floatingImageRef = useRef(null);
+  const leftFloatingImageRef = useRef(null);
+  const centerLeftFloatingImageRef = useRef(null);
+  const centerRightFloatingImageRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (!floatingImageRef.current) return;
+      if (
+        !floatingImageRef.current ||
+        !leftFloatingImageRef.current ||
+        !centerLeftFloatingImageRef.current ||
+        !centerRightFloatingImageRef.current
+      )
+        return;
 
       const scrollY = window.scrollY;
       const tbmSection = document.querySelector(".tbm-section");
@@ -28,12 +37,18 @@ const TBM = () => {
 
       if (scrollY < triggerPoint) {
         floatingImageRef.current.style.opacity = 0;
+        leftFloatingImageRef.current.style.opacity = 0;
+        centerLeftFloatingImageRef.current.style.opacity = 0;
+        centerRightFloatingImageRef.current.style.opacity = 0;
         return;
       }
 
       // Hide on small screens (mobile/tablet)
       if (windowWidth < 1024) {
         floatingImageRef.current.style.opacity = 0;
+        leftFloatingImageRef.current.style.opacity = 0;
+        centerLeftFloatingImageRef.current.style.opacity = 0;
+        centerRightFloatingImageRef.current.style.opacity = 0;
         return;
       }
 
@@ -89,15 +104,47 @@ const TBM = () => {
       // Current position for animation
       const finalY = initialY + currentY;
 
-      // Apply transformations
+      // Apply transformations for right floating image (September)
       floatingImageRef.current.style.right = `${Math.abs(currentX)}px`;
-      floatingImageRef.current.style.top = `${finalY}px`;
+      floatingImageRef.current.style.top = `${finalY - 100}px`;
       floatingImageRef.current.style.transform = `scale(${scale}) translateY(-50%)`;
 
-      // Visibility - show immediately when triggered
+      // Apply transformations for left floating image (June)
+      leftFloatingImageRef.current.style.left = `${Math.abs(currentX)}px`;
+      leftFloatingImageRef.current.style.top = `${finalY - 100}px`;
+      leftFloatingImageRef.current.style.transform = `scale(${scale}) translateY(-50%)`;
+
+      // Apply transformations for center-right floating image (August)
+      centerRightFloatingImageRef.current.style.right = `${
+        Math.abs(currentX) + 350
+      }px`;
+      centerRightFloatingImageRef.current.style.top = `${finalY - 75}px`;
+      centerRightFloatingImageRef.current.style.transform = `scale(${
+        scale * 0.9
+      }) translateY(-50%)`;
+
+      // Apply transformations for center-left floating image (July)
+      centerLeftFloatingImageRef.current.style.left = `${
+        Math.abs(currentX) + 350
+      }px`;
+      centerLeftFloatingImageRef.current.style.top = `${finalY - 75}px`;
+      centerLeftFloatingImageRef.current.style.transform = `scale(${
+        scale * 0.9
+      }) translateY(-50%)`;
+
+      // Visibility - show immediately when triggered (more transparent)
       const opacity =
-        sectionProgress > 0.9 ? 1 - (sectionProgress - 0.9) * 10 : 0.8;
+        sectionProgress > 0.9 ? 1 - (sectionProgress - 0.9) * 10 : 0.5;
       floatingImageRef.current.style.opacity = Math.max(0, opacity);
+      leftFloatingImageRef.current.style.opacity = Math.max(0, opacity);
+      centerRightFloatingImageRef.current.style.opacity = Math.max(
+        0,
+        opacity * 0.8
+      );
+      centerLeftFloatingImageRef.current.style.opacity = Math.max(
+        0,
+        opacity * 0.8
+      );
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -113,9 +160,27 @@ const TBM = () => {
           <h2 className="tbm-title">The TBM</h2>
           <img
             ref={floatingImageRef}
-            src="/images/august tbm screenshot.png"
+            src="/images/September 2025 TBM.png"
             alt="TBM Animation"
             className="tbm-floating-image"
+          />
+          <img
+            ref={leftFloatingImageRef}
+            src="/images/june tbm screenshot.png"
+            alt="TBM Animation Left"
+            className="tbm-floating-image-left"
+          />
+          <img
+            ref={centerRightFloatingImageRef}
+            src="/images/august tbm screenshot.png"
+            alt="TBM Animation Center Right"
+            className="tbm-floating-image-center-right"
+          />
+          <img
+            ref={centerLeftFloatingImageRef}
+            src="/images/july tbm screenshot.png"
+            alt="TBM Animation Center Left"
+            className="tbm-floating-image-center-left"
           />
         </div>
 
@@ -197,6 +262,14 @@ const TBM = () => {
                 className="design-image"
               />
               <p className="design-label">August</p>
+            </div>
+            <div className="design-item">
+              <img
+                src="/images/September 2025 TBM.png"
+                alt="September TBM Design"
+                className="design-image"
+              />
+              <p className="design-label">September</p>
             </div>
           </div>
         </div>

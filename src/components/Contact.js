@@ -183,7 +183,7 @@ UATXcavators Website`,
                   value={formData.firstName}
                   onChange={handleInputChange}
                   required
-                  placeholder="Enter your first name"
+                  placeholder="first name"
                 />
               </div>
 
@@ -195,7 +195,7 @@ UATXcavators Website`,
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleInputChange}
-                  placeholder="Enter your last name"
+                  placeholder="last name (optional)"
                 />
               </div>
             </div>
@@ -209,7 +209,7 @@ UATXcavators Website`,
                 value={formData.email}
                 onChange={handleInputChange}
                 required
-                placeholder="Enter your email address"
+                placeholder="email address"
               />
             </div>
 
@@ -221,7 +221,7 @@ UATXcavators Website`,
                 name="company"
                 value={formData.company}
                 onChange={handleInputChange}
-                placeholder="Enter your company name (optional)"
+                placeholder="company name (optional)"
               />
             </div>
 

@@ -68,6 +68,51 @@
   transform: translateY(-50%); /* Center vertically with title */
 }
 
+.tbm-floating-image-left {
+  position: fixed;
+  height: 3rem; /* Same height as title text */
+  width: auto;
+  left: 80px; /* Mirrored position on the left side */
+  top: 50%; /* Will be overridden by JavaScript */
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(197, 168, 99, 0.3);
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.1s ease-out;
+  pointer-events: none;
+  transform: translateY(-50%); /* Center vertically with title */
+}
+
+.tbm-floating-image-center-right {
+  position: fixed;
+  height: 2.7rem; /* Slightly smaller than main images */
+  width: auto;
+  right: 430px; /* More inward position */
+  top: 50%; /* Will be overridden by JavaScript */
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(197, 168, 99, 0.2);
+  z-index: 999;
+  opacity: 0;
+  transition: all 0.1s ease-out;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.tbm-floating-image-center-left {
+  position: fixed;
+  height: 2.7rem; /* Slightly smaller than main images */
+  width: auto;
+  left: 430px; /* More inward position */
+  top: 50%; /* Will be overridden by JavaScript */
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(197, 168, 99, 0.2);
+  z-index: 999;
+  opacity: 0;
+  transition: all 0.1s ease-out;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
 .tbm-intro {
   text-align: center;
   margin-bottom: 60px;
@@ -220,9 +265,12 @@
 
 .design-timeline {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
   margin-top: 2rem;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .design-item {
@@ -234,12 +282,14 @@
 
 .design-image {
   width: 100%;
-  max-width: 350px;
-  height: auto;
+  max-width: 320px;
+  height: 600px;
   border-radius: 12px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   border: 2px solid rgba(197, 168, 99, 0.3);
   transition: all 0.3s ease;
+  object-fit: contain;
+  background-color: #fff;
 }
 
 .design-image:hover {
