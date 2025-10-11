@@ -45,12 +45,36 @@ const Header = () => {
     setMenuOpen(false); // Close menu after clicking
   };
 
-  const toggleMenu = () => {
+  const toggleMenu = (e) => {
+    // Prevent default and stop propagation
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    
     // Don't toggle if user is actively scrolling
     if (isScrolling) {
       return;
     }
     setMenuOpen(!menuOpen);
+  };
+
+  const handleTouchStart = (e) => {
+    // Store the touch start position
+    e.currentTarget.touchStartY = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e) => {
+    // Only toggle if there was no vertical movement (not a scroll)
+    const touchStartY = e.currentTarget.touchStartY;
+    const touchEndY = e.changedTouches[0].clientY;
+    const deltaY = Math.abs(touchEndY - touchStartY);
+    
+    // If movement is less than 10px, it's a tap, not a scroll
+    if (deltaY < 10 && !isScrolling) {
+      e.preventDefault();
+      toggleMenu(e);
+    }
   };
 
   return (
@@ -71,6 +95,8 @@ const Header = () => {
         <button 
           className={`hamburger ${menuOpen ? 'active' : ''}`}
           onClick={toggleMenu}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           aria-label="Toggle menu"
         >
           <span></span>
