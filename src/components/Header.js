@@ -17,6 +17,19 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [scrolled]);
 
+  // Prevent body scroll when menu is open on mobile
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [menuOpen]);
+
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -31,6 +44,7 @@ const Header = () => {
 
   return (
     <header className="header">
+      {menuOpen && <div className="menu-backdrop" onClick={toggleMenu}></div>}
       <div className={`sticky-nav ${scrolled ? 'scrolled' : ''}`}>
         <a
           href="https://uaustin.org"
