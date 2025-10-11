@@ -22,6 +22,12 @@ const Mission = () => {
       type: "image",
     },
     {
+      image: "/images/watermelon meeting.jpg",
+      duration: 2000,
+      alt: "Watermelon Meeting",
+      type: "image",
+    },
+    {
       image: "/images/SLIDE Eitan boxes.jpg",
       duration: 2000,
       alt: "Eitan Boxes",
@@ -33,6 +39,12 @@ const Mission = () => {
       duration: 2000,
       alt: "Frame and Lateral Pa",
       type: "dual-image",
+    },
+    {
+      video: "/images/Prototype_cutterhead_microwave.mp4",
+      duration: 3000,
+      alt: "Prototype Cutterhead Microwave",
+      type: "video",
     },
     {
       video: "/images/SLIDE TBM going into ground.mp4",

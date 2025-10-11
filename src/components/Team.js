@@ -12,7 +12,7 @@ const Team = () => {
     },
     {
       name: "Eitan Zarin",
-      role: "I/O + Control Panel",
+      role: "Electrical + website",
       image: "/images/eitan headshot xcavators.jpeg",
       link: "https://www.linkedin.com/in/eitanzarin/",
     },

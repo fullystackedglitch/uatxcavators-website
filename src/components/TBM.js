@@ -191,9 +191,9 @@ const TBM = () => {
             </div>
             <div className="innovation-content">
               <p>
-                We route conditioning tubes in the walls of our TBM like a
+                We route conditioning tubes in the walls of our Tunnel Boring Machine (TBM) like a
                 rocket nozzle. Conditioning the water makes cutting easier and
-                keeps the TBM cool 😎.
+                keeps the Tunnel Boring Machine (TBM) cool 😎.
               </p>
             </div>
           </div>

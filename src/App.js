@@ -17,19 +17,29 @@ function App() {
         <Mission />
       </ScrollReveal>
       <ScrollReveal direction="right" delay={50}>
-        <TBM />
+        <div id="tbm">
+          <TBM />
+        </div>
       </ScrollReveal>
       <ScrollReveal direction="left" delay={150}>
-        <Team />
+        <div id="team">
+          <Team />
+        </div>
       </ScrollReveal>
       <ScrollReveal direction="left" delay={250}>
-        <Timeline />
+        <div id="timeline">
+          <Timeline />
+        </div>
       </ScrollReveal>
       <ScrollReveal direction="up" delay={350}>
-        <Sponsors />
+        <div id="sponsors">
+          <Sponsors />
+        </div>
       </ScrollReveal>
       <ScrollReveal delay={450}>
-        <BecomeASponsor />
+        <div id="become-a-sponsor">
+          <BecomeASponsor />
+        </div>
       </ScrollReveal>
     </div>
   );

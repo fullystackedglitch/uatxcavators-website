@@ -1,21 +1,76 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./Header.css";
 
 const Header = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const isScrolled = window.scrollY > 50;
+      if (isScrolled !== scrolled) {
+        setScrolled(isScrolled);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [scrolled]);
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    setMenuOpen(false); // Close menu after clicking
+  };
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
+
   return (
     <header className="header">
-      <a
-        href="https://uaustin.org"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="uatx-logo-link"
-      >
-        <img
-          src="/images/UATX standard logo.png"
-          alt="UATX Logo"
-          className="uatx-logo"
-        />
-      </a>
+      <div className={`sticky-nav ${scrolled ? 'scrolled' : ''}`}>
+        <a
+          href="https://uaustin.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="uatx-logo-link"
+        >
+          <img
+            src="/images/UATX corner logo.png"
+            alt="UATX Logo"
+            className="uatx-logo"
+          />
+        </a>
+        <button 
+          className={`hamburger ${menuOpen ? 'active' : ''}`}
+          onClick={toggleMenu}
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav className={`nav-bar ${menuOpen ? 'active' : ''}`}>
+        <button onClick={() => scrollToSection("tbm")} className="nav-item">
+          TBM
+        </button>
+        <button onClick={() => scrollToSection("team")} className="nav-item">
+          Team
+        </button>
+        <button onClick={() => scrollToSection("timeline")} className="nav-item">
+          Timeline
+        </button>
+        <button onClick={() => scrollToSection("sponsors")} className="nav-item">
+          Sponsors
+        </button>
+        <button onClick={() => scrollToSection("become-a-sponsor")} className="nav-item">
+          Become a Sponsor
+        </button>
+      </nav>
+      </div>
       <h1 className="header-title">UATXcavators</h1>
       <p className="header-subtitle">
         From startup school to tunnel boring team.

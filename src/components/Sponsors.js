@@ -280,6 +280,29 @@ Essential for TBM fluid handling and conditioning systems`,
 Linear actuators for TBM mechanical systems
 Precision automation components for tunneling operations`,
     },
+    {
+      src: "/images/formlabs logo.png",
+      alt: "Formlabs - 3D printing and resin solutions",
+      name: "Formlabs",
+      tier: "Groundhog Supporter",
+      link: "https://formlabs.com/",
+      description: `Formlabs provides advanced 3D printing materials:
+
+Resin for prototype cutterhead development
+Enabled rapid prototyping and design testing
+Critical for validating cutterhead designs before final production
+Essential for iterative design optimization`,
+    },
+    {
+      src: "/images/Shannon and Wilson logo.png",
+      alt: "Shannon and Wilson - Cash sponsor",
+      name: "Shannon and Wilson",
+      tier: "Groundhog Supporter",
+      link: "https://www.shannonwilson.com/",
+      description: `Shannon and Wilson Sponsorship:
+
+We are grateful for Shannon and Wilson's cash sponsorship, which will be incredibly helpful in purchasing parts and giving us the opportunity to acquire components that are more difficult to source or not sponsored in-kind. Huge thanks!`,
+    },
   ];
 
   // Group sponsors by tier
