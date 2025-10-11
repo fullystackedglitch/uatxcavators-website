@@ -4,6 +4,8 @@ import "./Header.css";
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(false);
+  const scrollTimeoutRef = React.useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -11,10 +13,28 @@ const Header = () => {
       if (isScrolled !== scrolled) {
         setScrolled(isScrolled);
       }
+      
+      // Set scrolling flag
+      setIsScrolling(true);
+      
+      // Clear existing timeout
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
+      
+      // Reset scrolling flag after scroll ends
+      scrollTimeoutRef.current = setTimeout(() => {
+        setIsScrolling(false);
+      }, 150);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
+    };
   }, [scrolled]);
 
   const scrollToSection = (sectionId) => {
@@ -26,6 +46,10 @@ const Header = () => {
   };
 
   const toggleMenu = () => {
+    // Don't toggle if user is actively scrolling
+    if (isScrolling) {
+      return;
+    }
     setMenuOpen(!menuOpen);
   };
 

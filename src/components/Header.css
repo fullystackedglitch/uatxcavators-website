@@ -276,6 +276,9 @@
     display: flex;
     position: fixed;
     z-index: 1002;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
   }
 
   .sticky-nav.scrolled .hamburger {
