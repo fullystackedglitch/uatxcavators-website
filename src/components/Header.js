@@ -4,77 +4,81 @@ import "./Header.css";
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isScrolling, setIsScrolling] = useState(false);
+  const lastScrollY = React.useRef(window.scrollY);
   const scrollTimeoutRef = React.useRef(null);
+  const touchStartY = React.useRef(0);
+  const touchStartX = React.useRef(0);
+  const isTouchMoving = React.useRef(false);
+  const touchHandled = React.useRef(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const isScrolled = window.scrollY > 50;
+      const currentScrollY = window.scrollY;
+      const isScrolled = currentScrollY > 50;
+      
       if (isScrolled !== scrolled) {
         setScrolled(isScrolled);
       }
       
-      // Set scrolling flag
-      setIsScrolling(true);
-      
-      // Clear existing timeout
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current);
+      // Close menu if user scrolls
+      if (menuOpen && Math.abs(currentScrollY - lastScrollY.current) > 10) {
+        setMenuOpen(false);
       }
       
-      // Reset scrolling flag after scroll ends
-      scrollTimeoutRef.current = setTimeout(() => {
-        setIsScrolling(false);
-      }, 150);
+      lastScrollY.current = currentScrollY;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current);
-      }
     };
-  }, [scrolled]);
+  }, [scrolled, menuOpen]);
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    setMenuOpen(false); // Close menu after clicking
-  };
-
-  const toggleMenu = (e) => {
-    // Prevent default and stop propagation
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    
-    // Don't toggle if user is actively scrolling
-    if (isScrolling) {
-      return;
-    }
-    setMenuOpen(!menuOpen);
+    setMenuOpen(false);
   };
 
   const handleTouchStart = (e) => {
-    // Store the touch start position
-    e.currentTarget.touchStartY = e.touches[0].clientY;
+    touchStartY.current = e.touches[0].clientY;
+    touchStartX.current = e.touches[0].clientX;
+    isTouchMoving.current = false;
+  };
+
+  const handleTouchMove = (e) => {
+    const touchY = e.touches[0].clientY;
+    const touchX = e.touches[0].clientX;
+    const deltaY = Math.abs(touchY - touchStartY.current);
+    const deltaX = Math.abs(touchX - touchStartX.current);
+    
+    // If finger moves more than 10px, it's a scroll/swipe, not a tap
+    if (deltaY > 10 || deltaX > 10) {
+      isTouchMoving.current = true;
+    }
   };
 
   const handleTouchEnd = (e) => {
-    // Only toggle if there was no vertical movement (not a scroll)
-    const touchStartY = e.currentTarget.touchStartY;
-    const touchEndY = e.changedTouches[0].clientY;
-    const deltaY = Math.abs(touchEndY - touchStartY);
-    
-    // If movement is less than 10px, it's a tap, not a scroll
-    if (deltaY < 10 && !isScrolling) {
-      e.preventDefault();
-      toggleMenu(e);
+    // Only toggle menu if there was no movement (pure tap)
+    if (!isTouchMoving.current) {
+      // Don't use preventDefault - let the click event handle it
+      touchHandled.current = true;
+      
+      // Reset flag after a short delay
+      setTimeout(() => {
+        touchHandled.current = false;
+      }, 100);
     }
+    isTouchMoving.current = false;
+  };
+
+  const handleClick = (e) => {
+    // Always toggle - this works for both touch and click
+    e.preventDefault();
+    e.stopPropagation();
+    setMenuOpen(!menuOpen);
   };
 
   return (
@@ -94,8 +98,9 @@ const Header = () => {
         </a>
         <button 
           className={`hamburger ${menuOpen ? 'active' : ''}`}
-          onClick={toggleMenu}
+          onClick={handleClick}
           onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
           aria-label="Toggle menu"
         >
