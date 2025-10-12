@@ -30,7 +30,7 @@ const Carousel = () => {
         
         return nextIndex;
       });
-    }, 4000); // 2 seconds hold + 2 seconds transition = 4 seconds total
+    }, 2500); // Faster carousel speed - 2.5 seconds per image
 
     return () => clearInterval(interval);
   }, [carouselItems.length]);

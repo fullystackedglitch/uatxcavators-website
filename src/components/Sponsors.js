@@ -288,10 +288,9 @@ Precision automation components for tunneling operations`,
       link: "https://formlabs.com/",
       description: `Formlabs provides advanced 3D printing materials:
 
-Resin for prototype cutterhead development
-Enabled rapid prototyping and design testing
-Critical for validating cutterhead designs before final production
-Essential for iterative design optimization`,
+1 tank of Tough 2000 resin
+1 tank of Rigid 10k resin
+Resin for prototype cutterhead development`,
     },
     {
       src: "/images/Shannon and Wilson logo.png",

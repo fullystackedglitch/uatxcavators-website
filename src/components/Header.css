@@ -103,7 +103,7 @@
 /* Navigation Bar */
 .nav-bar {
   position: absolute;
-  top: 1rem;
+  top: calc(1rem + 20px);
   right: 1rem;
   display: flex;
   gap: 0.5rem;

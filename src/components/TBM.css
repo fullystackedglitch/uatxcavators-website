@@ -318,10 +318,11 @@
   position: relative;
 }
 
+/* Change carousel speed by altering the number in animation: scroll __s linear infinite; */
 .carousel-track {
   display: flex;
-  animation: scroll 80s linear infinite;
-  gap: 3rem;
+  animation: scroll 100s linear infinite;
+  gap: 2rem;
   align-items: center;
   will-change: transform;
 }
@@ -375,10 +376,10 @@
     transform: translateX(0);
   }
   85% {
-    transform: translateX(calc(-13 * (120px + 1rem + 3rem)));
+    transform: translateX(calc(-22 * (120px + 1rem + 2rem)));
   }
   100% {
-    transform: translateX(calc(-13 * (120px + 1rem + 3rem)));
+    transform: translateX(calc(-22 * (120px + 1rem + 2rem)));
   }
 }
 

@@ -10,9 +10,9 @@ const Mission = () => {
 
   const slides = [
     {
-      image: "/images/SLIDE 1 website building.jpg",
+      image: "/images/watermelon meeting.jpg",
       duration: 2000,
-      alt: "Website Building Slide 1",
+      alt: "Watermelon Meeting",
       type: "image",
     },
     {
@@ -20,25 +20,6 @@ const Mission = () => {
       duration: 2000,
       alt: "Team Meeting Zoom In",
       type: "image",
-    },
-    {
-      image: "/images/watermelon meeting.jpg",
-      duration: 2000,
-      alt: "Watermelon Meeting",
-      type: "image",
-    },
-    {
-      image: "/images/SLIDE Eitan boxes.jpg",
-      duration: 2000,
-      alt: "Eitan Boxes",
-      type: "image",
-    },
-    {
-      leftImage: "/images/SLIDE frame Pa.png",
-      rightImage: "/images/SLIDE lateral Pa.png",
-      duration: 2000,
-      alt: "Frame and Lateral Pa",
-      type: "dual-image",
     },
     {
       video: "/images/Prototype_cutterhead_microwave.mp4",
@@ -51,6 +32,25 @@ const Mission = () => {
       duration: 4000,
       alt: "TBM Going Into Ground",
       type: "video",
+    },
+    {
+      leftImage: "/images/SLIDE frame Pa.png",
+      rightImage: "/images/SLIDE lateral Pa.png",
+      duration: 2000,
+      alt: "Frame and Lateral Pa",
+      type: "dual-image",
+    },
+    {
+      image: "/images/SLIDE 1 website building.jpg",
+      duration: 2000,
+      alt: "Website Building Slide 1",
+      type: "image",
+    },
+    {
+      image: "/images/SLIDE Eitan boxes.jpg",
+      duration: 2000,
+      alt: "Eitan Boxes",
+      type: "image",
     },
   ];
 

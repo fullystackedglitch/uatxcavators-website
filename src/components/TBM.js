@@ -481,6 +481,35 @@ const TBM = () => {
                 className="carousel-logo"
               />
             </a>
+            <a href="" className="carousel-logo-link">
+              <img
+                src="/images/Brent Bellm logo.jpg"
+                alt="Brent Bellm"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://formlabs.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/formlabs logo.png"
+                alt="Formlabs"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="http://shannonwilson.com//"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Shannon and Wilson logo.png"
+                alt="Shannon and Wilson"
+                className="carousel-logo"
+              />
+            </a>
 
             {/* Duplicate set for seamless loop */}
             <a href="" className="carousel-logo-link">
@@ -685,6 +714,35 @@ const TBM = () => {
               <img
                 src="/images/Trystar logo.png"
                 alt="Trystar"
+                className="carousel-logo"
+              />
+            </a>
+            <a href="" className="carousel-logo-link">
+              <img
+                src="/images/Brent Bellm logo.jpg"
+                alt="Brent Bellm"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://formlabs.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/formlabs logo.png"
+                alt="Formlabs"
+                className="carousel-logo"
+              />
+            </a>
+            <a
+              href="https://www.shanwil.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/Shannon and Wilson logo.png"
+                alt="Shannon and Wilson"
                 className="carousel-logo"
               />
             </a>
