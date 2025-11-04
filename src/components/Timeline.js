@@ -7,28 +7,19 @@ const Timeline = () => {
   const timelineData = [
     {
       category: "Funding",
-      taskName: "Secure $1,011: all software costs",
+      taskName: "Raise $10k • Software, CAD, and simulation tools necessary for designs",
       owner: "",
-      startDate: "6/24/2025",
-      endDate: "6/28/2025",
+      startDate: "6/1/2025",
+      endDate: "7/31/2025",
     },
 
     {
       category: "Funding",
       taskName:
-        "Secure $10,549: • $110: includes conditioners and soil types, secure storage and testing space • $556 + $1,755 = $2,311: all mucking + power costs • $533: all remaining conditioning costs • $35: all cooling costs • $307 + $880 = $1,107: all cutterhead + shop use costs • $1,352: all motor assembly costs • $294: all telemetry costs • $3,552: all thrust costs • $275: all safety costs • $980: all transportation costs",
+        "Raise $10k-$30k (Including massive support from University of Austin) • Conditioners and soil types, secure storage and testing space • All mucking + power costs • All remaining conditioning costs • All cooling costs • All cutterhead + shop use costs • All motor assembly costs • All telemetry costs • All thrust costs • All safety costs • All transportation costs",
       owner: "",
-      startDate: "6/28/2025",
-      endDate: "9/1/2025",
-    },
-
-    {
-      category: "Conditioning",
-      taskName:
-        "Test soil conditioners at home • Select soil conditioner (e.g. sponsor)",
-      owner: "",
-      startDate: "6/28/2025",
-      endDate: "9/1/2025",
+      startDate: "8/1/2025",
+      endDate: "9/30/2025",
     },
     {
       category: "Safety + Full Tests",
@@ -56,14 +47,6 @@ const Timeline = () => {
     },
 
     {
-      category: "Mucking",
-      taskName:
-        "Test soil conditioners w/ sponsor products • Test vacuum flow + separator w/ power supplies",
-      owner: "",
-      startDate: "9/1/2025",
-      endDate: "9/8/2025",
-    },
-    {
       category: "TBC Deliverable",
       taskName: "Submit Preliminary Design Briefing",
       owner: "",
@@ -71,96 +54,19 @@ const Timeline = () => {
       endDate: "9/8/2025",
     },
     {
-      category: "Conditioning",
-      taskName: "Build and test pump + spray conditioning system",
-      owner: "",
-      startDate: "9/8/2025",
-      endDate: "9/15/2025",
-    },
-    {
-      category: "Conditioning",
-      taskName: "Build and test recycling system",
-      owner: "",
-      startDate: "9/15/2025",
-      endDate: "9/22/2025",
-    },
-    {
-      category: "Mucking",
+      category: "Prototype",
       taskName:
-        "Test mucking/conditioning/recycling + cooling with spinning motor",
+        "$1k for 9500W generator • $1k in parts for the rest of the prototype, most of which can be used for the final machine • Goal: dig a hole 9 inches wide and at least a foot deep",
       owner: "",
       startDate: "9/22/2025",
-      endDate: "9/29/2025",
-    },
-    {
-      category: "Cutterhead",
-      taskName: "Fabricate cutterhead and bottom disc with flange",
-      owner: "",
-      startDate: "9/29/2025",
-      endDate: "10/6/2025",
-    },
-    {
-      category: "Motor Assembly",
-      taskName:
-        "Assemble bottom with motor assembly (sprocket/chain, mount, crossmember)",
-      owner: "",
-      startDate: "10/6/2025",
-      endDate: "10/13/2025",
-    },
-    {
-      category: "Cutterhead",
-      taskName:
-        "Test cutterhead + bottom in unconditioned soil • Test cutterhead + bottom with M/C/R systems + cooling",
-      owner: "",
-      startDate: "10/13/2025",
-      endDate: "10/27/2025",
+      endDate: "11/9/2025",
     },
     {
       category: "TBC Deliverable",
-      taskName: "Submit Final Design Package",
+      taskName: "Submit Final Design Package (120 pages)",
       owner: "",
       startDate: "10/20/2025",
       endDate: "11/3/2025",
-    },
-    {
-      category: "Thrust",
-      taskName:
-        "Fabricate top disc and central columns • Connect to bottom disc/motor assembly",
-      owner: "",
-      startDate: "10/27/2025",
-      endDate: "11/3/2025",
-    },
-    {
-      category: "Thrust",
-      taskName:
-        "Test in soil with simulated thrust (weights on top) • Test full stack (top + bottom + motor) with mucking/conditioning/recycling",
-      owner: "",
-      startDate: "11/3/2025",
-      endDate: "11/17/2025",
-    },
-    {
-      category: "Thrust",
-      taskName:
-        "Fabricate and assemble entire steel cage with thrust anchor points",
-      owner: "",
-      startDate: "11/21/2025",
-      endDate: "11/25/2025",
-    },
-    {
-      category: "Thrust",
-      taskName:
-        "Attach linear actuators to steel cage and test movement • Connect actuator-mounting plates to full assembly w/ actuators",
-      owner: "",
-      startDate: "11/25/2025",
-      endDate: "11/26/2025",
-    },
-    {
-      category: "Thrust",
-      taskName:
-        "Test in soil with real thrust and anchors • Repeat with mucking/conditioning/recycling connected",
-      owner: "",
-      startDate: "11/29/2025",
-      endDate: "12/6/2025",
     },
     {
       category: "Safety + Full Tests",
@@ -170,40 +76,23 @@ const Timeline = () => {
       startDate: "12/6/2025",
       endDate: "3/1/2026",
     },
-    {
-      category: "Transportation",
-      taskName: "Transportation plan tests",
-      owner: "",
-      startDate: "12/6/2025",
-      endDate: "3/1/2026",
-    },
   ];
 
   const categories = [
     "Funding",
-    "Conditioning",
     "TBC Deliverable",
     "Iterative Design",
-    "Mucking",
-    "Cutterhead",
-    "Motor Assembly",
-    "Thrust",
+    "Prototype",
     "Safety + Full Tests",
-    "Transportation",
   ];
 
   const getCategoryColor = (category) => {
     const colors = {
       Funding: "#4CAF50",
-      Conditioning: "#2196F3",
       "TBC Deliverable": "#FF9800",
       "Iterative Design": "#9C27B0",
-      Mucking: "#00BCD4",
-      Cutterhead: "#E91E63",
-      "Motor Assembly": "#3F51B5",
-      Thrust: "#FFC107",
+      Prototype: "#E91E63",
       "Safety + Full Tests": "#8BC34A",
-      Transportation: "#CDDC39",
     };
     return colors[category] || "#c5a863";
   };
