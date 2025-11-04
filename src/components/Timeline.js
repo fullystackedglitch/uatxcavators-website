@@ -69,6 +69,13 @@ const Timeline = () => {
       endDate: "11/3/2025",
     },
     {
+      category: "Final Machine Build",
+      taskName: "Final machine build",
+      owner: "",
+      startDate: "11/16/2025",
+      endDate: "1/15/2026",
+    },
+    {
       category: "Safety + Full Tests",
       taskName:
         "Wrap in the chassis and do full system tests with safety procedures",
@@ -83,6 +90,7 @@ const Timeline = () => {
     "TBC Deliverable",
     "Iterative Design",
     "Prototype",
+    "Final Machine Build",
     "Safety + Full Tests",
   ];
 
@@ -92,6 +100,7 @@ const Timeline = () => {
       "TBC Deliverable": "#FF9800",
       "Iterative Design": "#9C27B0",
       Prototype: "#E91E63",
+      "Final Machine Build": "#3F51B5",
       "Safety + Full Tests": "#8BC34A",
     };
     return colors[category] || "#c5a863";
