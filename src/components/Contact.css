@@ -108,11 +108,12 @@
   backdrop-filter: blur(10px);
   border: 1px solid rgba(197, 168, 99, 0.3);
   border-radius: 15px;
-  padding: 2rem;
+  padding: 2rem 2rem 2rem 1.5rem;
   text-align: left;
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .tier-card:hover {
@@ -147,6 +148,11 @@
   margin: 0;
 }
 
+.tier-benefits {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
 .tier-benefits h4 {
   color: #c5a863;
   margin-bottom: 1rem;
@@ -154,26 +160,21 @@
 }
 
 .tier-benefits ul {
-  list-style: none;
-  padding: 0;
+  list-style-type: disc;
+  padding-left: 25px;
   margin: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .tier-benefits li {
   color: #e8dcc0;
   margin-bottom: 0.75rem;
-  padding-left: 1.5rem;
-  position: relative;
+  padding-left: 8px;
+  padding-right: 0.5rem;
   line-height: 1.4;
-}
-
-.tier-benefits li::before {
-  content: "";
-  color: #c5a863;
-  font-weight: bold;
-  position: absolute;
-  left: 0;
-  top: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 /* Form Section */
@@ -343,7 +344,16 @@
   }
 
   .tier-card {
-    padding: 1.5rem;
+    padding: 1.5rem 1.5rem 1.5rem 1rem;
+  }
+
+  .tier-benefits ul {
+    padding-left: 20px;
+  }
+
+  .tier-benefits li {
+    padding-left: 6px;
+    padding-right: 0.5rem;
   }
 
   .sponsor-form-section {
@@ -366,7 +376,17 @@
   }
 
   .tier-card {
-    padding: 1rem;
+    padding: 1rem 1rem 1rem 0.75rem;
+  }
+
+  .tier-benefits ul {
+    padding-left: 18px;
+  }
+
+  .tier-benefits li {
+    padding-left: 5px;
+    padding-right: 0.25rem;
+    font-size: 0.95rem;
   }
 
   .sponsor-form-section {

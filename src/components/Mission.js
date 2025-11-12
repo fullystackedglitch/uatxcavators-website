@@ -52,6 +52,18 @@ const Mission = () => {
       alt: "Eitan Boxes",
       type: "image",
     },
+    {
+      image: "/images/prototype_with_flag - Edited.jpg",
+      duration: 2000,
+      alt: "Prototype with American Flag",
+      type: "image",
+    },
+    {
+      video: "/images/prototype_digging.mp4",
+      duration: 10000,
+      alt: "Prototype Digging",
+      type: "video",
+    },
   ];
 
   // Preload images and videos
@@ -295,11 +307,11 @@ const Mission = () => {
           </p>
           <ul className="mission-bullets">
             <li>
-              Sent 750+ sponsorship emails to secure funding and partnerships.
+              Sent 1200+ sponsorship emails to secure funding and partnerships.
             </li>
-            <li>Learned how to CAD and run simulations from scratch.</li>
-            <li>Built our I/O system and electrical architecture.</li>
+            <li>Learned how to CAD, run simulations, and build electrical architecture from scratch.</li>
             <li>Designed innovations for cooling, mucking, and de-clogging.</li>
+            <li>Built a 1/3 scale prototype that digs a 9" diameter vertical hole.</li>
           </ul>
         </div>
 

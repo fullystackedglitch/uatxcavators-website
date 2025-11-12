@@ -191,9 +191,7 @@ const TBM = () => {
             </div>
             <div className="innovation-content">
               <p>
-                We route conditioning tubes in the walls of our Tunnel Boring Machine (TBM) like a
-                rocket nozzle. Conditioning the water makes cutting easier and
-                keeps the Tunnel Boring Machine (TBM) cool 😎.
+                We route conditioning tubes around our cutterhead motor and gearbox like a rocket nozzle. Conditioning the water makes cutting easier and keeps the Tunnel Boring Machine (TBM) cool 😎.
               </p>
             </div>
           </div>
@@ -204,11 +202,7 @@ const TBM = () => {
             </div>
             <div className="innovation-content">
               <p>
-                Our high-frequency ultrasonic emitters use powerful acoustic
-                cavitation to break up clogging, reduce particle adhesion, and
-                fluidize muck in real time, keeping our closed-loop mucking
-                system clear, efficient, and maintenance‑free even in dense
-                soils.
+                Our high-frequency ultrasonic emitters use acoustic cavitation to break up clogging and reduce particle adhesion, keeping our closed-loop mucking system clear and reducing maintenance required.
               </p>
             </div>
           </div>
