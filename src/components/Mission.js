@@ -9,48 +9,35 @@ const Mission = () => {
   const sectionRef = useRef(null);
 
   const slides = [
+      {
+      image: "/images/sunshot.png",
+      duration: 2000,
+      alt: "Liora famous sunshot",
+      type: "image",
+    },
     {
       image: "/images/watermelon meeting.jpg",
-      duration: 2000,
-      alt: "Watermelon Meeting",
+      duration: 1500,
+      alt: "UATXcavators Watermelon Meeting",
       type: "image",
     },
     {
       image: "/images/SLIDE zoom in mtg photo.jpeg",
-      duration: 2000,
+      duration: 1500,
       alt: "Team Meeting Zoom In",
       type: "image",
     },
     {
       video: "/images/Prototype_cutterhead_microwave.mp4",
-      duration: 3000,
+      duration: 1500,
       alt: "Prototype Cutterhead Microwave",
       type: "video",
     },
     {
       video: "/images/SLIDE TBM going into ground.mp4",
-      duration: 4000,
+      duration: 2000,
       alt: "TBM Going Into Ground",
       type: "video",
-    },
-    {
-      leftImage: "/images/SLIDE frame Pa.png",
-      rightImage: "/images/SLIDE lateral Pa.png",
-      duration: 2000,
-      alt: "Frame and Lateral Pa",
-      type: "dual-image",
-    },
-    {
-      image: "/images/SLIDE 1 website building.jpg",
-      duration: 2000,
-      alt: "Website Building Slide 1",
-      type: "image",
-    },
-    {
-      image: "/images/SLIDE Eitan boxes.jpg",
-      duration: 2000,
-      alt: "Eitan Boxes",
-      type: "image",
     },
     {
       image: "/images/prototype_with_flag - Edited.jpg",
@@ -60,9 +47,33 @@ const Mission = () => {
     },
     {
       video: "/images/prototype_digging.mp4",
-      duration: 10000,
+      duration: 3000,
       alt: "Prototype Digging",
       type: "video",
+    },
+    {
+      image: "/images/SLIDE 1 website building.jpg",
+      duration: 2000,
+      alt: "Website Building Slide 1",
+      type: "image",
+    },
+    {
+      image: "/images/uatxcavators electrical panel.png",
+      duration: 2000,
+      alt: "UATXcavators Electrical Panel",
+      type: "image",
+    },
+    {
+      image: "/images/judah weld.png",
+      duration: 2000,
+      alt: "Judah Welding",
+      type: "image",
+    },
+    {
+      image: "/images/sparky.png",
+      duration: 2000,
+      alt: "sparky",
+      type: "image",
     },
   ];
 
