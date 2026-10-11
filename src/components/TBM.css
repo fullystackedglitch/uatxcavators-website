@@ -53,188 +53,45 @@
   z-index: 2;
 }
 
-.tbm-floating-image {
+/* Floating design images (positioned by TBM.js on wide screens) */
+.tbm-floating-image,
+.tbm-floating-image-left,
+.tbm-floating-image-center-right,
+.tbm-floating-image-center-left {
   position: fixed;
   height: 3rem; /* Same height as title text */
   width: auto;
-  right: 80px; /* Closer to right edge to avoid text obstruction */
-  top: 50%; /* Will be overridden by JavaScript */
+  top: 50%; /* Overridden by JavaScript */
   border-radius: 8px;
   box-shadow: 0 4px 15px rgba(197, 168, 99, 0.3);
   z-index: 1000;
   opacity: 0;
   transition: all 0.1s ease-out;
   pointer-events: none;
-  transform: translateY(-50%); /* Center vertically with title */
+  transform: translateY(-50%);
+}
+
+.tbm-floating-image {
+  right: 80px;
 }
 
 .tbm-floating-image-left {
-  position: fixed;
-  height: 3rem; /* Same height as title text */
-  width: auto;
-  left: 80px; /* Mirrored position on the left side */
-  top: 50%; /* Will be overridden by JavaScript */
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(197, 168, 99, 0.3);
-  z-index: 1000;
-  opacity: 0;
-  transition: all 0.1s ease-out;
-  pointer-events: none;
-  transform: translateY(-50%); /* Center vertically with title */
+  left: 80px;
+}
+
+.tbm-floating-image-center-right,
+.tbm-floating-image-center-left {
+  height: 2.7rem;
+  box-shadow: 0 4px 15px rgba(197, 168, 99, 0.2);
+  z-index: 999;
 }
 
 .tbm-floating-image-center-right {
-  position: fixed;
-  height: 2.7rem; /* Slightly smaller than main images */
-  width: auto;
-  right: 430px; /* More inward position */
-  top: 50%; /* Will be overridden by JavaScript */
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(197, 168, 99, 0.2);
-  z-index: 999;
-  opacity: 0;
-  transition: all 0.1s ease-out;
-  pointer-events: none;
-  transform: translateY(-50%);
+  right: 430px;
 }
 
 .tbm-floating-image-center-left {
-  position: fixed;
-  height: 2.7rem; /* Slightly smaller than main images */
-  width: auto;
-  left: 430px; /* More inward position */
-  top: 50%; /* Will be overridden by JavaScript */
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(197, 168, 99, 0.2);
-  z-index: 999;
-  opacity: 0;
-  transition: all 0.1s ease-out;
-  pointer-events: none;
-  transform: translateY(-50%);
-}
-
-.tbm-intro {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.tbm-description {
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 900px;
-  margin: 0 auto;
-  background: rgba(7, 22, 43, 0.6);
-  padding: 32px;
-  border-radius: 16px;
-  border: 1px solid rgba(197, 168, 99, 0.2);
-  backdrop-filter: blur(10px);
-}
-
-.innovations-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-  gap: 32px;
-  margin-bottom: 60px;
-}
-
-.innovation-card {
-  background: rgba(7, 22, 43, 0.7);
-  border-radius: 16px;
-  border: 1px solid rgba(197, 168, 99, 0.2);
-  backdrop-filter: blur(15px);
-  overflow: hidden;
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.innovation-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #c5a863, #c5a863);
-}
-
-.innovation-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(197, 168, 99, 0.4);
-  box-shadow: 0 12px 32px rgba(197, 168, 99, 0.15);
-}
-
-.innovation-header {
-  padding: 24px 24px 16px;
-  border-bottom: 1px solid rgba(197, 168, 99, 0.1);
-}
-
-.innovation-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #c5a863;
-  margin: 0;
-}
-
-.innovation-content {
-  padding: 24px;
-}
-
-.innovation-content p {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0;
-}
-
-.tbm-specs {
-  background: rgba(26, 34, 56, 0.6);
-  border-radius: 16px;
-  border: 1px solid rgba(197, 168, 99, 0.2);
-  backdrop-filter: blur(10px);
-  padding: 32px;
-  text-align: center;
-}
-
-.specs-title {
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: #c5a863;
-  margin-bottom: 32px;
-}
-
-.specs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 24px;
-}
-
-.spec-item {
-  background: rgba(7, 22, 43, 0.6);
-  border-radius: 12px;
-  border: 1px solid rgba(197, 168, 99, 0.1);
-  padding: 20px;
-  transition: all 0.3s ease;
-}
-
-.spec-item:hover {
-  border-color: rgba(197, 168, 99, 0.3);
-  transform: scale(1.02);
-}
-
-.spec-label {
-  display: block;
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 8px;
-  font-weight: 500;
-}
-
-.spec-value {
-  display: block;
-  font-size: 1.2rem;
-  color: #c5a863;
-  font-weight: 600;
+  left: 430px;
 }
 
 /* Design Progression Styles */
@@ -259,18 +116,16 @@
   transform: translateX(-50%);
   width: 80px;
   height: 3px;
-  background: linear-gradient(90deg, #c5a863, #c5a863);
+  background: #c5a863;
   border-radius: 2px;
 }
 
 .design-timeline {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
-  margin-top: 2rem;
+  margin: 2rem auto 0;
   max-width: 1400px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .design-item {
@@ -278,6 +133,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  margin: 0;
 }
 
 .design-image {
@@ -318,21 +174,31 @@
   position: relative;
 }
 
-/* Change carousel speed by altering the number in animation: scroll __s linear infinite; */
+/* Change carousel speed by altering the duration below */
 .carousel-track {
   display: flex;
-  animation: scroll 100s linear infinite;
-  gap: 2rem;
+  width: max-content;
   align-items: center;
+  animation: scroll 100s linear infinite;
   will-change: transform;
 }
 
+.sponsor-carousel:hover .carousel-track {
+  animation-play-state: paused;
+}
+
+/* Spacing lives on each item (not `gap`) so -50% lands exactly on the duplicate list */
+.carousel-logo-link {
+  flex-shrink: 0;
+  padding-right: 2rem;
+}
+
 .carousel-logo {
+  display: block;
   height: 90px;
   width: 120px;
   opacity: 0.7;
   transition: opacity 0.3s ease;
-  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.9);
   border-radius: 8px;
   padding: 0.5rem;
@@ -344,137 +210,81 @@
   opacity: 1;
 }
 
-.carousel-text-sponsor {
-  height: 90px;
-  width: 120px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 8px;
-  padding: 0.5rem;
-  border: 1px solid rgba(197, 168, 99, 0.2);
-  flex-shrink: 0;
-  opacity: 0.7;
-  transition: opacity 0.3s ease;
-}
-
-.carousel-text-sponsor:hover {
-  opacity: 1;
-}
-
-.carousel-text-sponsor span {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #07162b;
-  text-align: center;
-  line-height: 1.2;
-}
-
 @keyframes scroll {
-  0% {
+  from {
     transform: translateX(0);
   }
-  85% {
-    transform: translateX(calc(-22 * (120px + 1rem + 2rem)));
-  }
-  100% {
-    transform: translateX(calc(-22 * (120px + 1rem + 2rem)));
+  to {
+    transform: translateX(-50%);
   }
 }
 
 /* Responsive Design */
+@media (max-width: 1024px) {
+  .design-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .design-image {
+    height: auto;
+    aspect-ratio: 9 / 16;
+    max-width: 280px;
+  }
+}
+
 @media (max-width: 768px) {
   .tbm-section {
-    padding: 60px 16px;
+    padding: 56px 16px;
   }
 
   .tbm-title {
     font-size: 2.2rem;
+    margin: 0;
   }
 
-  .tbm-description {
-    font-size: 1.1rem;
-    padding: 24px;
-  }
-
-  .innovations-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .innovation-header {
-    padding: 20px 20px 12px;
-  }
-
-  .innovation-title {
-    font-size: 1.3rem;
-  }
-
-  .innovation-content {
-    padding: 20px;
-  }
-
-  .tbm-specs {
-    padding: 24px;
-  }
-
-  .specs-title {
-    font-size: 1.5rem;
-  }
-
-  .specs-grid {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 16px;
-  }
-
-  .spec-item {
-    padding: 16px;
-  }
-
-  .spec-value {
-    font-size: 1.1rem;
-  }
-
-  .design-timeline {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  .design-progression {
+    margin-top: 1.5rem;
   }
 
   .progression-title {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
+  }
+
+  .design-timeline {
+    gap: 1rem;
+  }
+
+  .design-image {
+    border-radius: 10px;
+  }
+
+  .design-image:hover {
+    transform: none;
+  }
+
+  .design-label {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .sponsor-carousel {
+    margin-top: 2rem;
+    padding: 1rem 0;
+  }
+
+  .carousel-logo-link {
+    padding-right: 1.25rem;
   }
 
   .carousel-logo {
-    height: 75px;
-    width: 100px;
+    height: 64px;
+    width: 88px;
+    opacity: 0.85;
   }
 }
 
 @media (max-width: 480px) {
   .tbm-title {
-    font-size: 1.8rem;
-  }
-
-  .tbm-description {
-    font-size: 1rem;
-    padding: 20px;
-  }
-
-  .innovation-title {
-    font-size: 1.2rem;
-  }
-
-  .specs-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .carousel-logo {
-    height: 60px;
-    width: 80px;
-  }
-
-  .carousel-track {
-    gap: 2rem;
+    font-size: 2rem;
   }
 }

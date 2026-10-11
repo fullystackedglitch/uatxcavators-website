@@ -30,7 +30,7 @@
   font-size: 3rem;
   font-weight: 700;
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
   background: linear-gradient(45deg, #c5a863, #c5a863);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -39,17 +39,33 @@
   z-index: 1;
 }
 
-.timeline-subtitle {
+.timeline-hint {
   text-align: center;
-  font-size: 1.2rem;
-  opacity: 0.8;
-  margin-bottom: 60px;
+  font-size: 0.95rem;
+  color: rgba(232, 220, 192, 0.75);
+  margin: 0 0 32px;
   position: relative;
   z-index: 1;
 }
 
+.hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hint-touch {
+    display: inline;
+  }
+
+  .hint-pointer {
+    display: none;
+  }
+}
+
 /* Gantt Chart Container */
 .gantt-container {
+  --label-width: 250px;
+  --row-height: 60px;
   max-width: 1400px;
   margin: 0 auto;
   position: relative;
@@ -57,8 +73,9 @@
   background: rgba(7, 22, 43, 0.6);
   border-radius: 16px;
   border: 1px solid rgba(197, 168, 99, 0.1);
-  backdrop-filter: blur(10px);
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 
 /* Time Axis - horizontal across top */
@@ -66,92 +83,97 @@
   display: flex;
   background: rgba(7, 22, 43, 0.8);
   border-bottom: 2px solid rgba(197, 168, 99, 0.3);
-  padding: 16px 0;
-  margin-left: 250px; /* Offset for phase headers */
+}
+
+.time-axis-corner {
+  flex: 0 0 var(--label-width);
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #07162b;
+  border-right: 2px solid rgba(197, 168, 99, 0.3);
 }
 
 .time-period {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   text-align: center;
   font-size: 0.85rem;
   font-weight: 500;
   color: #c5a863;
-  padding: 8px 4px;
+  padding: 22px 4px;
   border-right: 1px solid rgba(197, 168, 99, 0.1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .time-period:last-child {
   border-right: none;
 }
 
+.month-short {
+  display: none;
+}
+
 /* Gantt Chart */
-.gantt-chart {
-  display: flex;
-  position: relative;
-}
-
-/* Chart Headers - vertical on left */
-.chart-headers {
-  width: 250px;
-  background: rgba(7, 22, 43, 0.9);
-  border-right: 2px solid rgba(197, 168, 99, 0.3);
-  display: flex;
-  flex-direction: column;
-}
-
-.chart-header {
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  border-bottom: 1px solid rgba(197, 168, 99, 0.1);
-  background: rgba(7, 22, 43, 0.4);
-  height: 60px;
-}
-
-.chart-header:last-child {
-  border-bottom: none;
-}
-
-.header-text {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #c5a863;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-/* Chart Body - rows for phases */
-.chart-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  background: rgba(7, 22, 43, 0.2);
-}
-
 .chart-row {
-  position: relative;
+  display: flex;
+  height: var(--row-height);
   border-bottom: 1px solid rgba(197, 168, 99, 0.1);
-  height: 60px;
 }
 
 .chart-row:last-child {
   border-bottom: none;
 }
 
+/* Category labels stay pinned on the left while the chart scrolls */
+.chart-header {
+  flex: 0 0 var(--label-width);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #0a1a30;
+  border-right: 2px solid rgba(197, 168, 99, 0.3);
+}
+
+.header-swatch {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.header-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #c5a863;
+  line-height: 1.25;
+}
+
+.chart-track {
+  flex: 1;
+  position: relative;
+  background: rgba(7, 22, 43, 0.2);
+}
+
 /* Task Bars */
 .task-bar {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
+  top: 6px;
+  bottom: 6px;
+  padding: 0;
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.3s ease;
   border: 2px solid rgba(255, 255, 255, 0.1);
-  opacity: 0.8;
+  opacity: 0.85;
   z-index: 2;
-  min-width: 8px;
+  min-width: 12px;
 }
 
 .task-bar:hover {
@@ -159,56 +181,67 @@
   transform: scale(1.02);
   box-shadow: 0 4px 16px rgba(197, 168, 99, 0.3);
   border-color: rgba(255, 255, 255, 0.3);
-  z-index: 3;
 }
 
 .task-bar.selected {
   opacity: 1;
   border-color: #c5a863;
   box-shadow: 0 4px 20px rgba(197, 168, 99, 0.4);
-  z-index: 4;
 }
 
-/* Task Details Popup */
+/* Task Details Popup (rendered in <body> via a portal) */
 .task-details {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: rgba(0, 0, 0, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  padding: 1rem;
+  z-index: 2000;
+  -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
+  animation: popupFade 0.2s ease-out;
+}
+
+@keyframes popupFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .task-popup {
-  background: rgba(26, 34, 56, 0.95);
+  background: rgba(26, 34, 56, 0.97);
+  color: white;
+  font-family: inherit;
   border-radius: 16px;
   border: 2px solid #c5a863;
   padding: 24px;
   max-width: 600px;
-  width: 90vw;
-  max-height: 80vh;
+  width: 100%;
+  max-height: 85vh;
+  max-height: 85dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   position: relative;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(20px);
 }
 
 .close-btn {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
   background: none;
   border: none;
   color: #c5a863;
-  font-size: 24px;
+  font-size: 28px;
+  line-height: 1;
   cursor: pointer;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -223,14 +256,14 @@
 .task-popup h4 {
   font-size: 1.5rem;
   color: #c5a863;
-  margin-bottom: 16px;
-  padding-right: 40px;
+  margin: 0 0 12px;
+  padding-right: 48px;
 }
 
 .task-dates {
   font-size: 1rem;
   color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 12px;
+  margin: 0 0 16px;
   font-weight: 500;
 }
 
@@ -242,6 +275,8 @@
 }
 
 .task-description {
+  list-style: none;
+  margin: 0;
   background: rgba(10, 20, 40, 0.6);
   padding: 16px;
   border-radius: 8px;
@@ -250,117 +285,96 @@
 
 .task-item {
   margin-bottom: 8px;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.9);
+  padding-left: 1.1em;
+  text-indent: -1.1em;
 }
 
 .task-item:last-child {
   margin-bottom: 0;
 }
 
-.task-item:not(:empty):before {
-  content: "• ";
+.task-item:not(:empty)::before {
+  content: "•";
+  display: inline-block;
+  width: 1.1em;
+  text-indent: 0;
   color: #c5a863;
   font-weight: bold;
-  margin-right: 8px;
-}
-
-/* Legend */
-.timeline-legend {
-  margin-top: 40px;
-  padding: 24px;
-  background: rgba(7, 22, 43, 0.6);
-  border-radius: 16px;
-  border: 1px solid rgba(197, 168, 99, 0.1);
-  backdrop-filter: blur(10px);
-}
-
-.timeline-legend h4 {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: #c5a863;
-  margin-bottom: 16px;
-  text-align: center;
-}
-
-.legend-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 8px;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  background: rgba(10, 20, 40, 0.4);
-  border-radius: 6px;
-  border: 1px solid rgba(197, 168, 99, 0.1);
-  font-size: 0.85rem;
-}
-
-.legend-color {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  box-shadow: 0 0 6px rgba(197, 168, 99, 0.2);
 }
 
 /* Responsive Design */
 @media (max-width: 1200px) {
   .gantt-container {
-    overflow-x: auto;
-  }
-
-  .chart-headers {
-    width: 200px;
-  }
-
-  .time-axis {
-    margin-left: 200px;
+    --label-width: 200px;
   }
 
   .header-text {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
   }
 }
 
+@media (max-width: 1100px) {
+  .month-long {
+    display: none;
+  }
+
+  .month-short {
+    display: inline;
+  }
+}
+
+/* Phones/tablets: keep the chart at a readable width and let it scroll sideways */
 @media (max-width: 768px) {
   .timeline-section {
-    padding: 60px 16px;
+    padding: 56px 16px;
   }
 
   .timeline-title {
     font-size: 2.2rem;
   }
 
-  .timeline-subtitle {
-    font-size: 1rem;
+  .timeline-hint {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
   }
 
   .gantt-container {
+    --label-width: 108px;
+    --row-height: 56px;
     margin: 0 -16px;
     border-radius: 0;
+    border-left: none;
+    border-right: none;
   }
 
-  .chart-headers {
-    width: 150px;
+  .gantt-inner {
+    min-width: 640px;
   }
 
-  .time-axis {
-    margin-left: 150px;
+  .chart-header {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .header-swatch {
+    width: 8px;
+    height: 8px;
   }
 
   .header-text {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
   }
 
   .time-period {
     font-size: 0.75rem;
-    padding: 6px 2px;
+    padding: 14px 2px;
+  }
+
+  .task-bar:hover {
+    transform: none;
   }
 
   .task-popup {
@@ -370,28 +384,5 @@
 
   .task-popup h4 {
     font-size: 1.3rem;
-  }
-
-  .legend-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .chart-headers {
-    width: 120px;
-  }
-
-  .time-axis {
-    margin-left: 120px;
-  }
-
-  .header-text {
-    font-size: 0.7rem;
-  }
-
-  .task-popup {
-    width: 95vw;
-    padding: 16px;
   }
 }

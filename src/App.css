@@ -1,7 +1,24 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
+:root {
+  --navy: #07162b;
+  --navy-2: #0a1a30;
+  --gold: #c5a863;
+  --cream: #e8dcc0;
+  --nav-height: 64px;
+}
+
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchor jumps land below the fixed nav bar */
+  scroll-padding-top: var(--nav-height);
+  /* Clip stray horizontal overflow (e.g. slide-in animations) without breaking sticky positioning */
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -13,7 +30,12 @@ body {
   color: #333;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   background-attachment: fixed;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+img,
+video {
+  max-width: 100%;
 }
 
 /* Advanced gradient background */
@@ -38,6 +60,11 @@ body::before {
   z-index: -1;
 }
 
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
 .section {
   padding: 4rem 1rem;
   max-width: 1200px;
@@ -45,23 +72,14 @@ body::before {
   position: relative;
 }
 
-.section:nth-child(even) {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
-  margin: 2rem auto;
-  box-shadow: 0 8px 32px rgba(7, 22, 43, 0.15), 0 4px 16px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
 .section-title {
-  color: #07162b;
+  color: var(--navy);
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 2rem;
   text-align: center;
   position: relative;
-  background: linear-gradient(135deg, #07162b 0%, #0a1a30 100%);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -75,91 +93,18 @@ body::before {
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, #c5a863, #c5a863);
+  background: var(--gold);
   border-radius: 2px;
-}
-
-/* Smooth scrolling for the entire page */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Loading animation */
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.loading-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.loading-shimmer::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.4),
-    transparent
-  );
-  animation: shimmer 2s infinite;
-}
-
-/* Advanced button styles */
-.btn-primary {
-  background: linear-gradient(135deg, #c5a863 0%, #c5a863 100%);
-  border: none;
-  color: #07162b;
-  padding: 12px 24px;
-  border-radius: 25px;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-block;
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  box-shadow: 0 4px 15px rgba(197, 168, 99, 0.3);
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-primary::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: left 0.5s;
-}
-
-.btn-primary:hover::before {
-  left: 100%;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(197, 168, 99, 0.4);
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  :root {
+    --nav-height: 56px;
+  }
+
   .section {
-    padding: 2rem 1rem;
+    padding: 3rem 1rem;
   }
 
   .section-title {
@@ -169,10 +114,31 @@ html {
 
 @media (max-width: 480px) {
   .section {
-    padding: 1.5rem 1rem;
+    padding: 2.5rem 1rem;
   }
 
   .section-title {
     font-size: 1.8rem;
+  }
+}
+
+/* Fixed backgrounds are janky (or ignored) on touch devices */
+@media (hover: none) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

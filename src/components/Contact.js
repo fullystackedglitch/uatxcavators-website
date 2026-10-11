@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import "./Contact.css";
+import { TIERS } from "../data/sponsors";
 
 const BecomeASponsor = () => {
   const [formData, setFormData] = useState({
@@ -30,10 +31,10 @@ const BecomeASponsor = () => {
       setError("");
 
       try {
-        // EmailJS configuration - you'll need to replace these with your actual values
-        const serviceID = "service_xlgk5m8"; // Replace with your EmailJS service ID
-        const templateID = "template_lns1d0o"; // Replace with your EmailJS template ID
-        const publicKey = "3n_qCSkkYpkCgLm_p"; // Replace with your EmailJS public key
+        // EmailJS IDs (the public key is meant to ship in client code; see EMAILJS_SETUP.md)
+        const serviceID = "service_xlgk5m8";
+        const templateID = "template_lns1d0o";
+        const publicKey = "3n_qCSkkYpkCgLm_p";
 
         const templateParams = {
           from_name: `${formData.firstName} ${formData.lastName}`,
@@ -72,7 +73,7 @@ UATXcavators Website`,
 
   const tiers = [
     {
-      name: "Groundhog  Supporter",
+      name: TIERS.GROUNDHOG,
       contribution: "$100-$500",
       benefits: [
         "Handwritten thank-you note signed by team members",
@@ -82,7 +83,7 @@ UATXcavators Website`,
       ],
     },
     {
-      name: "TBM Partner",
+      name: TIERS.TBM_PARTNER,
       contribution: "$500-$1,500",
       benefits: [
         "All Groundhog benefits, plus:",
@@ -93,7 +94,7 @@ UATXcavators Website`,
       ],
     },
     {
-      name: "Shai Hulud  Founding Sponsor",
+      name: TIERS.SHAI_HULUD,
       contribution: "$1,500+",
       benefits: [
         "All Groundhog and TBM Partner benefits, plus:",
@@ -142,8 +143,8 @@ UATXcavators Website`,
 
         {/* Sponsorship Tiers Display */}
         <div className="tiers-container">
-          {tiers.map((tier, index) => (
-            <div key={index} className="tier-card">
+          {tiers.map((tier) => (
+            <div key={tier.name} className="tier-card">
               <div className="tier-header">
                 <h3 className="tier-name">{tier.name}</h3>
                 <p className="tier-contribution">{tier.contribution}</p>
@@ -151,8 +152,8 @@ UATXcavators Website`,
               <div className="tier-benefits">
                 <h4>Benefits:</h4>
                 <ul>
-                  {tier.benefits.map((benefit, benefitIndex) => (
-                    <li key={benefitIndex}>{benefit}</li>
+                  {tier.benefits.map((benefit) => (
+                    <li key={benefit}>{benefit}</li>
                   ))}
                 </ul>
               </div>
@@ -179,6 +180,7 @@ UATXcavators Website`,
                   value={formData.firstName}
                   onChange={handleInputChange}
                   required
+                  autoComplete="given-name"
                   placeholder="first name"
                 />
               </div>
@@ -191,6 +193,7 @@ UATXcavators Website`,
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleInputChange}
+                  autoComplete="family-name"
                   placeholder="last name (optional)"
                 />
               </div>
@@ -205,6 +208,8 @@ UATXcavators Website`,
                 value={formData.email}
                 onChange={handleInputChange}
                 required
+                autoComplete="email"
+                inputMode="email"
                 placeholder="email address"
               />
             </div>
@@ -217,11 +222,16 @@ UATXcavators Website`,
                 name="company"
                 value={formData.company}
                 onChange={handleInputChange}
+                autoComplete="organization"
                 placeholder="company name (optional)"
               />
             </div>
 
-            {error && <div className="error-message">{error}</div>}
+            {error && (
+              <div className="error-message" role="alert">
+                {error}
+              </div>
+            )}
 
             <button type="submit" className="submit-btn" disabled={isLoading}>
               {isLoading ? "Sending..." : "Send Sponsorship Inquiry"}
