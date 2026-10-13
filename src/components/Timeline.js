@@ -2,7 +2,67 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import "./Timeline.css";
 
-const timelineData = [
+// 2026–27 season, summarized from the team's build-and-buy Gantt sheet. Keep it
+// high-level (no technical approach details) and use TBC's published wording for
+// deliverable deadlines that aren't public yet (dateLabel overrides the dates shown).
+const timeline2026 = [
+  {
+    category: "TBC Deliverable",
+    taskName: "Submitted our Preliminary Design Briefing",
+    startDate: "9/6/2026",
+    endDate: "9/13/2026",
+  },
+  {
+    category: "TBC Deliverable",
+    taskName: "Final Design Package",
+    startDate: "11/1/2026",
+    endDate: "12/31/2026",
+    dateLabel: "Due winter 2026",
+  },
+  {
+    category: "TBC Deliverable",
+    taskName: "Mining Readiness Review",
+    startDate: "3/1/2027",
+    endDate: "3/31/2027",
+    dateLabel: "Spring 2027",
+  },
+  {
+    category: "Mechanical Design",
+    taskName:
+      "Cutterhead design • Main bearing housing and structures • Slurry conditioning, lubrication, and muck handling • Pipe-jacking equipment",
+    startDate: "9/13/2026",
+    endDate: "11/15/2026",
+  },
+  {
+    category: "Electrical",
+    taskName:
+      "Power and controls schematics • Electrical bill of materials • Purchase electrical components",
+    startDate: "9/13/2026",
+    endDate: "11/8/2026",
+  },
+  {
+    category: "Hydraulics",
+    taskName:
+      "Hydraulic schematic • Select and spec hydraulic components • Hydraulics build plan",
+    startDate: "9/27/2026",
+    endDate: "11/15/2026",
+  },
+  {
+    category: "Procurement",
+    taskName:
+      "Sponsorship outreach • Purchase components and materials • Long-lead parts and steel",
+    startDate: "9/20/2026",
+    endDate: "1/3/2027",
+  },
+  {
+    category: "Build Planning",
+    taskName: "Build plans for every subsystem, ready for a winter-break build",
+    startDate: "10/18/2026",
+    endDate: "11/15/2026",
+  },
+];
+
+const timeline2025 = [
   {
     category: "Funding",
     taskName: "Raise $10k • Software, CAD, and simulation tools necessary for designs",
@@ -83,17 +143,6 @@ const timelineData = [
   },
 ];
 
-const categoryColors = {
-  Funding: "#4CAF50",
-  "TBC Deliverable": "#FF9800",
-  "Iterative Design": "#9C27B0",
-  Prototype: "#E91E63",
-  "Final Machine Build": "#3F51B5",
-  "Safety + Full Tests": "#8BC34A",
-};
-
-const categories = Object.keys(categoryColors);
-
 const parseDate = (dateStr) => new Date(dateStr);
 
 const formatDate = (dateStr) =>
@@ -103,33 +152,74 @@ const formatDate = (dateStr) =>
     year: "numeric",
   });
 
-// Overall date range and the months it spans
-const allDates = timelineData.flatMap((item) => [
-  parseDate(item.startDate),
-  parseDate(item.endDate),
-]);
-const minDate = new Date(Math.min(...allDates));
-const maxDate = new Date(Math.max(...allDates));
+const taskDates = (task) =>
+  task.dateLabel ||
+  `${formatDate(task.startDate)} – ${formatDate(task.endDate)}`;
 
-const timePeriods = [];
-for (
-  let month = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
-  month <= maxDate;
-  month.setMonth(month.getMonth() + 1)
-) {
-  timePeriods.push(new Date(month));
-}
+// Overall date range of a season and the months it spans
+const buildSeason = (season) => {
+  const allDates = season.tasks.flatMap((item) => [
+    parseDate(item.startDate),
+    parseDate(item.endDate),
+  ]);
+  const minDate = new Date(Math.min(...allDates));
+  const maxDate = new Date(Math.max(...allDates));
 
-const getTaskPosition = (task) => {
-  const totalDuration = maxDate - minDate;
-  const taskStart = parseDate(task.startDate) - minDate;
-  const taskDuration = parseDate(task.endDate) - parseDate(task.startDate);
+  const timePeriods = [];
+  for (
+    let month = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
+    month <= maxDate;
+    month.setMonth(month.getMonth() + 1)
+  ) {
+    timePeriods.push(new Date(month));
+  }
+
+  const getTaskPosition = (task) => {
+    const totalDuration = maxDate - minDate;
+    const taskStart = parseDate(task.startDate) - minDate;
+    const taskDuration = parseDate(task.endDate) - parseDate(task.startDate);
+
+    return {
+      left: (taskStart / totalDuration) * 100,
+      width: Math.max((taskDuration / totalDuration) * 100, 0.5), // Minimum 0.5% width
+    };
+  };
 
   return {
-    left: (taskStart / totalDuration) * 100,
-    width: Math.max((taskDuration / totalDuration) * 100, 0.5), // Minimum 0.5% width
+    ...season,
+    categories: Object.keys(season.categoryColors),
+    timePeriods,
+    getTaskPosition,
   };
 };
+
+const seasons = [
+  {
+    label: "2026–27",
+    note: "Build, test, and competition dates will be added as the schedule firms up.",
+    categoryColors: {
+      "TBC Deliverable": "#FF9800",
+      "Mechanical Design": "#E91E63",
+      Electrical: "#03A9F4",
+      Hydraulics: "#9C27B0",
+      Procurement: "#4CAF50",
+      "Build Planning": "#8BC34A",
+    },
+    tasks: timeline2026,
+  },
+  {
+    label: "2025–26",
+    categoryColors: {
+      Funding: "#4CAF50",
+      "TBC Deliverable": "#FF9800",
+      "Iterative Design": "#9C27B0",
+      Prototype: "#E91E63",
+      "Final Machine Build": "#3F51B5",
+      "Safety + Full Tests": "#8BC34A",
+    },
+    tasks: timeline2025,
+  },
+].map(buildSeason);
 
 const TaskPopup = ({ task, onClose }) => {
   // Close on Escape and keep the page from scrolling behind the popup
@@ -164,9 +254,7 @@ const TaskPopup = ({ task, onClose }) => {
           ×
         </button>
         <h4 id="task-popup-title">{task.category}</h4>
-        <p className="task-dates">
-          {formatDate(task.startDate)} – {formatDate(task.endDate)}
-        </p>
+        <p className="task-dates">{taskDates(task)}</p>
         {task.owner && <p className="task-owner">Owner: {task.owner}</p>}
         <ul className="task-description">
           {task.taskName.split("•").map((item, index) => (
@@ -182,12 +270,28 @@ const TaskPopup = ({ task, onClose }) => {
 };
 
 const Timeline = () => {
+  const [season, setSeason] = useState(seasons[0]);
   const [selectedTask, setSelectedTask] = useState(null);
   const closePopup = React.useCallback(() => setSelectedTask(null), []);
+  const { categories, categoryColors, timePeriods, getTaskPosition } = season;
 
   return (
     <section className="timeline-section">
       <h2 className="timeline-title">Project Timeline</h2>
+      <div className="season-toggle" role="group" aria-label="Season">
+        {seasons.map((s) => (
+          <button
+            key={s.label}
+            type="button"
+            className="season-button"
+            aria-pressed={s === season}
+            onClick={() => setSeason(s)}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+      {season.note && <p className="timeline-season">{season.note}</p>}
       <p className="timeline-hint">
         <span className="hint-touch">Swipe to scroll · tap</span>
         <span className="hint-pointer">Click</span> a bar for details
@@ -222,7 +326,7 @@ const Timeline = () => {
                   <span className="header-text">{category}</span>
                 </div>
                 <div className="chart-track">
-                  {timelineData
+                  {season.tasks
                     .filter((task) => task.category === category)
                     .map((task) => {
                       const position = getTaskPosition(task);
@@ -239,9 +343,9 @@ const Timeline = () => {
                             backgroundColor: categoryColors[category],
                           }}
                           onClick={() => setSelectedTask(task)}
-                          aria-label={`${category}: ${formatDate(
-                            task.startDate
-                          )} to ${formatDate(task.endDate)}`}
+                          aria-label={`${category}: ${task.taskName
+                            .split("•")[0]
+                            .trim()} (${taskDates(task)})`}
                         />
                       );
                     })}

@@ -39,6 +39,58 @@
   z-index: 1;
 }
 
+/* Season switch: segmented control under the title */
+.season-toggle {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin: 8px auto 12px;
+  padding: 4px;
+  border: 1px solid rgba(197, 168, 99, 0.4);
+  border-radius: 999px;
+  background: rgba(7, 22, 43, 0.6);
+  position: relative;
+  z-index: 1;
+}
+
+.season-button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #e8dcc0;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.season-button:hover {
+  background: rgba(197, 168, 99, 0.15);
+}
+
+.season-button[aria-pressed="true"] {
+  background: #c5a863;
+  color: #07162b;
+}
+
+.season-button:focus-visible {
+  outline: 2px solid #e8dcc0;
+  outline-offset: 2px;
+}
+
+.timeline-season {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #e8dcc0;
+  max-width: 560px;
+  margin: 0 auto 6px;
+  position: relative;
+  z-index: 1;
+}
+
 .timeline-hint {
   text-align: center;
   font-size: 0.95rem;
