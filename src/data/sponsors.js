@@ -67,14 +67,41 @@ export const sponsors = [
     src: "/images/Maddox logo.png",
     link: "https://www.maddoxtransformers.com/",
     tier: TIERS.SHAI_HULUD,
-    description: `Transformer and power distribution equipment sponsor.`,
+    description: `High-leg delta transformer powering our actuators and welder.`,
   },
   {
     name: "Prysmian",
     src: "/images/prysmian logo.png",
     link: "https://www.prysmian.com/",
     tier: TIERS.SHAI_HULUD,
-    description: `Cable and wire systems sponsor.`,
+    description: `Hundreds of feet of SOOW and Type W power cable for our 2026–27 machine.`,
+  },
+
+  // Entries marked "TODO: confirm what they provided" come from the Drive's tier
+  // folders (logos added March 2026) but aren't in the Sponsorship status sheet.
+  {
+    // TODO: confirm what they provided and their website link
+    name: "The Austin DIY Shop",
+    src: "/images/sponsors/austin-diy-shop.png",
+    link: "",
+    tier: TIERS.SHAI_HULUD,
+    description: `Thank you for supporting the UATXcavators!`,
+  },
+  {
+    // TODO: confirm what they provided
+    name: "AWC",
+    src: "/images/sponsors/awc.png",
+    link: "https://www.awc-inc.com/",
+    tier: TIERS.SHAI_HULUD,
+    description: `Thank you for supporting the UATXcavators!`,
+  },
+  {
+    // TODO: confirm what they provided and their website link
+    name: "Badger",
+    src: "/images/sponsors/badger.png",
+    link: "",
+    tier: TIERS.SHAI_HULUD,
+    description: `Thank you for supporting the UATXcavators!`,
   },
 
   // ─── TBM PARTNERS ────────────────────────────────────────────────────────
@@ -90,7 +117,7 @@ export const sponsors = [
     src: "/images/Bender Inc logo.png",
     link: "https://www.benderinc.com/",
     tier: TIERS.TBM_PARTNER,
-    description: `Electrical safety and monitoring equipment sponsor.`,
+    description: `Residual current monitoring for ground-fault protection on our power system.`,
   },
   {
     name: "Gaba Printing",
@@ -163,6 +190,23 @@ export const sponsors = [
     description: `Power distribution box for TBM electrical systems.`,
   },
 
+  {
+    // TODO: confirm what they provided
+    name: "Ramon Perez",
+    src: "/images/sponsors/ramon-perez.png",
+    link: "",
+    tier: TIERS.TBM_PARTNER,
+    description: `Thank you for supporting the UATXcavators!`,
+  },
+  {
+    // TODO: confirm what they provided
+    name: "Taylor Iron Machine Works",
+    src: "/images/sponsors/taylor-iron.png",
+    link: "https://tayloriron.com/",
+    tier: TIERS.TBM_PARTNER,
+    description: `Thank you for supporting the UATXcavators!`,
+  },
+
   // ─── GROUNDHOG SUPPORTERS ────────────────────────────────────────────────
   {
     name: "Oren & Ophira",
@@ -233,6 +277,13 @@ export const sponsors = [
     link: "https://www.shannonwilson.com/",
     tier: TIERS.GROUNDHOG,
     description: `Cash sponsorship — thank you for supporting the UATXcavators!`,
+  },
+  {
+    name: "Westbrook Metals",
+    src: "/images/sponsors/westbrook-metals.png",
+    link: "https://www.westbrookmetals.com/",
+    tier: TIERS.GROUNDHOG,
+    description: `Steel pipe for our 2026–27 tunnel casing. Thank you!`,
   },
 ];
 
