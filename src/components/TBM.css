@@ -94,6 +94,92 @@
   left: 430px;
 }
 
+/* 2026–27 machine */
+.machine-2027 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 2rem;
+  background: rgba(7, 22, 43, 0.6);
+  border: 1px solid rgba(197, 168, 99, 0.25);
+  border-radius: 16px;
+}
+
+.machine-2027-figure {
+  margin: 0;
+}
+
+.machine-2027-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+  border: 2px solid rgba(197, 168, 99, 0.3);
+}
+
+.machine-2027-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: rgba(232, 220, 192, 0.7);
+  text-align: center;
+}
+
+.machine-2027-eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(197, 168, 99, 0.85);
+}
+
+.machine-2027-title {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #c5a863;
+  line-height: 1.2;
+}
+
+.machine-2027-text p:not(.machine-2027-eyebrow) {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.machine-2027-specs {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.machine-2027-specs li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(197, 168, 99, 0.08);
+  border: 1px solid rgba(197, 168, 99, 0.2);
+}
+
+.machine-2027-specs .spec-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #c5a863;
+}
+
+.machine-2027-specs .spec-label {
+  font-size: 0.85rem;
+  color: rgba(232, 220, 192, 0.8);
+}
+
 /* Design Progression Styles */
 .design-progression {
   margin-top: 4rem;
@@ -221,6 +307,11 @@
 
 /* Responsive Design */
 @media (max-width: 1024px) {
+  .machine-2027 {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
   .design-timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -242,8 +333,22 @@
     margin: 0;
   }
 
+  .machine-2027 {
+    margin-top: 1rem;
+    padding: 1.25rem 1rem;
+    border-radius: 14px;
+  }
+
+  .machine-2027-title {
+    font-size: 1.6rem;
+  }
+
+  .machine-2027-text p:not(.machine-2027-eyebrow) {
+    font-size: 1rem;
+  }
+
   .design-progression {
-    margin-top: 1.5rem;
+    margin-top: 2.5rem;
   }
 
   .progression-title {

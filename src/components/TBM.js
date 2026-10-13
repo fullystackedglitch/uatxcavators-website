@@ -163,8 +163,58 @@ const TBM = () => {
           />
         </div>
 
+        {/* NDA (Exhibit A, "Team Information"): details of our technical approach may
+            only be released publicly with the team leader's permission. Get sign-off
+            before adding to or changing this block. */}
+        <div className="machine-2027">
+          <figure className="machine-2027-figure">
+            <img
+              src="/images/tbm-2027/microtbm-iso.png"
+              alt="Line drawing of the 2026–27 microTBM shield, viewed from the front"
+              className="machine-2027-image"
+              width="1200"
+              height="811"
+              loading="lazy"
+            />
+            <figcaption>Early concept CAD, September 2026</figcaption>
+          </figure>
+          <div className="machine-2027-text">
+            <p className="machine-2027-eyebrow">2026–27 Season</p>
+            <h3 className="machine-2027-title">A Slurry microTBM</h3>
+            <p>
+              Year two is a new machine and a new way of digging. Instead of
+              boring straight down, we are building a horizontal microTBM: a
+              rotating cutterhead at the front of a steel shield, pushed forward
+              by hydraulic jacks that drive a string of steel casing segments in
+              behind it.
+            </p>
+            <p>
+              Slurry pumped to the face carries the cuttings back out through the
+              casing, so the tunnel is lined as it is dug.
+            </p>
+            <ul className="machine-2027-specs">
+              <li>
+                <span className="spec-value">630 mm</span>
+                <span className="spec-label">bore diameter</span>
+              </li>
+              <li>
+                <span className="spec-value">Slurry</span>
+                <span className="spec-label">spoil removal</span>
+              </li>
+              <li>
+                <span className="spec-value">Hydraulic</span>
+                <span className="spec-label">pipe jacking</span>
+              </li>
+              <li>
+                <span className="spec-value">Steel</span>
+                <span className="spec-label">casing lining</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
         <div className="design-progression">
-          <h3 className="progression-title">Design Evolution</h3>
+          <h3 className="progression-title">2025–26 Season: Design Evolution</h3>
           <div className="design-timeline">
             {designs.map((design) => (
               <figure key={design.month} className="design-item">

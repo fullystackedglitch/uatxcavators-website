@@ -3,6 +3,28 @@ import "./Mission.css";
 
 // Web-sized copies of the originals live in /images/slideshow
 const slides = [
+  // 2026–27 season kickoff
+  {
+    image: "/images/slideshow/kickoff-bowling-1.jpg",
+    duration: 2000,
+    alt: "Team kickoff at Highland Lanes",
+  },
+  {
+    image: "/images/slideshow/kickoff-signing.jpg",
+    duration: 2000,
+    alt: "Signing on for the 2026–27 season",
+  },
+  {
+    image: "/images/slideshow/kickoff-bowling-2.jpg",
+    duration: 1500,
+    alt: "Team bowling at the season kickoff",
+  },
+  {
+    image: "/images/slideshow/kickoff-bowling-3.jpg",
+    duration: 1500,
+    alt: "Strategy session at the season kickoff",
+  },
+  // 2025–26 season
   {
     image: "/images/slideshow/sunshot.jpg",
     duration: 2000,
