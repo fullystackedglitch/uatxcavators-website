@@ -1,8 +1,26 @@
+/* Flex (not grid) so a short last row is centered instead of left-aligned */
 .team-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+  --team-columns: 4;
+  --team-gap: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--team-gap);
   margin-top: 2rem;
+}
+
+/* Ten members fit two even rows of five on wide screens */
+.team-grid-five {
+  --team-columns: 5;
+}
+
+.team-grid > * {
+  flex: 0 0
+    calc(
+      (100% - (var(--team-columns) - 1) * var(--team-gap)) /
+        var(--team-columns)
+    );
+  min-width: 0;
 }
 
 .faculty-section {
@@ -32,27 +50,38 @@
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, #c5a863, #c5a863);
+  background: #c5a863;
   border-radius: 2px;
 }
 
 @media (max-width: 1024px) {
   .team-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    --team-columns: 3;
+    --team-gap: 1.5rem;
   }
 }
 
 @media (max-width: 768px) {
   .team-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    --team-columns: 2;
+    --team-gap: 1rem;
+  }
+
+  .faculty-section {
+    margin-top: 2.5rem;
+  }
+
+  .faculty-title {
+    font-size: 2rem;
   }
 }
 
 @media (max-width: 480px) {
   .team-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    --team-gap: 0.75rem;
+  }
+
+  .faculty-title {
+    font-size: 1.8rem;
   }
 }

@@ -2,35 +2,88 @@ import React from "react";
 import "./Team.css";
 import TeamMember from "./TeamMember";
 
+// 2026–27 roster, in the order of the team slide in our Preliminary Design Briefing
 const teamMembers = [
   {
-    name: "Judah Levin",
-    role: "Mechanical, Manufacturing, Biz Dev",
-    image: "/images/judah headshot.jpeg",
-    link: "https://www.linkedin.com/in/judah-levin/",
-  },
-  {
     name: "Eitan Zarin",
-    role: "Electrical, Biz Dev",
-    image: "/images/eitan headshot xcavators.jpeg",
+    role: "Power Systems, Biz Dev",
+    image: "/images/team/eitan-zarin.jpg",
     link: "https://www.linkedin.com/in/eitanzarin/",
   },
   {
     name: "Samuel Indyk",
-    role: "Software",
-    image: "/images/samuel headshot.jpeg",
+    role: "Mechanical, Software",
+    image: "/images/team/samuel-indyk.jpg",
     link: "https://www.linkedin.com/in/samuel-indyk-b790b1272/",
+  },
+  {
+    // TODO: LinkedIn link
+    name: "Daniel Eastham",
+    role: "Cutterhead",
+    image: "/images/team/daniel-eastham.jpg",
+  },
+  {
+    // TODO: LinkedIn link
+    name: "Moriah Adams",
+    role: "Electrical, Software, Biz Dev",
+    image: "/images/team/moriah-adams.jpg",
+  },
+  {
+    // TODO: LinkedIn link
+    name: "Jack Nemtsov",
+    role: "Muck Extraction",
+    image: "/images/team/jack-nemtsov.jpg",
+  },
+  {
+    // TODO: LinkedIn link
+    name: "Gavin Nelson",
+    role: "Integration",
+    image: "/images/team/gavin-nelson.jpg",
+  },
+  {
+    // TODO: LinkedIn link
+    name: "Simrin Dhaliwal",
+    role: "Biz Dev",
+    image: "/images/team/simrin-dhaliwal.jpg",
+  },
+  {
+    // TODO: LinkedIn link
+    name: "Evangeline Boulineau",
+    role: "Social Media, Admin",
+    image: "/images/team/evangeline-boulineau.jpg",
+  },
+  {
+    // TODO: LinkedIn link
+    name: "Milan Kinzy",
+    role: "Launch System",
+    image: "/images/team/milan-kinzy.jpg",
+  },
+  {
+    // TODO: LinkedIn link
+    name: "Halyn Kim",
+    role: "Lubrication",
+    image: "/images/team/halyn-kim.jpg",
+  },
+];
+
+// 2025–26 members who aren't on the 2026–27 roster
+const alumni = [
+  {
+    name: "Judah Levin",
+    role: "Mechanical, Manufacturing, Biz Dev",
+    image: "/images/team/judah-levin.jpg",
+    link: "https://www.linkedin.com/in/judah-levin/",
   },
   {
     name: "Max Weinstein",
     role: "Manufacturing",
-    image: "/images/max clean headshot.jpg",
+    image: "/images/team/max-weinstein.jpg",
     link: "https://www.linkedin.com/in/maxjweinstein/",
   },
   {
     name: "Samuel McClure",
     role: "Biz Dev",
-    image: "/images/Sam McClure headshot.jpeg",
+    image: "/images/team/samuel-mcclure.jpg",
   },
 ];
 
@@ -38,13 +91,20 @@ const facultyAdvisors = [
   {
     name: "Dave Ruth",
     role: "Provost, UATX",
-    image: "/images/david ruth headshot.jpg",
+    image: "/images/team/dave-ruth.jpg",
     link: "https://www.uaustin.org/people/david-ruth",
   },
   {
+    name: "Clint Staley",
+    role: "Dean of Sciences, UATX",
+    image: "/images/team/clint-staley.jpg",
+    link: "https://uaustin.org/people/clinton-staley/",
+  },
+  {
+    // TODO: confirm Phil is still an advisor (our 2026–27 PDB lists only Dave and Clint)
     name: "Phil Greenwald",
     role: "Executive Director of Future Labs, UATX",
-    image: "/images/phil greenwald headshot.webp",
+    image: "/images/team/phil-greenwald.jpg",
     link: "https://www.uaustin.org/people/phil-greenwald",
   },
 ];
@@ -53,17 +113,26 @@ const Team = () => {
   return (
     <section className="section">
       <h2 className="section-title">Team</h2>
-      <div className="team-grid">
-        {teamMembers.map((member, index) => (
-          <TeamMember key={index} {...member} />
+      <div className="team-grid team-grid-five">
+        {teamMembers.map((member) => (
+          <TeamMember key={member.name} {...member} />
         ))}
       </div>
 
       <div className="faculty-section">
         <h3 className="faculty-title">Faculty Advisors</h3>
         <div className="team-grid">
-          {facultyAdvisors.map((advisor, index) => (
-            <TeamMember key={index} {...advisor} />
+          {facultyAdvisors.map((advisor) => (
+            <TeamMember key={advisor.name} {...advisor} />
+          ))}
+        </div>
+      </div>
+
+      <div className="faculty-section">
+        <h3 className="faculty-title">Alumni</h3>
+        <div className="team-grid">
+          {alumni.map((member) => (
+            <TeamMember key={member.name} {...member} />
           ))}
         </div>
       </div>

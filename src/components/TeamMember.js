@@ -4,7 +4,14 @@ import "./TeamMember.css";
 const TeamMember = ({ name, role, image, link }) => {
   const content = (
     <>
-      <img src={image} alt={name} className="profile-photo" />
+      <img
+        src={image}
+        alt={name}
+        className="profile-photo"
+        width="130"
+        height="130"
+        loading="lazy"
+      />
       <h3 className="member-name">{name}</h3>
       <p className="member-role">{role}</p>
     </>

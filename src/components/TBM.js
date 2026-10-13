@@ -2,24 +2,43 @@ import React, { useEffect, useRef } from "react";
 import "./TBM.css";
 import { sponsors } from "../data/sponsors";
 
+const designs = [
+  { month: "June", src: "/images/june tbm screenshot.png" },
+  { month: "July", src: "/images/july tbm screenshot.png" },
+  { month: "August", src: "/images/august tbm screenshot.png" },
+  { month: "September", src: "/images/September 2025 TBM.png" },
+];
+
+// Only sponsors with images appear in the carousel
+const carouselSponsors = sponsors.filter((s) => s.src);
+
 const TBM = () => {
   const floatingImageRef = useRef(null);
   const leftFloatingImageRef = useRef(null);
   const centerLeftFloatingImageRef = useRef(null);
   const centerRightFloatingImageRef = useRef(null);
 
-  // Only sponsors with images appear in the carousel
-  const carouselSponsors = sponsors.filter((s) => s.src);
-
   useEffect(() => {
-    const handleScroll = () => {
-      if (
-        !floatingImageRef.current ||
-        !leftFloatingImageRef.current ||
-        !centerLeftFloatingImageRef.current ||
-        !centerRightFloatingImageRef.current
-      )
+    let frame = null;
+
+    const update = () => {
+      frame = null;
+      const images = [
+        floatingImageRef.current,
+        leftFloatingImageRef.current,
+        centerLeftFloatingImageRef.current,
+        centerRightFloatingImageRef.current,
+      ];
+      if (images.some((img) => !img)) return;
+
+      const hideAll = () => images.forEach((img) => (img.style.opacity = 0));
+
+      // The floating design images are a wide-screen effect only
+      const windowWidth = window.innerWidth;
+      if (windowWidth < 1024) {
+        hideAll();
         return;
+      }
 
       const scrollY = window.scrollY;
       const tbmSection = document.querySelector(".tbm-section");
@@ -31,7 +50,6 @@ const TBM = () => {
         return;
 
       const windowHeight = window.innerHeight;
-      const windowWidth = window.innerWidth;
       const titleTop = tbmTitle.offsetTop;
       const titleHeight = tbmTitle.offsetHeight;
       const evolutionTitleTop = evolutionTitle.offsetTop;
@@ -39,18 +57,7 @@ const TBM = () => {
       const triggerPoint = evolutionTitleTop + windowHeight * 0.5;
 
       if (scrollY < triggerPoint) {
-        floatingImageRef.current.style.opacity = 0;
-        leftFloatingImageRef.current.style.opacity = 0;
-        centerLeftFloatingImageRef.current.style.opacity = 0;
-        centerRightFloatingImageRef.current.style.opacity = 0;
-        return;
-      }
-
-      if (windowWidth < 1024) {
-        floatingImageRef.current.style.opacity = 0;
-        leftFloatingImageRef.current.style.opacity = 0;
-        centerLeftFloatingImageRef.current.style.opacity = 0;
-        centerRightFloatingImageRef.current.style.opacity = 0;
+        hideAll();
         return;
       }
 
@@ -75,7 +82,7 @@ const TBM = () => {
         Math.sin(sectionProgress * Math.PI * 3) * zigzagAmplitude;
 
       const currentX = startX + (endX - startX) * sectionProgress + zigzagOffset;
-      const currentY = (endY) * sectionProgress;
+      const currentY = endY * sectionProgress;
 
       let scale = 1;
       if (sectionProgress > 0.75) {
@@ -111,9 +118,18 @@ const TBM = () => {
       centerLeftFloatingImageRef.current.style.opacity = Math.max(0, opacity * 0.8);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (frame === null) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    update();
+    return () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
   return (
@@ -124,85 +140,122 @@ const TBM = () => {
           <img
             ref={floatingImageRef}
             src="/images/September 2025 TBM.png"
-            alt="TBM September 2025"
+            alt=""
             className="tbm-floating-image"
           />
           <img
             ref={leftFloatingImageRef}
             src="/images/june tbm screenshot.png"
-            alt="TBM June"
+            alt=""
             className="tbm-floating-image-left"
           />
           <img
             ref={centerRightFloatingImageRef}
             src="/images/august tbm screenshot.png"
-            alt="TBM August"
+            alt=""
             className="tbm-floating-image-center-right"
           />
           <img
             ref={centerLeftFloatingImageRef}
             src="/images/july tbm screenshot.png"
-            alt="TBM July"
+            alt=""
             className="tbm-floating-image-center-left"
           />
         </div>
 
-        <div className="design-progression">
-          <h3 className="progression-title">Design Evolution</h3>
-          <div className="design-timeline">
-            <div className="design-item">
-              <img
-                src="/images/june tbm screenshot.png"
-                alt="June TBM Design"
-                className="design-image"
-              />
-              <p className="design-label">June</p>
-            </div>
-            <div className="design-item">
-              <img
-                src="/images/july tbm screenshot.png"
-                alt="July TBM Design"
-                className="design-image"
-              />
-              <p className="design-label">July</p>
-            </div>
-            <div className="design-item">
-              <img
-                src="/images/august tbm screenshot.png"
-                alt="August TBM Design"
-                className="design-image"
-              />
-              <p className="design-label">August</p>
-            </div>
-            <div className="design-item">
-              <img
-                src="/images/September 2025 TBM.png"
-                alt="September TBM Design"
-                className="design-image"
-              />
-              <p className="design-label">September</p>
-            </div>
+        {/* NDA (Exhibit A, "Team Information"): details of our technical approach may
+            only be released publicly with the team leader's permission. Get sign-off
+            before adding to or changing this block. */}
+        <div className="machine-2027">
+          <figure className="machine-2027-figure">
+            <img
+              src="/images/tbm-2027/microtbm-iso.png"
+              alt="Line drawing of the 2026–27 microTBM shield, viewed from the front"
+              className="machine-2027-image"
+              width="1200"
+              height="811"
+              loading="lazy"
+            />
+            <figcaption>Early concept CAD, September 2026</figcaption>
+          </figure>
+          <div className="machine-2027-text">
+            <p className="machine-2027-eyebrow">2026–27 Season</p>
+            <h3 className="machine-2027-title">A Slurry microTBM</h3>
+            <p>
+              Year two is a new machine and a new way of digging. Instead of
+              boring straight down, we are building a horizontal microTBM: a
+              rotating cutterhead at the front of a steel shield, pushed forward
+              by hydraulic jacks that drive a string of steel casing segments in
+              behind it.
+            </p>
+            <p>
+              Slurry pumped to the face carries the cuttings back out through the
+              casing, so the tunnel is lined as it is dug.
+            </p>
+            <ul className="machine-2027-specs">
+              <li>
+                <span className="spec-value">630 mm</span>
+                <span className="spec-label">bore diameter</span>
+              </li>
+              <li>
+                <span className="spec-value">Slurry</span>
+                <span className="spec-label">spoil removal</span>
+              </li>
+              <li>
+                <span className="spec-value">Hydraulic</span>
+                <span className="spec-label">pipe jacking</span>
+              </li>
+              <li>
+                <span className="spec-value">Steel</span>
+                <span className="spec-label">casing lining</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Sponsor carousel — auto-generated from data/sponsors.js */}
+        <div className="design-progression">
+          <h3 className="progression-title">2025–26 Season: Design Evolution</h3>
+          <div className="design-timeline">
+            {designs.map((design) => (
+              <figure key={design.month} className="design-item">
+                <img
+                  src={design.src}
+                  alt={`${design.month} TBM design`}
+                  className="design-image"
+                  loading="lazy"
+                />
+                <figcaption className="design-label">{design.month}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+
+        {/* Sponsor carousel — auto-generated from data/sponsors.js.
+            The list is rendered twice and the track slides by exactly half its width,
+            so the loop is seamless no matter how many sponsors there are. */}
         <div className="sponsor-carousel">
           <div className="carousel-track">
-            {[...carouselSponsors, ...carouselSponsors].map((sponsor, index) => (
-              <a
-                key={index}
-                href={sponsor.link || undefined}
-                target={sponsor.link ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                className="carousel-logo-link"
-              >
-                <img
-                  src={sponsor.src}
-                  alt={sponsor.name}
-                  className="carousel-logo"
-                />
-              </a>
-            ))}
+            {[...carouselSponsors, ...carouselSponsors].map((sponsor, index) => {
+              const isDuplicate = index >= carouselSponsors.length;
+              return (
+                <a
+                  key={index}
+                  href={sponsor.link || undefined}
+                  target={sponsor.link ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="carousel-logo-link"
+                  aria-hidden={isDuplicate || undefined}
+                  tabIndex={isDuplicate ? -1 : undefined}
+                >
+                  <img
+                    src={sponsor.src}
+                    alt={sponsor.name}
+                    className="carousel-logo"
+                    loading="lazy"
+                  />
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -5,16 +5,7 @@
   padding: 4rem 2rem;
   position: relative;
   overflow: hidden;
-  /* Full-width like sponsors section */
-  width: 100vw;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  max-width: none !important;
-  box-sizing: border-box;
-  border-radius: 0; /* Remove border radius for full-width */
-  box-shadow: none; /* Remove box shadow for seamless flow */
+  isolation: isolate;
 }
 
 .sponsor-section::before {
@@ -41,11 +32,12 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
+  width: calc(100% + 40px);
   height: 100%;
   background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23243447' fill-opacity='0.12'%3E%3Cpath d='m0 40l40-40h-40z'/%3E%3C/g%3E%3C/svg%3E");
-  animation: float 15s infinite linear;
+  animation: patternDrift 15s infinite linear;
   z-index: 1;
+  pointer-events: none;
 }
 
 .sponsor-content {
@@ -56,21 +48,13 @@
   z-index: 2;
 }
 
-@keyframes float {
+/* goldFlow keyframes are defined in Sponsors.css */
+@keyframes patternDrift {
   0% {
     transform: translateX(0px);
   }
   100% {
     transform: translateX(-40px);
-  }
-}
-
-@keyframes goldFlow {
-  0% {
-    transform: translateX(-33.33%) skewX(-15deg);
-  }
-  100% {
-    transform: translateX(33.33%) skewX(-15deg);
   }
 }
 
@@ -96,7 +80,7 @@
 /* Sponsorship Tiers */
 .tiers-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 2rem;
   margin-bottom: 4rem;
   position: relative;
@@ -212,7 +196,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
-  margin-bottom: 1.5rem;
 }
 
 .form-group {
@@ -281,7 +264,7 @@
 .error-message {
   background: rgba(220, 53, 69, 0.1);
   border: 1px solid rgba(220, 53, 69, 0.3);
-  color: #dc3545;
+  color: #ff8a95;
   padding: 1rem;
   border-radius: 10px;
   margin: 1rem 0;
@@ -301,11 +284,11 @@
   text-decoration: none;
   font-weight: 600;
   margin-left: 0.5rem;
-  transition: all 0.3s ease;
+  overflow-wrap: anywhere;
 }
 
 .sponsor-email:hover {
-  color: #c5a863;
+  text-decoration: underline;
 }
 
 .back-btn {
@@ -330,34 +313,50 @@
     padding: 3rem 1rem;
   }
 
+  .sponsor-content {
+    padding: 0;
+  }
+
   .sponsor-title {
     font-size: 2rem;
   }
 
   .sponsor-subtitle {
     font-size: 1rem;
+    margin-bottom: 2rem;
   }
 
   .tiers-container {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
   }
 
   .tier-card {
-    padding: 1.5rem 1.5rem 1.5rem 1rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .tier-card:hover {
+    transform: none;
+  }
+
+  .tier-name {
+    min-height: 0;
+    font-size: 1.3rem;
   }
 
   .tier-benefits ul {
-    padding-left: 20px;
+    padding-left: 1.1rem;
   }
 
   .tier-benefits li {
-    padding-left: 6px;
-    padding-right: 0.5rem;
+    padding-left: 0.25rem;
+    padding-right: 0;
   }
 
   .sponsor-form-section {
-    padding: 2rem 1.5rem;
+    padding: 2rem 1.25rem;
+    margin-top: 0;
   }
 
   .form-row {
@@ -368,28 +367,25 @@
   .form-title {
     font-size: 1.6rem;
   }
+
+  .form-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 15px 24px;
+  }
 }
 
 @media (max-width: 480px) {
-  .sponsor-section {
-    padding: 2rem 1rem;
-  }
-
-  .tier-card {
-    padding: 1rem 1rem 1rem 0.75rem;
-  }
-
-  .tier-benefits ul {
-    padding-left: 18px;
-  }
-
   .tier-benefits li {
-    padding-left: 5px;
-    padding-right: 0.25rem;
     font-size: 0.95rem;
   }
 
   .sponsor-form-section {
     padding: 1.5rem 1rem;
+    border-radius: 16px;
   }
 }
