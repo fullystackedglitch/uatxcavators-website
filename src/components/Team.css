@@ -9,6 +9,11 @@
   margin-top: 2rem;
 }
 
+/* Ten members fit two even rows of five on wide screens */
+.team-grid-five {
+  --team-columns: 5;
+}
+
 .team-grid > * {
   flex: 0 0
     calc(
