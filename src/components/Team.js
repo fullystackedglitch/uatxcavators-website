@@ -17,22 +17,22 @@ const teamMembers = [
     link: "https://www.linkedin.com/in/samuel-indyk-b790b1272/",
   },
   {
-    // TODO: LinkedIn link
     name: "Daniel Eastham",
     role: "Cutterhead",
     image: "/images/team/daniel-eastham.jpg",
+    link: "https://www.linkedin.com/in/daniel-eastham-b30949264",
   },
   {
-    // TODO: LinkedIn link
     name: "Moriah Adams",
     role: "Electrical, Software, Biz Dev",
     image: "/images/team/moriah-adams.jpg",
+    link: "https://www.linkedin.com/in/moriah-adams",
   },
   {
-    // TODO: LinkedIn link
     name: "Jack Nemtsov",
     role: "Muck Extraction",
     image: "/images/team/jack-nemtsov.jpg",
+    link: "https://www.linkedin.com/in/jnemtsov",
   },
   {
     // TODO: LinkedIn link
@@ -41,10 +41,11 @@ const teamMembers = [
     image: "/images/team/gavin-nelson.jpg",
   },
   {
-    // TODO: LinkedIn link
+    // "Simrin" is correct; his LinkedIn URL just spells it "simran"
     name: "Simrin Dhaliwal",
     role: "Biz Dev",
     image: "/images/team/simrin-dhaliwal.jpg",
+    link: "https://www.linkedin.com/in/simran-dhaliwal-",
   },
   {
     // TODO: LinkedIn link
@@ -53,16 +54,16 @@ const teamMembers = [
     image: "/images/team/evangeline-boulineau.jpg",
   },
   {
-    // TODO: LinkedIn link
-    name: "Milan Kinzy",
-    role: "Launch System",
-    image: "/images/team/milan-kinzy.jpg",
-  },
-  {
-    // TODO: LinkedIn link
     name: "Halyn Kim",
     role: "Lubrication",
     image: "/images/team/halyn-kim.jpg",
+    link: "https://www.linkedin.com/in/halyn-kim-29ab90395/",
+  },
+  {
+    name: "Edward Palacci",
+    role: "Structures, Pipe Jacking",
+    image: "/images/team/edward-palacci.jpg",
+    link: "https://www.linkedin.com/in/edward-palacci/",
   },
 ];
 
@@ -79,11 +80,6 @@ const alumni = [
     role: "Manufacturing",
     image: "/images/team/max-weinstein.jpg",
     link: "https://www.linkedin.com/in/maxjweinstein/",
-  },
-  {
-    name: "Samuel McClure",
-    role: "Biz Dev",
-    image: "/images/team/samuel-mcclure.jpg",
   },
 ];
 

@@ -176,17 +176,18 @@ const TBM = () => {
               height="811"
               loading="lazy"
             />
-            <figcaption>Early concept CAD, September 2026</figcaption>
           </figure>
           <div className="machine-2027-text">
             <p className="machine-2027-eyebrow">2026–27 Season</p>
             <h3 className="machine-2027-title">A Slurry microTBM</h3>
             <p>
-              Year two is a new machine and a new way of digging. Instead of
-              boring straight down, we are building a horizontal microTBM: a
-              rotating cutterhead at the front of a steel shield, pushed forward
-              by hydraulic jacks that drive a string of steel casing segments in
-              behind it.
+              Last year, our team of four built a vertical tunneling machine.
+              This year, our team of ten is going HORIZONTAL.
+            </p>
+            <p>
+              Rotating cutterhead at the front of our steel shield. Hydraulic
+              cylinders thrust the machine forward, and we pipe jack to go
+              further than one stroke length of the cylinder rods.
             </p>
             <p>
               Slurry pumped to the face carries the cuttings back out through the

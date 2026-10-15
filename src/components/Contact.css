@@ -77,107 +77,10 @@
   opacity: 0.9;
 }
 
-/* Sponsorship Tiers */
-.tiers-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 2rem;
-  margin-bottom: 4rem;
-  position: relative;
-  z-index: 2;
-}
-
-.tier-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(197, 168, 99, 0.3);
-  border-radius: 15px;
-  padding: 2rem 2rem 2rem 1.5rem;
-  text-align: left;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-.tier-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(197, 168, 99, 0.2);
-  border-color: rgba(197, 168, 99, 0.6);
-}
-
-.tier-header {
-  margin-bottom: 1.5rem;
-  text-align: center;
-  border-bottom: 1px solid rgba(197, 168, 99, 0.3);
-  padding-bottom: 1rem;
-}
-
-.tier-name {
-  color: #c5a863;
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  min-height: 3.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1.2;
-}
-
-.tier-contribution {
-  color: #c5a863;
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin: 0;
-}
-
-.tier-benefits {
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-.tier-benefits h4 {
-  color: #c5a863;
-  margin-bottom: 1rem;
-  font-size: 1.1rem;
-}
-
-.tier-benefits ul {
-  list-style-type: disc;
-  padding-left: 25px;
-  margin: 0;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-.tier-benefits li {
-  color: #e8dcc0;
-  margin-bottom: 0.75rem;
-  padding-left: 8px;
-  padding-right: 0.5rem;
-  line-height: 1.4;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
 /* Form Section */
 .sponsor-form-section {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(15px);
-  border-radius: 20px;
-  padding: 3rem;
-  margin-top: 2rem;
-  border: 1px solid rgba(197, 168, 99, 0.2);
   position: relative;
   z-index: 2;
-}
-
-.form-title {
-  color: #c5a863;
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
 }
 
 .form-subtitle {
@@ -326,46 +229,9 @@
     margin-bottom: 2rem;
   }
 
-  .tiers-container {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    margin-bottom: 2.5rem;
-  }
-
-  .tier-card {
-    padding: 1.5rem 1.25rem;
-  }
-
-  .tier-card:hover {
-    transform: none;
-  }
-
-  .tier-name {
-    min-height: 0;
-    font-size: 1.3rem;
-  }
-
-  .tier-benefits ul {
-    padding-left: 1.1rem;
-  }
-
-  .tier-benefits li {
-    padding-left: 0.25rem;
-    padding-right: 0;
-  }
-
-  .sponsor-form-section {
-    padding: 2rem 1.25rem;
-    margin-top: 0;
-  }
-
   .form-row {
     grid-template-columns: 1fr;
     gap: 0;
-  }
-
-  .form-title {
-    font-size: 1.6rem;
   }
 
   .form-subtitle {
@@ -376,16 +242,5 @@
   .submit-btn {
     width: 100%;
     padding: 15px 24px;
-  }
-}
-
-@media (max-width: 480px) {
-  .tier-benefits li {
-    font-size: 0.95rem;
-  }
-
-  .sponsor-form-section {
-    padding: 1.5rem 1rem;
-    border-radius: 16px;
   }
 }

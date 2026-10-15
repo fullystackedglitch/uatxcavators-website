@@ -76,6 +76,13 @@ export const sponsors = [
     tier: TIERS.SHAI_HULUD,
     description: `Hundreds of feet of SOOW and Type W power cable for our 2026–27 machine.`,
   },
+  {
+    name: "Westbrook Metals",
+    src: "/images/sponsors/westbrook-metals.png",
+    link: "https://www.westbrookmetals.com/",
+    tier: TIERS.SHAI_HULUD,
+    description: `4× 24-in OD steel pipes, 48 in long each, for our TBM shell and pipe jacking. Thank you!`,
+  },
 
   // Entries marked "TODO: confirm what they provided" come from the Drive's tier
   // folders (logos added March 2026) but aren't in the Sponsorship status sheet.
@@ -95,14 +102,6 @@ export const sponsors = [
     tier: TIERS.SHAI_HULUD,
     description: `Thank you for supporting the UATXcavators!`,
   },
-  {
-    // TODO: confirm what they provided and their website link
-    name: "Badger",
-    src: "/images/sponsors/badger.png",
-    link: "",
-    tier: TIERS.SHAI_HULUD,
-    description: `Thank you for supporting the UATXcavators!`,
-  },
 
   // ─── TBM PARTNERS ────────────────────────────────────────────────────────
   {
@@ -117,7 +116,7 @@ export const sponsors = [
     src: "/images/Bender Inc logo.png",
     link: "https://www.benderinc.com/",
     tier: TIERS.TBM_PARTNER,
-    description: `Residual current monitoring for ground-fault protection on our power system.`,
+    description: `LINETRAXX RCM420 residual current monitor and CTAC measuring current transformer for ground-fault protection on our power system.`,
   },
   {
     name: "Gaba Printing",
@@ -277,13 +276,6 @@ export const sponsors = [
     link: "https://www.shannonwilson.com/",
     tier: TIERS.GROUNDHOG,
     description: `Cash sponsorship — thank you for supporting the UATXcavators!`,
-  },
-  {
-    name: "Westbrook Metals",
-    src: "/images/sponsors/westbrook-metals.png",
-    link: "https://www.westbrookmetals.com/",
-    tier: TIERS.GROUNDHOG,
-    description: `Steel pipe for our 2026–27 tunnel casing. Thank you!`,
   },
 ];
 

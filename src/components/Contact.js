@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import "./Contact.css";
-import { TIERS } from "../data/sponsors";
 
 const BecomeASponsor = () => {
   const [formData, setFormData] = useState({
@@ -71,40 +70,6 @@ UATXcavators Website`,
     }
   };
 
-  const tiers = [
-    {
-      name: TIERS.GROUNDHOG,
-      contribution: "$100-$500",
-      benefits: [
-        "Handwritten thank-you note signed by team members",
-        "Your logo and contribution on our website and competition banner.",
-        "Public shoutout and updates about our progress on X",
-        "Optional tax acknowledgment letter",
-      ],
-    },
-    {
-      name: TIERS.TBM_PARTNER,
-      contribution: "$500-$1,500",
-      benefits: [
-        "All Groundhog benefits, plus:",
-        "A demo video clip featuring your product and a team shoutout",
-        "Your logo on the website and TBM side panel, visible in PR photos and field shots",
-        "Inclusion in our Sponsor Engineering Postmortem & Data Summary PDF",
-        "Mention in our widely shared resource guide",
-      ],
-    },
-    {
-      name: TIERS.SHAI_HULUD,
-      contribution: "$1,500+",
-      benefits: [
-        "All Groundhog and TBM Partner benefits, plus:",
-        "Your logo on the field ops sponsor banner, website, TBM side panel, visible in PR photos and field shots",
-        "An internal report recommending your product to faculty and procurement contacts for future university purchases",
-        "Invitation to a private team Q&A and product feedback session with our engineering leads",
-      ],
-    },
-  ];
-
   if (isSubmitted) {
     return (
       <section className="sponsor-section">
@@ -136,34 +101,9 @@ UATXcavators Website`,
     <section className="sponsor-section">
       <div className="sponsor-content">
         <h2 className="sponsor-title">Become a Sponsor</h2>
-        <p className="sponsor-subtitle">
-          Help us build the future of tunneling. Join our mission to prove that
-          grit beats prestige.
-        </p>
-
-        {/* Sponsorship Tiers Display */}
-        <div className="tiers-container">
-          {tiers.map((tier) => (
-            <div key={tier.name} className="tier-card">
-              <div className="tier-header">
-                <h3 className="tier-name">{tier.name}</h3>
-                <p className="tier-contribution">{tier.contribution}</p>
-              </div>
-              <div className="tier-benefits">
-                <h4>Benefits:</h4>
-                <ul>
-                  {tier.benefits.map((benefit) => (
-                    <li key={benefit}>{benefit}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
 
         {/* Contact Form */}
         <div className="sponsor-form-section">
-          <h3 className="form-title">Interested in Sponsoring?</h3>
           <p className="form-subtitle">
             Fill out the form below and we will reach out to you with more
             details.
