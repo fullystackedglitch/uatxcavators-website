@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UATXcavators</title>
+<meta name="claude:search" content="A redesigned website for UATXcavators, a University of Austin student team building a slurry micro tunnel boring machine. Visitors scroll through an animated tunnel hero, a full-bleed build photo, machine specs with a spinning cutterhead, a photo reel, the team, a season Gantt timeline with a winter build countdown, sponsor tiers and a sponsorship inquiry form. Minimal editorial studio look with large grotesk type, an off-white ground, a black engineering band and gold accents.">
+<link rel="icon" href="img/uatx-shield.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f1f0ec,#0e0e0d);--ink:light-dark(#0b0b0a,#efede6);--mute:light-dark(#6e6c66,#9a978e);
+  --line:light-dark(#d6d4cd,#2a2926);--card:light-dark(#ffffff,#181816);--gold:#c4a564;--gold-ink:light-dark(#8a6d2f,#d8bd7f);
+  --night:#080808;--night-ink:#efede6;--night-mute:#8f8c84;--night-line:#26251f;
+  --sans:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s}
+header.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;letter-spacing:-.01em}
+.brand img{height:30px;width:auto}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:15px;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after{transform:scaleX(1)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;font-weight:500;border:0;cursor:pointer;font-family:inherit;transition:transform .2s}
+.pill:hover{transform:translateY(-1px)}
+.pill:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#menuBtn{display:none;background:none;border:0;color:inherit;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+@media(max-width:820px){
+  nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,16px) 16px}
+  nav ul.open{display:flex}
+  nav ul a{display:block;padding:12px 0;font-size:22px}
+  #menuBtn{display:block}
+  header .pill{display:none}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:var(--bg)}
+#tunnel{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding-bottom:clamp(28px,5vw,64px);padding-top:120px}
+.hero h1{font-size:12.4vw;font-weight:500;letter-spacing:-.06em;line-height:.84;white-space:nowrap;margin-left:-.04em;width:max-content}
+.hero-foot{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:clamp(18px,2.4vw,32px);padding-top:clamp(16px,2vw,24px)}
+.hero-foot .social{margin-top:0}
+.hero h1 span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,0,1) both}
+.hero h1 span:nth-child(2){animation-delay:.08s;color:var(--gold-ink)}
+.hero .tag{font-size:clamp(20px,2.2vw,30px);line-height:1.15;letter-spacing:-.02em;max-width:22ch;animation:rise 1.1s .2s cubic-bezier(.2,.7,0,1) both}
+.social{display:flex;gap:10px;margin-top:22px}
+.social a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent);transition:background .2s,color .2s}
+.social a:hover{background:var(--ink);color:var(--bg)}
+.social svg{width:18px;height:18px;fill:currentColor}
+.readout{position:absolute;top:84px;right:max(4vw,16px);font:13px/1.5 var(--mono);color:var(--mute);text-align:right}
+.readout b{color:var(--ink);font-weight:500}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media(max-width:820px){.readout{display:none}}
+
+/* statement */
+.statement{padding:clamp(80px,12vw,180px) 0}
+.statement .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+.big{font-size:clamp(28px,3.8vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:400}
+.big .w{color:var(--mute);transition:color .5s}
+.big .w.on{color:var(--ink)}
+.big strong{font-weight:600}
+.statement .side{font-size:15px;color:var(--mute);max-width:30ch}
+@media(max-width:820px){.statement .wrap{grid-template-columns:1fr}}
+
+/* section heads */
+.sec{padding:clamp(64px,9vw,130px) 0}
+.head{display:flex;gap:20px;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-bottom:clamp(36px,5vw,72px);font-size:15px}
+.head .n{width:40px;color:var(--mute)}
+.head h2{font-size:15px;font-weight:500}
+.title{font-size:clamp(36px,5.2vw,76px);letter-spacing:-.045em;line-height:1;font-weight:500;margin-bottom:clamp(28px,4vw,56px);max-width:16ch}
+
+/* reel */
+.reel{position:relative}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(4vw,16px);scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 min(78vw,880px);margin:0;scroll-snap-align:center}
+.track figure.tall{flex-basis:min(43.9vw,495px)}
+.track figure.tall img{aspect-ratio:3/4}
+.track video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--line);display:block}
+.track img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--line)}
+.track figcaption{display:flex;gap:12px;font-size:14px;color:var(--mute);margin-top:10px}
+.track figcaption span{font-family:var(--mono);color:var(--ink)}
+.reelbar{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;font-size:20px;cursor:pointer;transition:background .2s,color .2s}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+.prog{flex:1;height:1px;background:var(--line);margin-right:24px;position:relative}
+.prog i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:10%;transition:width .2s}
+
+/* TBM dark band */
+.night{background:var(--night);color:var(--night-ink)}
+.night .head{border-color:var(--night-line)}.night .head .n{color:var(--night-mute)}
+.tbm{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.draw{position:relative;aspect-ratio:4/3;overflow:hidden}
+.draw img{width:100%;height:100%;object-fit:contain;filter:invert(1);mix-blend-mode:screen;opacity:.92}
+.draw .scan{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0,rgba(196,165,100,.0) 40%,rgba(196,165,100,.35) 50%,transparent 51%);background-size:200% 100%;animation:scan 5s linear infinite;pointer-events:none}
+@keyframes scan{from{background-position:120% 0}to{background-position:-80% 0}}
+.draw .lbl{position:absolute;font:12px/1.3 var(--mono);color:var(--gold);display:flex;align-items:center;gap:8px}
+.draw .lbl::before{content:"";width:28px;height:1px;background:var(--gold)}
+.tbm .season{font:14px var(--mono);color:var(--gold)}
+.tbm h3{font-size:clamp(32px,4vw,56px);letter-spacing:-.04em;line-height:1;font-weight:500;margin:10px 0 24px}
+.tbm p{color:#c9c6bd;max-width:52ch;margin-bottom:14px}
+.tbm p.lead{color:var(--night-ink);font-size:20px;line-height:1.35;letter-spacing:-.01em}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--night-line);margin-top:clamp(40px,6vw,80px)}
+.specs div{padding:22px 16px 0 0;border-right:1px solid var(--night-line)}
+.specs div:last-child{border:0}
+.specs div+div{padding-left:16px}
+.specs b{display:block;font-size:clamp(30px,4.6vw,68px);font-weight:500;letter-spacing:-.045em;line-height:1}
+.specs span{font-size:14px;color:var(--night-mute)}
+.specs b span{font-size:inherit;color:inherit}
+@media(max-width:820px){.tbm{grid-template-columns:1fr}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.specs div:nth-child(2){border:0}.specs div:nth-child(3){padding-left:0}}
+
+.evo{margin-top:clamp(64px,8vw,120px)}
+.evo h4{font-size:20px;font-weight:500;letter-spacing:-.01em;margin:0 0 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.evo h4 small{font:13px var(--mono);color:var(--night-mute);align-self:center}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.evo-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 20px}
+.evo-head h4{margin:0}
+.evo .seg{border-color:var(--night-line)}
+.evo .seg button{color:var(--night-ink)}
+.evo .seg button[aria-pressed=true]{background:var(--night-ink);color:#080808}
+.steps[hidden]{display:none}
+.steps figure{margin:0;background:#0f0f0e;border:1px solid var(--night-line);border-radius:4px;overflow:hidden;position:relative}
+.steps img{aspect-ratio:4/3;object-fit:contain;width:100%;padding:6px;transition:transform .5s}
+.steps .ph{aspect-ratio:4/3;display:grid;place-items:center;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.05) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.05) 23px 24px);color:var(--night-mute);font:12px var(--mono);text-align:center}
+.steps .ph::before{content:"";position:absolute;width:38%;aspect-ratio:1;border:1px dashed var(--gold);border-radius:50%;opacity:.5;left:50%;top:46%;transform:translate(-50%,-50%)}
+.steps .ph span{position:relative;padding:0 12px}
+.steps figure:hover img{transform:scale(1.06)}
+.steps figcaption{position:absolute;left:10px;bottom:8px;font:13px var(--mono);color:var(--night-ink)}
+.steps figure::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--gold);z-index:2}
+.steps figure:last-child::after{display:none}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps figure::after{display:none}}
+
+.marq{overflow:hidden;border-top:1px solid var(--night-line);border-bottom:1px solid var(--night-line);margin-top:clamp(64px,8vw,110px);padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .row{display:flex;gap:14px;width:max-content;animation:marq 70s linear infinite}
+.marq:hover .row{animation-play-state:paused}
+.marq a,.marq span{flex:none;width:150px;height:72px;background:#fff;border-radius:4px;display:grid;place-items:center;padding:6px}
+.marq img{max-height:60px;object-fit:contain;filter:grayscale(1);transition:filter .3s}
+.marq a:hover img{filter:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.team.sm{grid-template-columns:repeat(5,minmax(0,1fr))}
+.p{text-decoration:none;display:block}
+.p .ph{aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--line);position:relative}
+.p img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .6s}
+.p:hover img{filter:none;transform:scale(1.04)}
+.p h3{font-size:17px;font-weight:500;letter-spacing:-.01em;margin-top:12px;display:flex;justify-content:space-between;gap:8px}
+.p h3 i{font-style:normal;color:var(--mute);opacity:0;transition:opacity .3s}
+.p:hover h3 i{opacity:1}
+.p p{font-size:14px;color:var(--mute)}
+.sub{font-size:20px;font-weight:500;letter-spacing:-.01em;margin:clamp(48px,6vw,88px) 0 20px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:1000px){.team,.team.sm{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.team,.team.sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* timeline */
+.tlhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:inherit;font:500 15px var(--sans);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{color:var(--mute);font-size:15px;max-width:60ch}
+.gantt{border-top:1px solid var(--ink);overflow-x:auto}
+.ginner{min-width:640px}
+.grow{display:grid;grid-template-columns:170px minmax(0,1fr);border-bottom:1px solid var(--line);min-height:56px}
+.grow>div:first-child{font-size:14px;font-weight:500;align-self:center;padding-right:12px}
+.months{font:13px var(--mono);color:var(--mute);min-height:40px}
+.months .lane{display:flex}
+.months .lane span{flex:1;padding:12px 0 0 6px;border-left:1px solid var(--line)}
+.lane{position:relative}
+.bar{position:absolute;top:14px;height:28px;border-radius:3px;background:var(--ink);border:0;cursor:pointer;padding:0;transition:transform .2s,background .2s;min-width:10px}
+.bar:hover,.bar.sel{background:var(--gold)}
+.bar.tbd{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 7px);border:1px solid var(--ink)}
+.bar.tbd.sel,.bar.tbd:hover{border-color:var(--gold);background:repeating-linear-gradient(135deg,var(--gold) 0 3px,transparent 3px 7px)}
+.grid-l{position:absolute;inset:0;display:flex;pointer-events:none}
+.grid-l span{flex:1;border-left:1px dashed var(--line)}
+.today{position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid var(--gold);pointer-events:none;z-index:2}
+.today::before{content:"Today";position:absolute;top:-22px;left:5px;font:12px var(--mono);color:var(--gold-ink)}
+.detail{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0;padding:22px 0;min-height:96px}
+.detail .k{font:13px var(--mono);color:var(--mute)}
+.detail .v{font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em;line-height:1.15}
+.detail .d{font:14px var(--mono);color:var(--gold-ink);margin-top:6px}
+@media(max-width:700px){.grow,.detail{grid-template-columns:120px minmax(0,1fr)}.detail{grid-template-columns:1fr}}
+
+/* sponsors */
+.tier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:24px;border-top:1px solid var(--ink);padding-top:20px;margin-bottom:clamp(48px,6vw,90px)}
+.tier h3{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;font-weight:500;line-height:1.05}
+.tier h3 small{display:block;font:13px var(--mono);color:var(--mute);margin-top:10px;letter-spacing:0}
+.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.s{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.s .lg{height:64px;background:#fff;border-radius:4px;display:grid;place-items:center;padding:6px;border:1px solid var(--line);font-weight:600;color:#111;font-size:14px;text-align:center;overflow:hidden}
+.s .lg img{max-height:52px;object-fit:contain;filter:grayscale(1);transition:filter .3s}
+.s:hover .lg img{filter:none}
+.s b{font-weight:500;display:flex;gap:6px;align-items:baseline}
+.s b i{font-style:normal;color:var(--mute);font-size:13px;transition:transform .2s}
+a.s:hover b i{transform:translate(2px,-2px);color:var(--gold-ink)}
+.s p{font-size:14px;color:var(--mute);line-height:1.4;margin-top:2px}
+@media(max-width:900px){.tier{grid-template-columns:1fr}}
+@media(max-width:640px){.sp{grid-template-columns:1fr}}
+
+/* form fields */
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.cta .title{max-width:10ch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input{width:100%;font:16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:12px 0;border-radius:0}
+input::placeholder{color:var(--mute);opacity:.6}
+.full{grid-column:1/-1}
+form .pill{min-height:52px;justify-content:space-between;padding:0 24px;font-size:16px}
+form[hidden],#done[hidden]{display:none}
+#msg{font-size:14px;color:var(--gold-ink);min-height:1.4em}
+@media(max-width:820px){.cta{grid-template-columns:1fr}}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--night);color:var(--night-ink);padding:clamp(56px,7vw,100px) 0 32px;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px;font-size:15px}
+.fgrid a{text-decoration:none;color:#c9c6bd;display:block;padding:4px 0}
+.fgrid a:hover{color:var(--gold)}
+.fgrid h4{font:13px var(--mono);color:var(--night-mute);margin:0 0 10px;font-weight:400}
+.wordmark{font-size:clamp(56px,15.5vw,250px);font-weight:500;letter-spacing:-.06em;line-height:.8;margin-top:clamp(48px,7vw,100px);color:#1b1a17;white-space:nowrap}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--night-line);padding-top:18px;margin-top:20px;font-size:13px;color:var(--night-mute)}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+
+/* full-bleed photo band */
+.band{position:relative;height:min(92vh,900px);overflow:hidden;background:#111;color:#fff}
+.band img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.65))}
+.band .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(24px,4vw,56px)}
+.band .cap .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.band h2{font-size:clamp(36px,6vw,92px);font-weight:500;letter-spacing:-.05em;line-height:.95;max-width:12ch}
+.band p{font:13px var(--mono);color:rgba(255,255,255,.75);max-width:34ch}
+.proto{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(64px,8vw,120px)}
+.disc{position:relative;aspect-ratio:1;max-width:460px;width:100%}
+.disc img{width:100%;height:100%;object-fit:contain;animation:spin 24s linear infinite}
+.disc::before{content:"";position:absolute;inset:-14px;border:1px dashed var(--gold);border-radius:50%;opacity:.6}
+.disc::after{content:"";position:absolute;inset:-34px;border:1px solid var(--night-line);border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.proto h4{font-size:clamp(28px,3.4vw,48px);letter-spacing:-.04em;line-height:1.02;font-weight:500;margin:0 0 16px}
+.proto p{color:#c9c6bd;max-width:46ch}
+.proto small{display:block;font:13px var(--mono);color:var(--night-mute);margin-top:14px}
+@media(max-width:820px){.proto{grid-template-columns:1fr}.disc{max-width:320px;margin:20px auto}}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:10px 0 22px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:22px;height:10px;border-radius:2px;display:inline-block}
+.k-past{background:var(--ink)}.k-now{background:var(--gold)}.k-next{border:1px solid var(--ink)}
+.bar{height:22px}
+.bar.now{background:var(--gold)}
+.bar.next{background:transparent;border:1.5px solid var(--ink)}
+.bar.sel{outline:2px solid var(--gold);outline-offset:2px}
+.bar:hover{filter:brightness(1.15)}
+.bar.next:hover{background:color-mix(in srgb,var(--gold) 30%,transparent)}
+.winter{margin-top:clamp(56px,7vw,100px);background:var(--night);color:var(--night-ink);border-radius:6px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,56px)}
+.winter .cd b{display:block;font-size:clamp(64px,9vw,140px);font-weight:500;letter-spacing:-.06em;line-height:.85;color:var(--gold)}
+.winter .cd span{font-size:16px;color:#c9c6bd}
+.winter h3{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em;font-weight:500;line-height:1.05;margin:0 0 10px}
+.winter .lead{color:#c9c6bd;max-width:62ch}
+.gates{grid-column:1/-1;list-style:none;margin:0 0 12px;padding:0;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.gates::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--night-line)}
+.gates li{position:relative;padding-top:28px}
+.gates li::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--gold);background:var(--night)}
+.gates li.done::before{background:var(--gold)}
+.gates li.cur::before{background:var(--gold);box-shadow:0 0 0 6px rgba(196,165,100,.25);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(196,165,100,0)}}
+.gates time{display:block;font:13px var(--mono);color:var(--gold)}
+.gates b{display:block;font-weight:500;margin:4px 0 4px;font-size:16px}
+.gates p{font-size:14px;color:var(--night-mute);line-height:1.4}
+.winter .photos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.winter .photos img{aspect-ratio:3/2;object-fit:cover;border-radius:4px;width:100%}
+.winter .photos figure{margin:0}
+.winter .photos figcaption{font-size:13px;color:var(--night-mute);margin-top:6px}
+@media(max-width:900px){.winter{grid-template-columns:1fr}.gates{grid-template-columns:repeat(2,minmax(0,1fr))}.gates::before{display:none}}
+@media(max-width:560px){.winter .photos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/uatx-shield.png" alt="">UATXcavators</a>
+    <nav aria-label="Main">
+      <button id="menuBtn" aria-expanded="false" aria-controls="navList">Menu</button>
+      <ul id="navList">
+        <li><a href="#tbm">TBM</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#sponsors">Sponsors</a></li>
+        <li><a href="#become-a-sponsor">Become a Sponsor</a></li>
+      </ul>
+    </nav>
+    <a class="pill" href="#become-a-sponsor">Become a Sponsor <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Intro">
+  <canvas id="tunnel" aria-hidden="true"></canvas>
+  <div class="readout" aria-hidden="true">
+    <div>Bore Ø <b>21 in</b></div>
+    <div>Spoil <b>Slurry</b></div>
+    <div>Drive <b>Hydraulic pipe jacking</b></div>
+    <div>Advance <b id="adv">000.00 mm</b></div>
+  </div>
+  <div class="wrap">
+    <h1 id="word"><span>UATX</span><span>cavators</span></h1>
+    <div class="hero-foot">
+      <p class="tag">From startup school to tunnel boring team.</p>
+      <div class="social">
+        <a href="https://x.com/UATXcavators" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.9L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></a>
+        <a href="https://www.instagram.com/uatxcavators" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 2c-2.7 0-3 0-4.1.1C4.4 2.2 2.3 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.6 2.3 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.5-.2 5.6-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.6-2.3-5.7-5.8-5.8C15 2 14.7 2 12 2Zm0 1.8c2.7 0 3 0 4 .1 2.7.1 3.9 1.4 4 4 .1 1 .1 1.4.1 4.1s0 3-.1 4c-.1 2.7-1.4 3.9-4 4-1 .1-1.4.1-4 .1s-3 0-4-.1c-2.7-.1-3.9-1.4-4-4-.1-1-.1-1.4-.1-4s0-3 .1-4c.1-2.7 1.4-3.9 4-4 1-.1 1.3-.1 4-.1Z"/></svg></a>
+        <a href="https://www.linkedin.com/company/uatxcavators" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.6V9h3.5v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p class="side">A student engineering team at the <a href="https://uaustin.org">University of Austin</a>, building a tunnel boring machine from scratch.</p>
+    <p class="big" id="reveal">Last year, our team of four built a vertical tunneling machine. This year, our team of nine is going <strong>HORIZONTAL.</strong></p>
+  </div>
+</section>
+
+<section class="band" aria-label="Tech Week demo">
+  <img id="bandImg" src="img/techweek-demo.webp" alt="The team's vertical tunneling prototype on display under a glass atrium during Austin Tech Week" loading="lazy">
+  <div class="cap"><div class="wrap">
+    <h2>Built in public. Shown to anyone who'll look.</h2>
+    <p>Our vertical prototype on display at Austin Tech Week, October 2025.</p>
+  </div></div>
+</section>
+
+<section class="reel" aria-label="Team photos">
+  <div class="track" id="track" tabindex="0"></div>
+  <div class="wrap reelbar">
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="arrows"><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button></div>
+  </div>
+</section>
+
+<section class="sec night" id="tbm">
+  <div class="wrap">
+    <div class="head"><span class="n">I</span><h2>The TBM</h2></div>
+    <div class="tbm">
+      <div class="draw">
+        <img src="img/microtbm-iso.webp" alt="Line drawing of the 2026–27 microTBM shield, viewed from the front">
+        <div class="scan"></div>
+        <span class="lbl" style="left:4%;top:6%">Cutterhead</span>
+        <span class="lbl" style="right:2%;bottom:8%">Thrust cylinders</span>
+      </div>
+      <div>
+        <p class="season">2026–27 Season</p>
+        <h3>A Slurry microTBM</h3>
+        <p class="lead">Last year, our team of four built a vertical tunneling machine. This year, our team of nine is going HORIZONTAL.</p>
+        <p>Rotating cutterhead at the front of our steel shield. Hydraulic cylinders thrust the machine forward, and we pipe jack to go further than one stroke length of the cylinder rods.</p>
+        <p>Slurry pumped to the face carries the cuttings back out through the casing, so the tunnel is lined as it is dug.</p>
+      </div>
+    </div>
+    <div class="specs">
+      <div><b><span class="count" data-to="21">21</span> in</b><span>bore diameter</span></div>
+      <div><b>Slurry</b><span>spoil removal</span></div>
+      <div><b>Hydraulic</b><span>pipe jacking</span></div>
+      <div><b>Steel</b><span>casing lining</span></div>
+    </div>
+
+    <div class="proto">
+      <div class="disc"><img src="img/cutterhead-2627.webp" alt="Face-on render of the 2026–27 cutterhead: a round steel plate with two arms of cutting tools" loading="lazy"></div>
+      <div>
+        <p class="season">2026–27 cutterhead</p>
+        <h4>From the hardware aisle to 21 inches of steel.</h4>
+        <p>Every machine starts as a guess you can hold. Last season's first cutterhead mock-up was a plastic plate and a fistful of bolts from a parts run. This season it's a 21-inch steel cutterhead, modeled in Fusion 360 before the first cut.</p>
+        <small>Fusion 360 model, December 2026</small>
+      </div>
+    </div>
+
+    <div class="evo">
+      <div class="evo-head">
+        <h4 id="evoTitle">Design Evolution <small id="evoRange">Sep → Dec 2026</small></h4>
+        <div class="seg" role="group" aria-label="Design evolution season">
+          <button id="e27" aria-pressed="true">2026–27</button>
+          <button id="e26" aria-pressed="false">2025–26</button>
+        </div>
+      </div>
+      <div class="steps" id="evo27">
+        <figure><div class="ph"><span>Render coming soon</span></div><figcaption>September</figcaption></figure>
+        <figure><div class="ph"><span>Render coming soon</span></div><figcaption>October</figcaption></figure>
+        <figure><div class="ph"><span>Render coming soon</span></div><figcaption>November</figcaption></figure>
+        <figure><div class="ph"><span>Render coming soon</span></div><figcaption>December</figcaption></figure>
+      </div>
+      <div class="steps" id="evo26" hidden>
+        <figure><img src="img/design-june.webp" alt="June TBM design" loading="lazy"><figcaption>June</figcaption></figure>
+        <figure><img src="img/design-july.webp" alt="July TBM design" loading="lazy"><figcaption>July</figcaption></figure>
+        <figure><img src="img/design-august.webp" alt="August TBM design" loading="lazy"><figcaption>August</figcaption></figure>
+        <figure><img src="img/design-september.webp" alt="September TBM design" loading="lazy"><figcaption>September</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="row" id="marq"></div></div>
+</section>
+
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="head"><span class="n">II</span><h2>Team</h2></div>
+    <h2 class="title">Nine builders, one machine.</h2>
+    <div class="team" id="teamGrid"></div>
+    <h3 class="sub">Faculty Advisors</h3>
+    <div class="team sm" id="advGrid"></div>
+    <h3 class="sub">Alumni</h3>
+    <div class="team sm" id="alumGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="timeline">
+  <div class="wrap">
+    <div class="head"><span class="n">III</span><h2>Project Timeline</h2></div>
+    <div class="tlhead">
+      <h2 class="title" style="margin:0">From design briefing to first dig.</h2>
+      <div class="seg" role="group" aria-label="Season">
+        <button id="s27" aria-pressed="true">2026–27</button>
+        <button id="s26" aria-pressed="false">2025–26</button>
+      </div>
+    </div>
+    <p class="note" id="tlNote">Build, test, and competition dates will be added as the schedule firms up. Click a bar for details.</p>
+    <div class="legend" aria-hidden="true"><span><i class="k-past"></i>Wrapped</span><span><i class="k-now"></i>Happening now</span><span><i class="k-next"></i>Coming up</span></div>
+    <div class="gantt"><div class="ginner" id="gantt"></div></div>
+    <div class="detail" aria-live="polite"><div class="k" id="dk"></div><div><div class="v" id="dv"></div><div class="d" id="dd"></div></div></div>
+
+    <div class="winter" id="winter">
+      <div class="cd"><b id="cdN">–</b><span id="cdL">days until the crew is on site</span></div>
+      <div>
+        <h3>Winter build: Shamir V2, Bastrop lab</h3>
+        <p class="lead">Over winter break the crew moves into the Bastrop lab and builds the 2026–27 machine from outsourced parts: fitting, welding, drilling and bolting on site, with every machined bore and seal face done by a job shop. Three gates, then five dry tests before the new year.</p>
+      </div>
+      <ol class="gates" id="gates"></ol>
+      <div class="photos">
+        <figure><img src="img/gantry-crew.webp" alt="Four team members gathered around a workbench cutting plywood and sorting fittings" loading="lazy"><figcaption>Gantry build, Oct 2025</figcaption></figure>
+        <figure><img src="img/wiring-actuator.webp" alt="Two team members wiring a linear actuator and controller on a workbench" loading="lazy"><figcaption>Wiring the actuator, Oct 2025</figcaption></figure>
+        <figure><img src="img/techweek-motor.webp" alt="A drive motor and control box on a slatted bench outside the Tech Week venue" loading="lazy"><figcaption>Drive motor and controls, Tech Week</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sponsors">
+  <div class="wrap">
+    <div class="head"><span class="n">IV</span><h2>Our Sponsors</h2></div>
+    <h2 class="title">The companies and people moving earth with us.</h2>
+    <div id="tiers"></div>
+  </div>
+</section>
+
+<section class="sec" id="become-a-sponsor" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><span class="n">V</span><h2>Become a Sponsor</h2></div>
+    <div class="cta">
+      <div>
+        <h2 class="title">Help us dig further.</h2>
+        <p class="note">Fill out the form below and we will reach out to you with more details.</p>
+      </div>
+      <form id="form" novalidate>
+        <div><label for="fn">First Name *</label><input id="fn" name="first" placeholder="first name" required autocomplete="given-name"></div>
+        <div><label for="ln">Last Name</label><input id="ln" name="last" placeholder="last name (optional)" autocomplete="family-name"></div>
+        <div class="full"><label for="em">Email Address *</label><input id="em" name="email" type="email" placeholder="email address" required autocomplete="email"></div>
+        <div class="full"><label for="co">Company</label><input id="co" name="company" placeholder="company name (optional)" autocomplete="organization"></div>
+        <div class="full"><button class="pill" type="submit" style="width:100%">Send Sponsorship Inquiry <span aria-hidden="true">→</span></button></div>
+        <p id="msg" class="full" role="status"></p>
+      </form>
+      <div id="done" hidden>
+        <h3 class="title" style="max-width:none;font-size:clamp(32px,4vw,52px)">Thank you, <span id="dName"></span>!</h3>
+        <p class="note" id="dText" style="margin-top:14px"></p>
+        <p class="note" style="margin-top:18px">Questions? Email us directly at: <a href="mailto:uatxcavators@gmail.com" style="color:var(--gold-ink)">uatxcavators@gmail.com</a></p>
+        <button class="pill" id="again" type="button" style="margin-top:24px">Submit Another Inquiry <span aria-hidden="true">↺</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="https://uaustin.org" style="color:var(--night-ink)"><img src="img/uatx-shield.png" alt="University of Austin" style="height:120px;width:auto"></a>
+        <p style="color:#c9c6bd;margin-top:16px;max-width:32ch">UATXcavators. From startup school to tunnel boring team.</p>
+      </div>
+      <div><h4>Site</h4><a href="#tbm">TBM</a><a href="#team">Team</a><a href="#timeline">Timeline</a><a href="#sponsors">Sponsors</a><a href="#become-a-sponsor">Become a Sponsor</a></div>
+      <div><h4>Follow</h4><a href="https://x.com/UATXcavators" aria-label="X">𝕏 ↗</a><a href="https://www.instagram.com/uatxcavators">Instagram ↗</a><a href="https://www.linkedin.com/company/uatxcavators">LinkedIn ↗</a><a href="https://uaustin.org">University of Austin ↗</a></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">UATXcavators</div>
+    <div class="legal"><span>© UATXcavators</span><span>Tunneling is Life!</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* nav */
+const hdr = $('#hdr');
+const onScroll = () => hdr.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const mb = $('#menuBtn'), nl = $('#navList');
+mb.addEventListener('click', () => { const o = nl.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; });
+nl.addEventListener('click', e => { if (e.target.tagName === 'A') { nl.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.textContent = 'Menu'; } });
+
+/* tunnel canvas */
+const cv = $('#tunnel'), cx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1, t0 = performance.now(), visible = true;
+const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+const roT = new ResizeObserver(() => { size(); if (reduce) draw(performance.now()); }); roT.observe(cv);
+const ioT = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); ioT.observe(cv);
+let mx = 0, my = 0;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive:true});
+const adv = $('#adv');
+function draw(now) {
+  const t = (now - t0) / 1000;
+  const ink = getComputedStyle(document.body).color;
+  const gold = '#c4a564';
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.clearRect(0, 0, W, H);
+  const ox = W * (W > 820 ? .66 : .5) + mx * 40, oy = H * .42 + my * 30;
+  const R = Math.max(W, H) * .9;
+  const speed = .35, N = 26;
+  const ph = (t * speed) % 1;
+  cx.lineWidth = 1;
+  for (let i = N; i >= 1; i--) {
+    const z = i - ph;
+    const r = R / (z * .9 + .4);
+    const a = Math.max(0, Math.min(1, 1.25 - z / N * 1.2)) * .55;
+    cx.strokeStyle = ink; cx.globalAlpha = a * .5;
+    const px = ox - mx * 120 / z, py = oy - my * 90 / z;
+    cx.beginPath(); cx.arc(px, py, r, 0, Math.PI * 2); cx.stroke();
+    if (i % 2 === 0) {
+      cx.globalAlpha = a * .35;
+      for (let k = 0; k < 24; k++) { const an = k / 24 * Math.PI * 2; cx.beginPath(); cx.moveTo(px + Math.cos(an) * r, py + Math.sin(an) * r); cx.lineTo(px + Math.cos(an) * r * 1.04, py + Math.sin(an) * r * 1.04); cx.stroke(); }
+    }
+  }
+  // longitudinal lines
+  cx.globalAlpha = .12; cx.strokeStyle = ink;
+  for (let k = 0; k < 36; k++) { const an = k / 36 * Math.PI * 2; cx.beginPath(); cx.moveTo(ox + Math.cos(an) * R / (N * .9 + .4), oy + Math.sin(an) * R / (N * .9 + .4)); cx.lineTo(ox + Math.cos(an) * R * 2, oy + Math.sin(an) * R * 2); cx.stroke(); }
+  // cutterhead far down the bore
+  const cr = R / (N * .55), rot = t * .8;
+  cx.save(); cx.translate(ox, oy); cx.rotate(rot);
+  cx.globalAlpha = .9; cx.strokeStyle = gold; cx.lineWidth = 1.5;
+  cx.beginPath(); cx.arc(0, 0, cr, 0, Math.PI * 2); cx.stroke();
+  cx.beginPath(); cx.arc(0, 0, cr * .22, 0, Math.PI * 2); cx.stroke();
+  for (let s = 0; s < 6; s++) {
+    cx.rotate(Math.PI / 3);
+    cx.beginPath(); cx.moveTo(cr * .22, 0); cx.lineTo(cr, 0); cx.stroke();
+    for (let d = 0; d < 4; d++) { const x = cr * (.36 + d * .17); cx.beginPath(); cx.moveTo(x, -3); cx.lineTo(x + 5, -9); cx.stroke(); }
+  }
+  cx.restore(); cx.globalAlpha = 1;
+  if (adv) adv.textContent = (t * 17 / 60).toFixed(2).padStart(6, '0') + ' mm';
+}
+const loop = now => { if (visible) draw(now); requestAnimationFrame(loop); };
+size(); draw(performance.now());
+if (!reduce) requestAnimationFrame(loop);
+
+/* word reveal */
+const rv = $('#reveal');
+const wrapWords = node => { [...node.childNodes].forEach(n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.append(s); } }); n.replaceWith(f); } else wrapWords(n); }); };
+wrapWords(rv);
+const words = [...rv.querySelectorAll('.w')];
+const onRv = () => { const r = rv.getBoundingClientRect(); const p = (innerHeight * .85 - r.top) / (r.height + innerHeight * .35); const n = Math.round(Math.max(0, Math.min(1, p)) * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n)); };
+if (reduce) words.forEach(w => w.classList.add('on')); else { addEventListener('scroll', onRv, {passive:true}); onRv(); }
+
+/* fit wordmark to one line */
+const word = $('#word');
+const fitWord = () => { word.style.fontSize = '100px'; const pe = word.parentElement, cs = getComputedStyle(pe); const w = pe.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); word.style.fontSize = (100 * w / word.getBoundingClientRect().width * .99) + 'px'; };
+fitWord(); addEventListener('resize', fitWord); document.fonts && document.fonts.ready.then(fitWord);
+
+/* reel */
+const photos = [
+  ['bowling-group','2026–27 team at the season kickoff'],
+  ['ppe-crew','Suited up: the crew in full PPE',1],
+  ['glorious-pipes','24-inch steel pipes from Westbrook Metals'],
+  ['sunshot','Liora\'s famous sunshot'],
+  ['watermelon-meeting','The watermelon meeting'],
+  ['prototype-with-flag','Prototype with American flag',1],
+  ['prototype-digging','Prototype digging',0,'prototype-digging.mp4'],
+  ['tw-team-prototype','With the vertical prototype at Capital Factory, Austin Tech Week',1],
+  ['electrical-panel','UATXcavators electrical panel'],
+  ['judah-weld','Judah welding'],
+  ['judah-cutterhead','Judah rigging the cutterhead on the engine hoist'],
+  ['sparky','Sparky']
+]
+const track = $('#track');
+track.innerHTML = photos.map((p, i) => `<figure${p[2] ? ' class="tall"' : ''}>${p[3] ? `<video src="img/${p[3]}" poster="img/${p[0]}.webp" muted loop playsinline preload="metadata" aria-label="${esc(p[1])}"></video>` : `<img src="img/${p[0]}.webp" alt="${esc(p[1])}" ${i > 1 ? 'loading="lazy"' : ''}>`}<figcaption><span>${String(i + 1).padStart(2, '0')}/${photos.length}</span>${esc(p[1])}</figcaption></figure>`).join('');
+const figs = [...track.children];
+const cur = () => { const c = track.scrollLeft + track.clientWidth / 2; let b = 0, bd = 1e9; figs.forEach((f, i) => { const d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - c); if (d < bd) { bd = d; b = i; } }); return b; };
+const go = i => { const n = figs.length, wrap = i < 0 || i >= n, f = figs[(i % n + n) % n]; if (wrap && !reduce) { track.animate([{opacity:1},{opacity:0,offset:.45},{opacity:0,offset:.55},{opacity:1}], {duration:420}); setTimeout(() => track.scrollTo({left: f.offsetLeft - (track.clientWidth - f.offsetWidth) / 2, behavior:'auto'}), 190); return; } track.scrollTo({left: f.offsetLeft - (track.clientWidth - f.offsetWidth) / 2, behavior: reduce || wrap ? 'auto' : 'smooth'}); };
+$('#prev').addEventListener('click', () => go(cur() - 1));
+$('#next').addEventListener('click', () => go(cur() + 1));
+track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
+const pb = $('#progBar');
+const vids = figs.map(f => f.querySelector('video'));
+const syncVid = () => { const c = cur(); vids.forEach((v, i) => { if (!v) return; if (i === c && !reduce) { if (v.paused) { v.currentTime = 0; v.play().catch(() => {}); } } else if (!v.paused) v.pause(); }); };
+const onTrack = () => { pb.style.width = ((cur() + 1) / figs.length * 100) + '%'; syncVid(); };
+track.addEventListener('scroll', onTrack, {passive:true}); onTrack();
+/* autoplay: advance on its own, loop forever, pause while the reader is interacting */
+let apT = 0, apHold = false, apSeen = false;
+const apNext = () => { clearTimeout(apT); if (reduce) return; const c = cur(); apT = setTimeout(() => { if (!apHold && apSeen && !document.hidden) go(c + 1); apNext(); }, vids[c] ? 8500 : 4500); };
+['mouseenter', 'focusin', 'touchstart'].forEach(e => track.addEventListener(e, () => { apHold = true; }, {passive:true}));
+['mouseleave', 'focusout', 'touchend'].forEach(e => track.addEventListener(e, () => { apHold = false; apNext(); }, {passive:true}));
+['#prev', '#next'].forEach(id => $(id).addEventListener('click', () => setTimeout(apNext, 50)));
+new IntersectionObserver(es => { apSeen = es[0].isIntersecting; }, {threshold:.4}).observe(track);
+apNext();
+
+/* count up */
+const cnt = document.querySelector('.count');
+const ioC = new IntersectionObserver(es => { if (es[0].isIntersecting && !reduce) { const to = +cnt.dataset.to, st = performance.now(); const step = n => { const k = Math.min(1, (n - st) / 1400); cnt.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); ioC.disconnect(); } }, {threshold:.6});
+ioC.observe(cnt);
+
+/* sponsors data */
+const tiers = [
+  ['Shai Hulud Founding Sponsors', [
+    ['Ulysses Holdings','ulysses','https://www.ulyssesholdings.com/','Major founding sponsor — cash. Ulysses Holdings develops, finances, and supports high-growth companies through investments and professional support.'],
+    ['SimScale','simscale','https://www.simscale.com/academic-program/','SimScale Academic Sponsorship: 5,000 core hours per year. CFD and FEA analyses for TBM design optimization.'],
+    ['Master Builders Solutions','master-builders','https://master-builders-solutions.com/en-us/products/masterroc/masterroc-acp-214/','Supplies MasterRoc ACP 214 anti-clay polymer: improves soil conditioning for clay-rich ground; reduces cutterhead torque and sticking.'],
+    ['Jema Motors','jema','https://www.jemamotors.com/','Provides the mucking motor for our TBM material handling system.'],
+    ['Phoenix Contact','phoenix','https://www.phoenixcontact.com/','Supplies terminal blocks, power supplies, relay modules, and automation software.'],
+    ['MSC Industrial','msc','https://www.mscdirect.com/','Cutting tools, industrial supplies, and reliable supply chain for project needs.'],
+    ['Texas Iron and Metal','texas-iron','https://www.texasironandmetal.com/','Thank you to Max Reichenthal and the Texas Iron and Metal crew for sponsoring us with 7,000 lbs of steel!'],
+    ['Sarabi Studio','sarabi','','Excellent deals on 3/8 in prime steel. Top-tier laser cutting and bending. Wonderful team!'],
+    ['Maddox Transformers','maddox','https://www.maddoxtransformers.com/','High-leg delta transformer powering our actuators and welder.'],
+    ['Prysmian','prysmian','https://www.prysmian.com/','Hundreds of feet of SOOW and Type W power cable for our 2026–27 machine.'],
+    ['Westbrook Metals','westbrook','https://www.westbrookmetals.com/','4× 24-in OD steel pipes, 48 in long each, for our TBM shell and pipe jacking. Thank you!'],
+    ['The Austin DIY Shop','austin-diy','','Thank you for supporting the UATXcavators!'],
+    ['AWC','awc','https://www.awc-inc.com/','Thank you for supporting the UATXcavators!']
+  ]],
+  ['TBM Partners', [
+    ['Brackenridge Field Laboratory','brackenridge','https://fieldstations.utexas.edu/field-stations/brackenridge-field-laboratory','82-acre tract of land for field testing. Research facility operated by UT Austin.'],
+    ['Bender Inc','bender','https://www.benderinc.com/','LINETRAXX RCM420 residual current monitor and CTAC measuring current transformer for ground-fault protection on our power system.'],
+    ['Gaba Printing','gaba','','Printing and fabrication sponsor.'],
+    ['SEW Eurodrive','sew','https://www.seweurodrive.com/','Drive technology and automation systems sponsor.'],
+    ['Philip and Susan Klein','klein','','Cash sponsorship — incredibly helpful for purchasing parts and rare components. Huge thanks!'],
+    ['Brent Bellm','bellm','','Cash sponsorship — helps us acquire parts that are more difficult to find or not sponsored in-kind. Huge thanks!'],
+    ['Automation Direct','automation-direct','https://about.automationdirect.com/','HMI systems, safety relays, and PLC equipment for our TBM control and safety systems.'],
+    ['MEAN WELL','meanwell','https://www.meanwell.com/','2× RSP-750-24 power supply units — industrial-grade 24V DC power conversion.'],
+    ['SureWerx','surewerx','https://www.surewerx.com/','Hard hats, hi-vis jackets, electrical safety gloves, and N95 respirators for TBM operation.'],
+    ['Cable Leader','cable-leader','https://www.cableleader.com/','High-quality ethernet cabling and networking equipment for TBM communication systems.'],
+    ['Bud Industries','bud','https://www.budind.com/','Industrial-grade electronic enclosures and protective cases for TBM electrical components.'],
+    ['Trystar','trystar','https://www.trystar.com/','Power distribution box for TBM electrical systems.'],
+    ['Ramon Perez','ramon-perez','','Thank you for supporting the UATXcavators!'],
+    ['Taylor Iron Machine Works','taylor-iron','https://tayloriron.com/','Thank you for supporting the UATXcavators!']
+  ]],
+  ['Groundhog Supporters', [
+    ['Oren & Ophira','','','Cash sponsorship — thank you for your generous support of the UATXcavators!'],
+    ['FK Engineering','fk','https://fkengineering.com/','Cash sponsorship and professional engineering consultation.'],
+    ['Standard Metrics','standard-metrics','https://standardmetrics.io/','Cash sponsorship supporting our project development.'],
+    ['EzSBC','ezsbc','https://ezsbc.shop/','ESP32 microcontrollers and WiFi modules for TBM automation.'],
+    ['PeerBasics','peerbasics','https://peerbasics.com/','High-visibility safety vests and PPE for safe TBM operation.'],
+    ['Sunbelt Rentals','sunbelt','https://www.sunbeltrentals.com/','Duct lift equipment for TBM assembly and testing.'],
+    ['AG Spray Equipment','agspray','https://www.agspray.com/','12V electric diaphragm pump (5.3 GPM / 60 PSI) for TBM fluid handling and conditioning.'],
+    ['Valin','valin','https://www.valin.com/','Linear actuators and precision automation components for TBM mechanical systems.'],
+    ['Formlabs','formlabs','https://formlabs.com/','Tough 2000 and Rigid 10k resin for prototype cutterhead development.'],
+    ['Shannon and Wilson','shannon-wilson','https://www.shannonwilson.com/','Cash sponsorship — thank you for supporting the UATXcavators!']
+  ]]
+];
+const logo = (n, l) => l ? `<img src="img/logo-${l}.png" alt="${esc(n)}" loading="lazy">` : esc(n);
+$('#tiers').innerHTML = tiers.map(([t, list]) => `<div class="tier"><h3>${esc(t)}<small>${list.length} sponsors</small></h3><div class="sp">${list.map(([n, l, u, d]) => {
+  const inner = `<div class="lg">${logo(n, l)}</div><div><b>${esc(n)}${u ? '<i aria-hidden="true">↗</i>' : ''}</b><p>${esc(d)}</p></div>`;
+  return u ? `<a class="s" href="${esc(u)}">${inner}</a>` : `<div class="s">${inner}</div>`;
+}).join('')}</div></div>`).join('');
+const all = tiers.flatMap(t => t[1]).filter(s => s[1]);
+const mq = all.map(([n, l, u]) => u ? `<a href="${esc(u)}" tabindex="-1"><img src="img/logo-${l}.png" alt="" loading="lazy"></a>` : `<span><img src="img/logo-${l}.png" alt="" loading="lazy"></span>`).join('');
+$('#marq').innerHTML = mq + mq;
+
+/* team */
+const team = [
+  ['Eitan Zarin','Power Systems, Biz Dev','eitan-zarin','https://www.linkedin.com/in/eitanzarin/'],
+  ['Samuel Indyk','Mechanical, Software','samuel-indyk','https://www.linkedin.com/in/samuel-indyk-b790b1272/'],
+  ['Daniel Eastham','Cutterhead','daniel-eastham','https://www.linkedin.com/in/daniel-eastham-b30949264'],
+  ['Moriah Adams','Electrical, Software, Biz Dev','moriah-adams','https://www.linkedin.com/in/moriah-adams'],
+  ['Jack Nemtsov','Muck Extraction','jack-nemtsov','https://www.linkedin.com/in/jnemtsov'],
+  ['Simrin Dhaliwal','Biz Dev','simrin-dhaliwal','https://www.linkedin.com/in/simran-dhaliwal-'],
+  ['Evangeline Boulineau','Social Media, Admin','evangeline-boulineau',''],
+  ['Edward Palacci','Structures, Pipe Jacking','edward-palacci','https://www.linkedin.com/in/edward-palacci/'],
+  ['Keagan Loeffler','Manufacturing','keagan-loeffler','']
+];
+const advisors = [
+  ['Dave Ruth','Provost, UATX','dave-ruth','https://www.uaustin.org/people/david-ruth'],
+  ['Clint Staley','Dean of Sciences, UATX','clint-staley','https://uaustin.org/people/clinton-staley/'],
+  ['Phil Greenwald','Executive Director of Future Labs, UATX','phil-greenwald','https://www.uaustin.org/people/phil-greenwald']
+];
+const alumni = [
+  ['Judah Levin','Mechanical, Manufacturing, Biz Dev','judah-levin','https://www.linkedin.com/in/judah-levin/'],
+  ['Max Weinstein','Manufacturing','max-weinstein','https://www.linkedin.com/in/maxjweinstein/']
+];
+const person = ([n, r, f, u]) => { const inner = `<div class="ph"><img src="img/team-${f}.webp" alt="${esc(n)}" loading="lazy"></div><h3>${esc(n)}${u ? '<i aria-hidden="true">↗</i>' : ''}</h3><p>${esc(r)}</p>`; return u ? `<a class="p" href="${esc(u)}">${inner}</a>` : `<div class="p">${inner}</div>`; };
+$('#teamGrid').innerHTML = team.map(person).join('');
+$('#advGrid').innerHTML = advisors.map(person).join('');
+$('#alumGrid').innerHTML = alumni.map(person).join('');
+
+/* timeline */
+const D = (y, m, d) => new Date(y, m - 1, d);
+const seasons = {
+  s27: { start: D(2026, 9, 1), months: ['Sep','Oct','Nov','Dec','Jan','Feb','Mar'], note: "From the team's build and buy schedule. Click any bar for details.", rows: [
+    ['TBC Deliverables', [
+      ['Preliminary Design Briefing submitted', D(2026,9,6), D(2026,9,13), 'Sep 6 – Sep 13, 2026'],
+      ['Final Design Package (30 pages max)', D(2026,11,16), D(2026,12,6), 'Nov 16 – Dec 6, 2026'],
+      ['Mining Readiness Review', D(2027,3,7), D(2027,3,21), 'Mar 7 – Mar 21, 2027']]],
+    ['Electrical', [
+      ['Electrical power schematic (single-line diagram)', D(2026,9,13), D(2026,10,11), 'Sep 13 – Oct 11, 2026'],
+      ['Electrical controls schematic', D(2026,9,20), D(2026,10,18), 'Sep 20 – Oct 18, 2026'],
+      ['Electrical bill of materials', D(2026,10,11), D(2026,11,1), 'Oct 11 – Nov 1, 2026'],
+      ['Electrical components sponsored', D(2026,10,18), D(2026,11,22), 'Oct 18 – Nov 22, 2026']]],
+    ['Hydraulics', [
+      ['Hydraulic schematic: HPU, thrust, cutterhead', D(2026,9,27), D(2026,10,11), 'Sep 27 – Oct 11, 2026'],
+      ['HPU spec', D(2026,10,4), D(2026,10,25), 'Oct 4 – Oct 25, 2026'],
+      ['Select and purchase thrust cylinders', D(2026,10,11), D(2026,10,25), 'Oct 11 – Oct 25, 2026'],
+      ['Packaged HPU purchase', D(2026,10,25), D(2026,11,29), 'Oct 25 – Nov 29, 2026']]],
+    ['Mechanical', [
+      ['Cutterhead design', D(2026,9,13), D(2026,11,1), 'Sep 13 – Nov 1, 2026'],
+      ['Reaction wall design', D(2026,9,13), D(2026,11,1), 'Sep 13 – Nov 1, 2026'],
+      ['Thrust ring and jacking frame design', D(2026,10,11), D(2026,11,15), 'Oct 11 – Nov 15, 2026'],
+      ['Bearing housing design', D(2026,10,18), D(2026,11,1), 'Oct 18 – Nov 1, 2026']]],
+    ['Conditioning + Muck', [
+      ['Purchase bentonite', D(2026,10,11), D(2026,10,18), 'Oct 11 – Oct 18, 2026'],
+      ['Spec conditioning and lube pumps', D(2026,10,11), D(2026,10,25), 'Oct 11 – Oct 25, 2026'],
+      ['Design mucking and lubing lines', D(2026,10,18), D(2026,11,22), 'Oct 18 – Nov 22, 2026'],
+      ['Lube, conditioning and muck BOM', D(2026,10,25), D(2026,11,22), 'Oct 25 – Nov 22, 2026']]],
+    ['Procurement', [
+      ['Thrust cylinder sponsorship outreach', D(2026,9,20), D(2026,10,25), 'Sep 20 – Oct 25, 2026'],
+      ['Westbrook pipe segments to Bastrop', D(2026,10,11), D(2026,10,18), 'Oct 11 – Oct 18, 2026']]],
+    ['Build Planning', [
+      ['Winter build plans for every subsystem', D(2026,10,18), D(2026,11,29), 'Oct 18 – Nov 29, 2026']]],
+    ['Lab Readiness', [
+      ['Bastrop lab floor layout', D(2026,11,9), D(2026,11,22), 'Nov 9 – Nov 22, 2026'],
+      ['Safety plan and lab SOPs', D(2026,11,9), D(2026,12,4), 'Nov 9 – Dec 4, 2026'],
+      ['Order gantry crane and 3 t hoist', D(2026,11,16), D(2026,11,25), 'Nov 16 – Nov 25, 2026'],
+      ['In-person safety training', D(2026,12,11), D(2026,12,14), 'Dec 11 – Dec 14, 2026']]],
+    ['Winter Build', [
+      ['Lab build and dry tests 1–5 at Bastrop', D(2026,12,14), D(2027,1,3), 'Dec 14, 2026 – Jan 3, 2027']]]
+  ]},
+  s26: { start: D(2025, 6, 1), months: ['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'], note: 'Click a bar for details.', rows: [
+    ['Funding', [
+      ['Raise $10k', D(2025,6,1), D(2025,7,31), 'Jun 1, 2025 – Jul 31, 2025'],
+      ['Raise $10k-$30k (Including massive support from University of Austin)', D(2025,8,1), D(2025,9,30), 'Aug 1, 2025 – Sep 30, 2025']]],
+    ['TBC Deliverable', [
+      ['Submit Mid-Summer Check In', D(2025,7,10), D(2025,7,14), 'Jul 10, 2025 – Jul 14, 2025'],
+      ['Submit Preliminary Design Briefing', D(2025,8,30), D(2025,9,8), 'Aug 30, 2025 – Sep 8, 2025'],
+      ['Submit Final Design Package (120 pages)', D(2025,10,20), D(2025,11,3), 'Oct 20, 2025 – Nov 3, 2025']]],
+    ['Iterative Design', [['CAD Motor Assembly', D(2025,6,28), D(2025,11,21), 'Jun 28, 2025 – Nov 21, 2025']]],
+    ['Prototype', [['$1k for 9500W generator', D(2025,9,22), D(2025,11,9), 'Sep 22, 2025 – Nov 9, 2025']]],
+    ['Final Machine Build', [['Final machine build', D(2025,11,16), D(2026,1,15), 'Nov 16, 2025 – Jan 15, 2026']]],
+    ['Safety + Full Tests', [
+      ['Fulfill shop safety requirements, schedule necessary shop classes', D(2025,6,28), D(2025,9,8), 'Jun 28, 2025 – Sep 8, 2025'],
+      ['Wrap in the chassis and do full system tests with safety procedures', D(2025,12,6), D(2026,3,1), 'Dec 6, 2025 – Mar 1, 2026']]]
+  ]}
+};
+const gantt = $('#gantt'), dk = $('#dk'), dv = $('#dv'), dd = $('#dd');
+let season = 's27';
+function renderTL() {
+  const s = seasons[season];
+  const st = s.start, en = new Date(st.getFullYear(), st.getMonth() + s.months.length, 1);
+  const span = en - st, pct = d => Math.max(0, Math.min(100, (d - st) / span * 100));
+  const now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const todayX = now >= st && now < en ? pct(now) : null;
+  const grid = `<div class="grid-l">${s.months.map(() => '<span></span>').join('')}</div>`;
+  let html = `<div class="grow months"><div></div><div class="lane">${s.months.map(m => `<span>${m}</span>`).join('')}</div></div>`;
+  s.rows.forEach(([name, items], r) => {
+    const lanes = [];
+    const placed = items.map(it => { let L = lanes.findIndex(end => end < it[1]); if (L < 0) { L = lanes.length; lanes.push(0); } lanes[L] = it[2]; return L; });
+    const h = Math.max(56, lanes.length * 30 + 22);
+    const today = todayX !== null ? `<div class="today${r ? ' nolabel' : ''}" style="left:${todayX}%"></div>` : '';
+    html += `<div class="grow" style="min-height:${h}px"><div>${esc(name)}</div><div class="lane">${grid}${today}${items.map((it, i) => {
+      const l = pct(it[1]), w = Math.max(1.2, pct(it[2]) - l);
+      const stt = it[2] < today0 ? 'past' : it[1] <= today0 ? 'now' : 'next';
+      return `<button class="bar ${stt}" data-r="${r}" data-i="${i}" style="left:${l}%;width:${w}%;top:${12 + placed[i] * 30}px" aria-label="${esc(name)}: ${esc(it[0])} (${esc(it[3])})"></button>`;
+    }).join('')}</div></div>`;
+  });
+  gantt.innerHTML = html;
+  $('#tlNote').textContent = s.note;
+  const cur = s.rows.flatMap((row, r) => row[1].map((it, i) => [r, i, it])).find(x => x[2][1] <= today0 && x[2][2] >= today0);
+  cur ? select(cur[0], cur[1]) : select(0, 0);
+}
+function select(r, i) {
+  const s = seasons[season], [name, items] = s.rows[r], it = items[i];
+  gantt.querySelectorAll('.bar').forEach(b => b.classList.toggle('sel', +b.dataset.r === r && +b.dataset.i === i));
+  dk.textContent = name; dv.textContent = it[0]; dd.textContent = it[3];
+}
+gantt.addEventListener('click', e => { const b = e.target.closest('.bar'); if (b) select(+b.dataset.r, +b.dataset.i); });
+const evoSet = id => { const n = id === 'e27'; $('#e27').setAttribute('aria-pressed', n); $('#e26').setAttribute('aria-pressed', !n); $('#evo27').hidden = !n; $('#evo26').hidden = n; $('#evoRange').textContent = n ? 'Sep → Dec 2026' : 'Jun → Sep 2025'; };
+['e27', 'e26'].forEach(id => $('#' + id).addEventListener('click', () => evoSet(id)));
+['s27', 's26'].forEach(id => $('#' + id).addEventListener('click', () => { season = id; $('#s27').setAttribute('aria-pressed', id === 's27'); $('#s26').setAttribute('aria-pressed', id === 's26'); renderTL(); }));
+renderTL();
+
+/* winter build */
+const gates = [
+  [D(2026,12,14), D(2026,12,14), 'Mon Dec 14', 'Crew on site', 'Lab set up for hot work, parts received and checked'],
+  [D(2026,12,18), D(2026,12,18), 'Fri Dec 18', 'Gate W1', 'Bulkhead box, thrust box and cutterhead welded'],
+  [D(2026,12,21), D(2026,12,21), 'Mon Dec 21', 'HPU power-on', 'Hydraulic power unit first start; machined parts back from the job shop'],
+  [D(2026,12,23), D(2026,12,23), 'Wed Dec 23', 'Gate W2', 'Shell frame welded, spindle and cutterhead assembled, skin fitted'],
+  [D(2026,12,29), D(2026,12,31), 'Dec 29 – 31', 'Dry tests 1–5', 'Spin, thrust, torque reaction, conditioning flow, E-stop'],
+  [D(2027,1,3), D(2027,1,3), 'Sun Jan 3', 'Gate W3', 'Tests logged, punch list written']
+];
+const nowD = new Date(), t0d = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+const nextIdx = gates.findIndex(g => g[1] >= t0d);
+$('#gates').innerHTML = gates.map((g, i) => `<li class="${g[1] < t0d ? 'done' : i === nextIdx ? 'cur' : ''}"><time>${g[2]}</time><b>${g[3]}</b><p>${g[4]}</p></li>`).join('');
+{
+  const n = $('#cdN'), l = $('#cdL');
+  if (nextIdx < 0) { n.textContent = '✓'; l.textContent = 'Winter build complete'; }
+  else {
+    const g = gates[nextIdx], days = Math.round((g[0] - t0d) / 864e5);
+    if (days > 0) { n.textContent = days; l.textContent = (days === 1 ? 'day' : 'days') + ' until ' + (nextIdx === 0 ? 'the crew is on site' : g[3]); }
+    else { n.textContent = 'Now'; l.textContent = g[3] + ' is underway'; }
+  }
+}
+
+/* band parallax */
+const bandImg = $('#bandImg');
+if (!reduce && bandImg) { const band = bandImg.parentElement; const onB = () => { const r = band.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; bandImg.style.transform = `translate3d(0,${p * -8}%,0) scale(1.02)`; }; addEventListener('scroll', onB, {passive:true}); onB(); }
+
+/* form: same EmailJS service, template and params as uatxcavators.com (Contact.js) */
+const form = $('#form'), done = $('#done'), sendBtn = form.querySelector('button[type=submit]');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = {firstName: $('#fn').value.trim(), lastName: $('#ln').value.trim(), email: $('#em').value.trim(), company: $('#co').value.trim()}, msg = $('#msg');
+  if (!f.firstName || !/^\S+@\S+\.\S+$/.test(f.email)) { msg.textContent = 'Please add your first name and a valid email address.'; return; }
+  const templateParams = {
+    from_name: `${f.firstName} ${f.lastName}`,
+    from_email: f.email,
+    company: f.company,
+    to_email: 'uatxcavators@gmail.com',
+    subject: `New Sponsorship Inquiry${f.company ? ` from ${f.company}` : ''}`,
+    message: `New Sponsorship Inquiry\n\nContact Information:\n- Name: ${f.firstName} ${f.lastName}\n- Email: ${f.email}${f.company ? `\n- Company: ${f.company}` : ''}\n\nPlease follow up with this potential sponsor regarding our sponsorship tiers and opportunities.\n\nBest regards,\nUATXcavators Website`
+  };
+  msg.textContent = ''; sendBtn.disabled = true; sendBtn.firstChild.textContent = 'Sending… ';
+  try {
+    const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({service_id: 'service_xlgk5m8', template_id: 'template_lns1d0o', user_id: '3n_qCSkkYpkCgLm_p', template_params: templateParams})});
+    if (!r.ok) throw new Error('EmailJS ' + r.status + ' ' + await r.text());
+    $('#dName').textContent = f.firstName;
+    $('#dText').textContent = `We have received your sponsorship inquiry${f.company ? ` for ${f.company}` : ''} and will be in touch soon at ${f.email}.`;
+    form.hidden = true; done.hidden = false;
+  } catch (err) {
+    console.warn('EmailJS Error:', err);
+    msg.textContent = 'Failed to send email. Please try again or contact us directly at uatxcavators@gmail.com';
+  } finally { sendBtn.disabled = false; sendBtn.firstChild.textContent = 'Send Sponsorship Inquiry '; }
+});
+$('#again').addEventListener('click', () => { form.reset(); done.hidden = true; form.hidden = false; $('#fn').focus(); });
+}
+</script>
+<style>.today.nolabel::before{display:none}</style>
+</body>
+</html>
