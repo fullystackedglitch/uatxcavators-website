@@ -708,7 +708,7 @@ const advisors = [
 ];
 const alumni = [
   ['Judah Levin','Mechanical, Manufacturing, Biz Dev','judah-levin','https://www.linkedin.com/in/judah-levin/'],
-  ['Max Weinstein','Manufacturing','max-weinstein','https://www.linkedin.com/in/maxjweinstein/']
+  ['Max Weinstein','Manufacturing','max-weinstein','https://www.linkedin.com/in/maxweinsteinn/']
 ];
 const person = ([n, r, f, u]) => { const inner = `<div class="ph"><img src="img/team-${f}.webp" alt="${esc(n)}" loading="lazy"></div><h3>${esc(n)}${u ? '<i aria-hidden="true">↗</i>' : ''}</h3><p>${esc(r)}</p>`; return u ? `<a class="p" href="${esc(u)}">${inner}</a>` : `<div class="p">${inner}</div>`; };
 $('#teamGrid').innerHTML = team.map(person).join('');
